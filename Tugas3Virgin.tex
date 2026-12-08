@@ -1,0 +1,529 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\geometry{left=4cm,right=3cm,top=3cm,bottom=3cm}
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{3pt}
+
+\lstdefinestyle{emt}{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{gray!10},
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+}
+\lstdefinestyle{hasil}{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{white},
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+}
+
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\bfseries\normalsize}{\thesubsection}{1em}{}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries PENYELESAIAN MASALAH-MASALAH ALJABAR}\\[0.2cm]
+{\large\bfseries OPERASI BENTUK ALJABAR}\\[0.4cm]
+\rule{\textwidth}{0.8pt}\\[0.3cm]
+\textbf{Nama:} Virgin Listianti\\
+\textbf{NIM:} 25030630020\\[0.3cm]
+\rule{\textwidth}{0.8pt}
+\end{center}
+
+\vspace{0.4cm}
+
+\section*{PENDAHULUAN}
+
+Aljabar merupakan cabang matematika yang mempelajari bilangan, simbol, variabel, dan hubungan di antara semuanya. Operasi bentuk aljabar meliputi penjumlahan, pengurangan, perkalian, pembagian, perpangkatan, penyederhanaan, dan pemfaktoran.
+
+Euler Math Toolbox (EMT) membantu menyelesaikan persoalan aljabar melalui komputasi simbolik menggunakan Maxima. Perintah yang digunakan antara lain expand, factor, ratsimp, subst, divide, dan solve.
+
+\section{1. PENGENALAN BENTUK ALJABAR}
+
+Bentuk aljabar terdiri atas variabel, koefisien, konstanta, dan suku. Contoh: 5x + 7 5 adalah koefisien, x adalah variabel, dan 7 adalah konstanta.
+
+\begin{lstlisting}[style=emt]
+expand(5*x+7)
+factor(5*x+7)
+\end{lstlisting}
+
+\section{2. UNSUR-UNSUR BENTUK ALJABAR}
+
+Pada bentuk 4x\textasciicircum{}2 - 3x + 9 terdapat tiga suku. Koefisien x\textasciicircum{}2 adalah 4, koefisien x adalah -3, dan konstanta adalah 9.
+
+\begin{lstlisting}[style=emt]
+coeff(4*x^2-3*x+9,x,2)
+coeff(4*x^2-3*x+9,x,1)
+\end{lstlisting}
+
+\section{3. SUKU SEJENIS DAN TIDAK SEJENIS}
+
+Suku sejenis memiliki variabel dan pangkat yang sama. Suku sejenis dapat dijumlahkan atau dikurangkan.
+
+\begin{lstlisting}[style=emt]
+expand(3*x+7*x)
+expand(8*a^2-5*a^2+2*a^2)
+expand(3*x+7*x^2)
+\end{lstlisting}
+
+\section{4. PENJUMLAHAN BENTUK ALJABAR}
+
+Penjumlahan dilakukan dengan menggabungkan suku sejenis.
+
+\begin{lstlisting}[style=emt]
+expand((3*x+5)+(2*x+7))
+expand((4*a^2+3*a-8)+(2*a^2-5*a+6))
+expand((2*x^3+3*x^2-x+4)+(5*x^3-x^2+6*x-10))
+\end{lstlisting}
+
+\section{5. PENGURANGAN BENTUK ALJABAR}
+
+Pengurangan dilakukan dengan mengubah tanda setiap suku pada bentuk yang dikurangkan, kemudian menggabungkan suku-suku sejenis.
+
+\begin{lstlisting}[style=emt]
+expand((7*x+9)-(3*x+4))
+expand((8*a^2+5*a-6)-(3*a^2-2*a+4))
+expand((5*x^3-2*x^2+7*x-1)-(2*x^3+4*x^2-3*x+6))
+\end{lstlisting}
+
+\section{6. PERKALIAN BENTUK ALJABAR}
+
+Perkalian menggunakan sifat distributif. Setiap suku dikalikan dengan suku di dalam kurung.
+
+\begin{lstlisting}[style=emt]
+expand(3*x*(2*x+5))
+expand(2*a*(4*a^2-3*a+6))
+expand(4*x^2*(3*x^3-2*x+1))
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                                 2
+                              6 x  + 15 x
+
+
+                              3      2
+                           8 a  - 6 a  + 12 a
+
+
+                              5      3      2
+                          12 x  - 8 x  + 4 x
+\end{lstlisting}
+
+\section{7. PERKALIAN DUA SUKU DUA}
+
+Setiap suku pada bentuk pertama dikalikan dengan setiap suku pada bentuk kedua.
+
+\begin{lstlisting}[style=emt]
+expand((x+2)*(x+3))
+expand((2*x+3)*(x+6))
+expand((3*a-2)*(2*a+5))
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                               2
+                              x  + 5 x + 6
+
+
+                               2
+                            2 x  + 15 x + 18
+
+
+                               2
+                            6 a  + 11 a - 10
+\end{lstlisting}
+
+\section{8. PERKALIAN POLINOM}
+
+Polinom merupakan bentuk aljabar yang terdiri atas beberapa suku dengan pangkat variabel bilangan bulat tidak negatif.
+
+\begin{lstlisting}[style=emt]
+expand((x^2+2*x+1)*(x+3))
+expand((2*x^2-x+4)*(x^2+3*x-2))
+expand((a^2-3*a+2)*(a^2+a+5))
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                           3      2
+                          x  + 5 x  + 7 x + 3
+
+
+                        4      3      2
+                     2 x  + 5 x  - 3 x  + 14 x - 8
+
+
+                       4      3      2
+                      a  - 2 a  + 4 a  - 13 a + 10
+\end{lstlisting}
+
+\section{9. SIFAT DISTRIBUTIF}
+
+Sifat distributif menyatakan bahwa a(b+c)=ab+ac. Sifat ini digunakan untuk membuka tanda kurung.
+
+\begin{lstlisting}[style=emt]
+expand(5*(2*x+7))
+expand(-3*(4*x-5))
+expand(2*x*(3*x^2-4*x+8))
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                               10 x + 35
+
+
+                               15 - 12 x
+
+
+                              3      2
+                           6 x  - 8 x  + 16 x
+\end{lstlisting}
+
+\section{10. PERKALIAN BENTUK KHUSUS}
+
+Bentuk khusus memiliki pola perkalian tertentu. Kuadrat jumlah: (a+b)\textasciicircum{}2 = a\textasciicircum{}2+2ab+b\textasciicircum{}2 Kuadrat selisih: (a-b)\textasciicircum{}2 = a\textasciicircum{}2-2ab+b\textasciicircum{}2 Selisih kuadrat: (a+b)(a-b) = a\textasciicircum{}2-b\textasciicircum{}2
+
+\begin{lstlisting}[style=emt]
+expand((x+3)^2)
+expand((x-4)^2)
+expand((x+5)*(x-5))
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                               2
+                              x  + 6 x + 9
+
+
+                              2
+                             x  - 8 x + 16
+
+
+                                 2
+                                x  - 25
+\end{lstlisting}
+
+\section{11. PEMBAGIAN DAN PECAHAN ALJABAR}
+
+Pecahan aljabar dapat disederhanakan dengan menguraikan faktor pembilang dan penyebut. Penyebut tidak boleh bernilai nol.
+
+\begin{lstlisting}[style=emt]
+ratsimp((x^2-4)/(x-2))
+ratsimp((x^2-9)/(x+3))
+ratsimp((2*x^2+6*x)/(2*x))
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                                 x + 2
+
+
+                                 x - 3
+
+
+                                 x + 3
+\end{lstlisting}
+
+\section{12. PEMBAGIAN POLINOM}
+
+Pembagian polinom menghasilkan hasil bagi dan sisa. Perintah divide digunakan untuk melakukan pembagian.
+
+\begin{lstlisting}[style=emt]
+divide(x^3+2*x^2-x-2,x)
+divide(x^3+2*x^2-x-2,x+2,x)
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                            2
+                          [x  + 2 x - 1, - 2]
+
+
+                                2
+                              [x  - 1, 0]
+\end{lstlisting}
+
+\section{13. PERPANGKATAN BENTUK ALJABAR}
+
+Perpangkatan merupakan perkalian berulang. Untuk basis yang sama, pangkat pada perkalian dijumlahkan.
+
+\begin{lstlisting}[style=emt]
+expand((x+2)^3)
+expand((2*a-3)^2)
+expand((x+1)^4)
+expand(x^2*x^3)
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                           3      2
+                          x  + 6 x  + 12 x + 8
+
+
+                               2
+                            4 a  - 12 a + 9
+
+
+                        4      3      2
+                       x  + 4 x  + 6 x  + 4 x + 1
+
+
+                                    5
+                                   x
+\end{lstlisting}
+
+\section{14. PEMFAKTORAN BENTUK ALJABAR}
+
+Pemfaktoran merupakan proses mengubah bentuk penjumlahan menjadi bentuk perkalian faktor. Perintah factor digunakan untuk melakukan pemfaktoran.
+
+\begin{lstlisting}[style=emt]
+factor(x^2+5*x+6)
+factor(x^2-9)
+factor(4*x^2-12*x+9)
+factor(2*x^2+x-6)
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                            (x + 2) (x + 3)
+
+
+                            (x - 3) (x + 3)
+
+
+                                        2
+                               (2 x - 3)
+
+
+                           (x + 2) (2 x - 3)
+\end{lstlisting}
+
+\section{15. SUBSTITUSI NILAI VARIABEL}
+
+Substitusi dilakukan dengan mengganti variabel menggunakan nilai tertentu. Perintah subst digunakan untuk melakukan substitusi.
+
+\begin{lstlisting}[style=emt]
+subst(x=2,3*x+5)
+subst(x=3,x^2+2*x+1)
+subst([x=1,y=2],x^2+x*y+y^2)
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                                   11
+
+
+                                   16
+
+
+                                   7
+\end{lstlisting}
+
+\section{16. PENYEDERHANAAN BENTUK ALJABAR}
+
+Perintah expand digunakan untuk mengembangkan bentuk. Perintah factor digunakan untuk mencari faktor. Perintah ratsimp digunakan untuk menyederhanakan ekspresi rasional.
+
+\begin{lstlisting}[style=emt]
+expand((x+2)*(x-5))
+factor(x^2-3*x-10)
+ratsimp((x^2-4)/(x^2-4*x+4))
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                              2
+                             x  - 3 x - 10
+
+
+                            (x - 5) (x + 2)
+
+
+                                 x + 2
+                                 -----
+                                 x - 2
+\end{lstlisting}
+
+\section{17. PERSAMAAN LINEAR}
+
+Persamaan linear merupakan persamaan dengan pangkat tertinggi variabel satu. Perintah solve digunakan untuk mencari nilai variabel.
+
+\begin{lstlisting}[style=emt]
+solve(2*x+5=17,x)
+solve(5*x-7=18,x)
+solve(3*(x-2)=2*x+5,x)
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                                [x = 6]
+
+
+                                [x = 5]
+
+
+                                [x = 11]
+\end{lstlisting}
+
+\section{18. PERSAMAAN LINEAR DENGAN PECAHAN}
+
+Persamaan linear dapat memuat pecahan. Penyelesaian dapat diperoleh dengan menghilangkan penyebut atau menggunakan perintah solve.
+
+\begin{lstlisting}[style=emt]
+solve(x/2+3=7,x)
+solve((x-1)/3+(x+2)/2=4,x)
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                                [x = 8]
+
+
+                                [x = 4]
+\end{lstlisting}
+
+\section{19. PERSAMAAN KUADRAT}
+
+Persamaan kuadrat memiliki pangkat tertinggi dua. Bentuk umumnya adalah ax\textasciicircum{}2+bx+c=0.
+
+\begin{lstlisting}[style=emt]
+solve(x^2-5*x+6=0,x)
+solve(x^2-9=0,x)
+solve(2*x^2-7*x+3=0,x)
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                             [x = 3, x = 2]
+
+
+                            [x = - 3, x = 3]
+
+
+                                         1
+                             [x = 3, x = -]
+                                         2
+\end{lstlisting}
+
+\section{20. SISTEM PERSAMAAN LINEAR DUA VARIABEL}
+
+Sistem persamaan linear dua variabel memuat dua persamaan dengan variabel x dan y.
+
+\begin{lstlisting}[style=emt]
+solve([x+y=10,x-y=2],[x,y])
+solve([3*x+2*y=16,x+2*y=8],[x,y])
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                            [[x = 6, y = 4]]
+
+
+                            [[x = 4, y = 2]]
+\end{lstlisting}
+
+\section{21. SISTEM PERSAMAAN LINEAR TIGA VARIABEL}
+
+Sistem persamaan linear tiga variabel memuat tiga persamaan dengan variabel x, y, dan z.
+
+\begin{lstlisting}[style=emt]
+solve([x+y+z=6,x-y+z=2,2*x+y-z=1],[x,y,z])
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                        [[x = 1, y = 2, z = 3]]
+\end{lstlisting}
+
+\section{22. PENERAPAN ALJABAR DALAM SOAL CERITA}
+
+Aljabar dapat digunakan untuk memodelkan masalah sehari-hari. Informasi soal diterjemahkan menjadi persamaan, kemudian diselesaikan.
+
+\begin{lstlisting}[style=emt]
+solve([x+y=30,2*x+3*y=70],[x,y])
+solve(3*x+2*(x+5)=40,x)
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                           [[x = 20, y = 10]]
+
+
+                                [x = 6]
+\end{lstlisting}
+
+\section{23. PEMERIKSAAN HASIL}
+
+Hasil perhitungan perlu diperiksa agar sesuai dengan bentuk atau persamaan awal. Jika selisih dua ekspresi sama dengan nol, kedua ekspresi tersebut setara.
+
+\begin{lstlisting}[style=emt]
+ratsimp((x+2)*(x+3)-(x^2+5*x+6))
+ratsimp((x^2-9)-(x-3)*(x+3))
+subst(x=2,x^2-5*x+6)
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                                   0
+
+
+                                   0
+
+
+                                   0
+\end{lstlisting}
+
+\section{24. LATIHAN TERPADU}
+
+Latihan berikut menggabungkan beberapa operasi aljabar.
+
+\begin{lstlisting}[style=emt]
+expand(4*x+7*x-3*x+8-5)
+expand(3*(2*x-5)+4*(x+1))
+expand((2*x+3)*(x-4))
+factor(x^2-2*x-15)
+ratsimp((x^2-16)/(x+4))
+subst(x=-2,2*x^2-3*x+1)
+solve(5*x-9=2*x+12,x)
+solve(x^2-7*x+12=0,x)
+solve([x+y=12,2*x-y=3],[x,y])
+\end{lstlisting}
+\textbf{Hasil keluaran EMT:}
+\begin{lstlisting}[style=hasil]
+                                8 x + 3
+
+
+                               10 x - 11
+
+
+                               2
+                            2 x  - 5 x - 12
+
+
+                            (x - 5) (x + 3)
+
+
+                                 x - 4
+
+
+                                   15
+
+
+                                [x = 7]
+
+
+                             [x = 3, x = 4]
+
+
+                            [[x = 5, y = 7]]
+\end{lstlisting}
+
+\section*{KESIMPULAN}
+
+Operasi bentuk aljabar mencakup penjumlahan, pengurangan, perkalian, pembagian, perpangkatan, penyederhanaan, dan pemfaktoran.
+
+Euler Math Toolbox membantu menyelesaikan persoalan tersebut melalui komputasi simbolik Maxima. Perintah expand, factor, ratsimp, subst, divide, dan solve digunakan sesuai jenis persoalan.
+
+Pemahaman konsep matematika tetap diperlukan agar pengguna dapat membaca, memeriksa, dan menjelaskan
+
+\end{document}

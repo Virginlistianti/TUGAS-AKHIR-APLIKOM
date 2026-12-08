@@ -1,0 +1,1750 @@
+﻿% * PENYELESAIAN MASALAH-MASALAH ALJABAR
+% ** MENYELESAIKAN PERSAMAAN DAN PERTIDAKSAMAAN
+% 
+% Nama : Virgin Listianti NIM  : 25030630020
+% 
+% * PENDAHULUAN
+% 
+% Aljabar merupakan cabang matematika yang mempelajari bilangan, simbol,
+% variabel, dan hubungan di antara semuanya. Persamaan menyatakan dua
+% bentuk aljabar yang memiliki nilai sama, sedangkan pertidaksamaan
+% menyatakan hubungan lebih besar, lebih kecil, lebih besar sama dengan,
+% atau lebih kecil sama dengan.
+% 
+% Euler Math Toolbox (EMT) membantu menyelesaikan persoalan aljabar
+% melalui komputasi simbolik menggunakan Maxima. Beberapa perintah yang
+% digunakan antara lain solve, factor, expand, ratsimp, dan subst.
+% 
+% Tanda * digunakan untuk perkalian dan tanda ^ digunakan untuk
+% perpangkatan. Perintah solve digunakan untuk mencari nilai variabel
+% yang memenuhi suatu persamaan.
+% 
+% * 1. PENGENALAN PERINTAH DASAR
+% 
+% Perintah dasar digunakan untuk melakukan berbagai operasi matematika,
+% seperti menyelesaikan persamaan, memfaktorkan, mengembangkan, dan
+% menyederhanakan bentuk aljabar.
+% 
+% Contoh 1. Menyelesaikan persamaan sederhana.
+>:: solve(3*x+6=0,x)
+
+                              [x = - 2]
+
+% 
+% Contoh 2. Memfaktorkan bentuk polinom.
+>:: factor(x^2-5*x+6)
+
+                           (x - 3) (x - 2)
+
+% 
+% Contoh 3. Mengembangkan bentuk perkalian.
+>:: expand((x-2)*(x-3))
+
+                              2
+                             x  - 5 x + 6
+
+% 
+% Contoh 4. Menyederhanakan pecahan aljabar.
+>:: ratsimp((x^2-1)/(x-1))
+
+                                x + 1
+
+% 
+% Hasil penyederhanaan adalah x+1, dengan syarat x tidak sama dengan 1
+% karena penyebut tidak boleh nol.
+% 
+% * 2. PERSAMAAN LINEAR SATU VARIABEL
+% 
+% Persamaan linear satu variabel merupakan persamaan yang memiliki
+% pangkat tertinggi variabel satu. Penyelesaian dilakukan dengan
+% mengumpulkan suku sejenis dan memisahkan variabel dari konstanta.
+% 
+% Contoh 1. Selesaikan persamaan 3x-4=2x-7.
+>:: solve(3*x-4=2*x-7,x)
+
+                              [x = - 3]
+
+% Hasil: x=-3.
+% 
+% Contoh 2. Selesaikan persamaan 4x-3=3x-5.
+>:: solve(4*x-3=3*x-5,x)
+
+                              [x = - 2]
+
+% Hasil: x=-2.
+% 
+% Contoh 3. Selesaikan persamaan 5x-2=4x-3.
+>:: solve(5*x-2=4*x-3,x)
+
+                              [x = - 1]
+
+% Hasil: x=-1.
+% 
+% Contoh 4. Selesaikan persamaan 7x=2x+5.
+>:: solve(7*x=2*x+5,x)
+
+                               [x = 1]
+
+% Hasil: x=1.
+% 
+% Contoh 5. Selesaikan persamaan 8x+1=3x+11.
+>:: solve(8*x+1=3*x+11,x)
+
+                               [x = 2]
+
+% Hasil: x=2.
+% 
+% Contoh 6. Selesaikan persamaan 2x+2=4x-4.
+>:: solve(2*x+2=4*x-4,x)
+
+                               [x = 3]
+
+% Hasil: x=3.
+% 
+% Kasus khusus 1. Kedua ruas memiliki bentuk yang identik. Persamaan
+% memiliki tak terhingga banyak solusi.
+>:: solve(2*x+5=2*x+5,x)
+
+                                 all
+
+% 
+% Kasus khusus 2. Koefisien variabel sama, tetapi konstantanya berbeda
+% sehingga persamaan tidak memiliki solusi.
+>:: solve(2*x+5=2*x+7,x)
+
+                                  []
+
+% 
+% Pemeriksaan hasil persamaan pertama dengan substitusi x=-3.
+>:: ratsimp(subst(x=-3,3*x-4)-subst(x=-3,2*x-7))
+
+                                  0
+
+% Hasil 0 menunjukkan bahwa kedua ruas bernilai sama.
+% 
+% * 3. PERSAMAAN KUADRAT
+% 
+% Persamaan kuadrat merupakan persamaan yang memiliki pangkat tertinggi
+% variabel dua. Bentuk umum persamaan kuadrat adalah ax^2+bx+c=0, dengan
+% a tidak sama dengan nol.
+% 
+% Persamaan kuadrat dapat diselesaikan menggunakan pemfaktoran atau
+% perintah solve.
+% 
+% Contoh 1. Selesaikan persamaan x^2-3x+2=0.
+>:: factor(x^2-3*x+2)
+
+                           (x - 2) (x - 1)
+
+>:: solve(x^2-3*x+2=0,x)
+
+                            [x = 1, x = 2]
+
+% Hasil: x=1 atau x=2.
+% 
+% Contoh 2. Selesaikan persamaan x^2-3x-10=0.
+>:: factor(x^2-3*x-10)
+
+                           (x - 5) (x + 2)
+
+>:: solve(x^2-3*x-10=0,x)
+
+                           [x = - 2, x = 5]
+
+% Hasil: x=-2 atau x=5.
+% 
+% Contoh 3. Selesaikan persamaan x^2-7x+12=0.
+>:: factor(x^2-7*x+12)
+
+                           (x - 4) (x - 3)
+
+>:: solve(x^2-7*x+12=0,x)
+
+                            [x = 3, x = 4]
+
+% Hasil: x=3 atau x=4.
+% 
+% Contoh 4. Selesaikan persamaan x^2+5x+4=0.
+>:: factor(x^2+5*x+4)
+
+                           (x + 1) (x + 4)
+
+>:: solve(x^2+5*x+4=0,x)
+
+                          [x = - 4, x = - 1]
+
+% Hasil: x=-4 atau x=-1.
+% 
+% Contoh 5. Selesaikan persamaan 2x^2-7x+3=0.
+>:: factor(2*x^2-7*x+3)
+
+                          (x - 3) (2 x - 1)
+
+>:: solve(2*x^2-7*x+3=0,x)
+
+                                        1
+                            [x = 3, x = -]
+                                        2
+
+% Hasil: x=1/2 atau x=3.
+% 
+% Contoh 6. Selesaikan persamaan x^2-4x+4=0. Persamaan ini memiliki akar
+% kembar.
+>:: factor(x^2-4*x+4)
+
+                                      2
+                               (x - 2)
+
+>:: solve(x^2-4*x+4=0,x)
+
+                               [x = 2]
+
+% Hasil: x=2.
+% 
+% * 4. PERSAMAAN POLINOM
+% 
+% Persamaan polinom merupakan persamaan yang memuat variabel dengan
+% pangkat bilangan bulat tidak negatif. Persamaan polinom dapat memiliki
+% pangkat tiga, empat, atau lebih. Pemfaktoran dapat digunakan untuk
+% menemukan akar-akar persamaan.
+% 
+% Contoh 1. Selesaikan persamaan x^3-6x^2+11x-6=0.
+>:: factor(x^3-6*x^2+11*x-6)
+
+                       (x - 3) (x - 2) (x - 1)
+
+>:: solve(x^3-6*x^2+11*x-6=0,x)
+
+                        [x = 1, x = 2, x = 3]
+
+% Hasil: x=1, x=2, dan x=3.
+% 
+% Contoh 2. Selesaikan persamaan x^3+x^2-4x-4=0.
+>:: factor(x^3+x^2-4*x-4)
+
+                       (x - 2) (x + 1) (x + 2)
+
+>:: solve(x^3+x^2-4*x-4=0,x)
+
+                      [x = - 2, x = - 1, x = 2]
+
+% Hasil: x=-2, x=-1, dan x=2.
+% 
+% Contoh 3. Selesaikan persamaan x^4-5x^2+4=0.
+>:: factor(x^4-5*x^2+4)
+
+                   (x - 2) (x - 1) (x + 1) (x + 2)
+
+>:: solve(x^4-5*x^2+4=0,x)
+
+                   [x = - 2, x = 2, x = - 1, x = 1]
+
+% Hasil akar real: x=-2, -1, 1, dan 2.
+% 
+% Contoh 4. Selesaikan persamaan x^3-3x^2-4x+12=0.
+>:: factor(x^3-3*x^2-4*x+12)
+
+                       (x - 3) (x - 2) (x + 2)
+
+>:: solve(x^3-3*x^2-4*x+12=0,x)
+
+                       [x = - 2, x = 2, x = 3]
+
+% Hasil: x=-2, x=2, dan x=3.
+% 
+% Contoh 5. Selesaikan persamaan x^3-2x^2-5x+6=0.
+>:: factor(x^3-2*x^2-5*x+6)
+
+                       (x - 3) (x - 1) (x + 2)
+
+>:: solve(x^3-2*x^2-5*x+6=0,x)
+
+                       [x = 3, x = - 2, x = 1]
+
+% Hasil: x=-2, x=1, dan x=3.
+% 
+% * 5. PERSAMAAN RASIONAL
+% 
+% Persamaan rasional merupakan persamaan yang memuat pecahan aljabar.
+% Penyelesaian dilakukan dengan menghilangkan penyebut atau menggunakan
+% perintah solve.
+% 
+% Hal penting dalam persamaan rasional adalah menentukan syarat penyebut
+% tidak boleh sama dengan nol. Setiap hasil penyelesaian harus diperiksa
+% kembali pada persamaan awal.
+% 
+% Contoh 1. Selesaikan (x+1)/(x-2)=3. Syarat: x tidak sama dengan 2.
+>:: solve((x+1)/(x-2)=3,x)
+
+                                    7
+                               [x = -]
+                                    2
+
+% Hasil: x=7/2.
+% 
+% Contoh 2. Selesaikan 1/x+1/2=1. Syarat: x tidak sama dengan 0.
+>:: solve(1/x+1/2=1,x)
+
+                               [x = 2]
+
+% Hasil: x=2.
+% 
+% Contoh 3. Selesaikan (2x-1)/(x+3)=1. Syarat: x tidak sama dengan -3.
+>:: solve((2*x-1)/(x+3)=1,x)
+
+                               [x = 4]
+
+% Hasil: x=4.
+% 
+% Contoh 4. Selesaikan (x-4)/(x+1)=2. Syarat: x tidak sama dengan -1.
+>:: solve((x-4)/(x+1)=2,x)
+
+                              [x = - 6]
+
+% Hasil: x=-6.
+% 
+% * 6. PERSAMAAN IRASIONAL
+% 
+% Persamaan irasional merupakan persamaan yang memuat variabel di dalam
+% tanda akar. Penyelesaian dapat dilakukan dengan menguadratkan kedua
+% ruas persamaan.
+% 
+% Namun, penguadratan dapat menghasilkan solusi semu. Oleh karena itu,
+% setiap kandidat solusi harus diperiksa kembali pada persamaan awal.
+% 
+% Contoh 1. Selesaikan sqrt(x+1)=3.
+>:: solve(x+1=9,x)
+
+                               [x = 8]
+
+% Hasil: x=8.
+% 
+% Contoh 2. Selesaikan sqrt(2x+3)=x. Syarat: x>=0. Setelah kedua ruas
+% dikuadratkan diperoleh: x^2-2x-3=0.
+>:: solve(x^2-2*x-3=0,x)
+
+                           [x = 3, x = - 1]
+
+% Kandidat solusi: x=-1 dan x=3. Hanya x=3 yang memenuhi persamaan awal.
+% 
+% Contoh 3. Selesaikan sqrt(x+5)=x-1. Syarat: x>=1. Setelah kedua ruas
+% dikuadratkan diperoleh: (x-1)^2=x+5.
+>:: solve((x-1)^2-(x+5)=0,x)
+
+                           [x = 4, x = - 1]
+
+% Kandidat solusi: x=-1 dan x=4. Hanya x=4 yang memenuhi persamaan awal.
+% 
+% Contoh 4. Selesaikan sqrt(3x-2)=4.
+>:: solve(3*x-2=16,x)
+
+                               [x = 6]
+
+% Hasil: x=6.
+% 
+% * 7. SISTEM PERSAMAAN LINEAR
+% 
+% Sistem persamaan linear merupakan kumpulan dua atau lebih persamaan
+% yang harus dipenuhi secara bersamaan. Penyelesaian sistem persamaan
+% dapat dilakukan menggunakan perintah solve dengan memasukkan daftar
+% persamaan dan daftar variabel yang dicari.
+% 
+% A. SISTEM PERSAMAAN LINEAR DUA VARIABEL
+% 
+% Contoh 1. Selesaikan sistem persamaan: x+y=7 dan x-y=1.
+>:: solve([x+y=7,x-y=1],[x,y])
+
+                           [[x = 4, y = 3]]
+
+% Hasil: x=4 dan y=3.
+% 
+% Contoh 2. Selesaikan sistem persamaan: 2x+3y=12 dan x-y=1.
+>:: solve([2*x+3*y=12,x-y=1],[x,y])
+
+                           [[x = 3, y = 2]]
+
+% Hasil: x=3 dan y=2.
+% 
+% Contoh 3. Selesaikan sistem persamaan: 3x+y=11 dan x+2y=9.
+>:: solve([3*x+y=11,x+2*y=9],[x,y])
+
+                                13      16
+                          [[x = --, y = --]]
+                                5       5
+
+% Hasil: x=13/5 dan y=16/5.
+% 
+% B. SISTEM PERSAMAAN LINEAR TIGA VARIABEL
+% 
+% Sistem persamaan linear tiga variabel memuat tiga persamaan dengan
+% variabel x, y, dan z.
+% 
+% Contoh 1. Selesaikan sistem persamaan: x+y+z=6 2x-y+z=3 x+2y-z=2
+>:: solve([x+y+z=6,2*x-y+z=3,x+2*y-z=2],[x,y,z])
+
+                       [[x = 1, y = 2, z = 3]]
+
+% Hasil: x=1, y=2, dan z=3.
+% 
+% * 8. PERTIDAKSAMAAN LINEAR
+% 
+% Pertidaksamaan linear merupakan pertidaksamaan yang memiliki pangkat
+% tertinggi variabel satu. Simbol yang digunakan antara lain: >  berarti
+% lebih besar dari. <  berarti lebih kecil dari. >= berarti lebih besar
+% atau sama dengan. <= berarti lebih kecil atau sama dengan.
+% 
+% Untuk menyelesaikan pertidaksamaan, tentukan terlebih dahulu titik
+% batas dengan mengubah tanda pertidaksamaan menjadi tanda sama dengan.
+% Setelah itu, tentukan arah penyelesaian secara aljabar.
+% 
+% Jika kedua ruas dikalikan atau dibagi bilangan negatif, tanda
+% pertidaksamaan harus dibalik.
+% 
+% Contoh 1. Selesaikan 3x+2>11.
+>:: solve(3*x+2=11,x)
+
+                               [x = 3]
+
+% Titik batas: x=3. Himpunan solusi: x>3.
+% 
+% Contoh 2. Selesaikan 5x-4<16.
+>:: solve(5*x-4=16,x)
+
+                               [x = 4]
+
+% Titik batas: x=4. Himpunan solusi: x<4.
+% 
+% Contoh 3. Selesaikan -2x+3>=7.
+>:: solve(-2*x+3=7,x)
+
+                              [x = - 2]
+
+% Titik batas: x=-2. Himpunan solusi: x<=-2.
+% 
+% Contoh 4. Selesaikan 2(3x-1)<=4x+8.
+>:: solve(2*(3*x-1)=4*x+8,x)
+
+                               [x = 5]
+
+% Titik batas: x=5. Himpunan solusi: x<=5.
+% 
+% Contoh 5. Selesaikan 6x-5>2x+7.
+>:: solve(6*x-5=2*x+7,x)
+
+                               [x = 3]
+
+% Titik batas: x=3. Himpunan solusi: x>3.
+% 
+% * 9. PERTIDAKSAMAAN KUADRAT
+% 
+% Pertidaksamaan kuadrat merupakan pertidaksamaan yang memiliki pangkat
+% tertinggi variabel dua. Penyelesaian dilakukan dengan mencari akar
+% persamaan kuadrat yang berkaitan, kemudian menganalisis tanda pada
+% setiap interval garis bilangan.
+% 
+% Titik akar dapat dimasukkan atau tidak dimasukkan ke dalam himpunan
+% solusi bergantung pada tanda pertidaksamaan yang digunakan.
+% 
+% Contoh 1. Selesaikan x^2-5x+6>0.
+>:: factor(x^2-5*x+6)
+
+                           (x - 3) (x - 2)
+
+>:: solve(x^2-5*x+6=0,x)
+
+                            [x = 3, x = 2]
+
+% Akar persamaan adalah x=2 dan x=3. Himpunan solusi: x<2 atau x>3.
+% 
+% Contoh 2. Selesaikan x^2-5x+6<=0.
+>:: solve(x^2-5*x+6=0,x)
+
+                            [x = 3, x = 2]
+
+% Akar persamaan adalah x=2 dan x=3. Himpunan solusi: 2<=x<=3.
+% 
+% Contoh 3. Selesaikan -x^2+4x-3>0.
+>:: factor(-x^2+4*x-3)
+
+                          - (x - 3) (x - 1)
+
+>:: solve(-x^2+4*x-3=0,x)
+
+                            [x = 3, x = 1]
+
+% Akar persamaan adalah x=1 dan x=3. Himpunan solusi: 1<x<3.
+% 
+% Contoh 4. Selesaikan x^2-7x+10>=0.
+>:: factor(x^2-7*x+10)
+
+                           (x - 5) (x - 2)
+
+>:: solve(x^2-7*x+10=0,x)
+
+                            [x = 5, x = 2]
+
+% Akar persamaan adalah x=2 dan x=5. Himpunan solusi: x<=2 atau x>=5.
+% 
+% Contoh 5. Selesaikan x^2+x-12<0.
+>:: factor(x^2+x-12)
+
+                           (x - 3) (x + 4)
+
+>:: solve(x^2+x-12=0,x)
+
+                           [x = 3, x = - 4]
+
+% Akar persamaan adalah x=-4 dan x=3. Himpunan solusi: -4<x<3.
+% 
+% Contoh 6. Selesaikan x^2+2x+5>0.
+>:: solve(x^2+2*x+5=0,x)
+
+                     [x = - 2 I - 1, x = 2 I - 1]
+
+% Persamaan tidak memiliki akar real. Karena koefisien x^2 positif,
+% bentuk kuadrat selalu bernilai positif. Himpunan solusi: semua
+% bilangan real.
+% 
+% * 10. PERTIDAKSAMAAN RASIONAL
+% 
+% Pertidaksamaan rasional merupakan pertidaksamaan yang memuat pecahan
+% aljabar. Penyelesaian dilakukan dengan menentukan titik kritis, yaitu
+% nilai yang membuat pembilang atau penyebut nol.
+% 
+% Nilai yang membuat penyebut sama dengan nol harus selalu dikeluarkan
+% dari himpunan solusi. Selanjutnya, lakukan uji tanda pada setiap
+% interval.
+% 
+% Contoh 1. Selesaikan (x-2)/(x+1)>0.
+>:: solve(x-2=0,x)
+
+                               [x = 2]
+
+>:: solve(x+1=0,x)
+
+                              [x = - 1]
+
+% Titik kritis: x=2 dan x=-1. Himpunan solusi: x<-1 atau x>2.
+% 
+% Contoh 2. Selesaikan (x+3)/(x-4)<=0.
+>:: solve(x+3=0,x)
+
+                              [x = - 3]
+
+>:: solve(x-4=0,x)
+
+                               [x = 4]
+
+% Titik kritis: x=-3 dan x=4. Himpunan solusi: -3<=x<4.
+% 
+% Contoh 3. Selesaikan (x-4)/(x+2)<0.
+>:: solve(x-4=0,x)
+
+                               [x = 4]
+
+>:: solve(x+2=0,x)
+
+                              [x = - 2]
+
+% Titik kritis: x=4 dan x=-2. Himpunan solusi: -2<x<4.
+% 
+% Contoh 4. Selesaikan (x-1)^2/(x+2)>0.
+>:: solve(x-1=0,x)
+
+                               [x = 1]
+
+>:: solve(x+2=0,x)
+
+                              [x = - 2]
+
+% Titik kritis: x=1 dan x=-2. Himpunan solusi: x>-2 dengan x tidak sama
+% dengan 1.
+% 
+% * 11. NILAI MUTLAK DAN BENTUK AKAR
+% 
+% Nilai mutlak merupakan nilai suatu bilangan tanpa memperhatikan tanda
+% positif atau negatifnya. Untuk k positif, pertidaksamaan |A|<k setara
+% dengan -k<A<k. Sementara itu, |A|>=k setara dengan A<=-k atau A>=k.
+% 
+% Contoh 1. Selesaikan |x-2|<3.
+>:: solve(x-2=-3,x)
+
+                              [x = - 1]
+
+>:: solve(x-2=3,x)
+
+                               [x = 5]
+
+% Himpunan solusi: -1<x<5.
+% 
+% Contoh 2. Selesaikan |x+1|>=4.
+>:: solve(x+1=-4,x)
+
+                              [x = - 5]
+
+>:: solve(x+1=4,x)
+
+                               [x = 3]
+
+% Himpunan solusi: x<=-5 atau x>=3.
+% 
+% Contoh 3. Selesaikan |2x-1|<=5.
+>:: solve(2*x-1=-5,x)
+
+                              [x = - 2]
+
+>:: solve(2*x-1=5,x)
+
+                               [x = 3]
+
+% Himpunan solusi: -2<=x<=3.
+% 
+% Contoh 4. Selesaikan sqrt(x+2)<3. Domain: x>=-2. Titik batas diperoleh
+% dari x+2=9.
+>:: solve(x+2=9,x)
+
+                               [x = 7]
+
+% Himpunan solusi: -2<=x<7.
+% 
+% Contoh 5. Selesaikan sqrt(2x-1)>=3. Domain: x>=1/2. Titik batas
+% diperoleh dari 2x-1=9.
+>:: solve(2*x-1=9,x)
+
+                               [x = 5]
+
+% Himpunan solusi: x>=5.
+% 
+% * 12. PENERAPAN ALJABAR DALAM SOAL CERITA
+% 
+% Aljabar dapat digunakan untuk menyelesaikan berbagai permasalahan
+% dalam kehidupan sehari-hari. Langkah pertama adalah menentukan
+% variabel, kemudian menyusun model matematika dan menyelesaikannya.
+% 
+% Contoh 1. Umur adik adalah x tahun. Umur kakak empat tahun lebih tua
+% daripada adik. Jumlah umur keduanya adalah 30 tahun.
+>:: solve(x+(x+4)=30,x)
+
+                               [x = 13]
+
+% Umur adik adalah 13 tahun. Umur kakak adalah 17 tahun.
+% 
+% Contoh 2. Sebuah persegi panjang memiliki lebar x cm dan panjang x+3
+% cm. Kelilingnya adalah 30 cm.
+>:: solve(2*(x+x+3)=30,x)
+
+                               [x = 6]
+
+% Lebar persegi panjang adalah 6 cm. Panjang persegi panjang adalah 9
+% cm.
+% 
+% Contoh 3. Dua buku dan satu pena berharga 19 ribu rupiah. Satu buku
+% dan satu pena berharga 11 ribu rupiah. Tentukan harga satu buku dan
+% satu pena.
+>:: solve([2*b+p=19,b+p=11],[b,p])
+
+                           [[b = 8, p = 3]]
+
+% Harga satu buku adalah 8 ribu rupiah. Harga satu pena adalah 3 ribu
+% rupiah.
+% 
+% Contoh 4. Harga satu tiket adalah 25 ribu rupiah. Jika anggaran yang
+% tersedia 200 ribu rupiah, tentukan jumlah tiket yang dapat dibeli.
+>:: solve(25*n=200,n)
+
+                               [n = 8]
+
+% Jumlah tiket yang dapat dibeli adalah 8 tiket.
+% 
+% Contoh 5. Tinggi suatu benda dinyatakan dengan fungsi h(t)=-5t^2+20t.
+% Tentukan waktu ketika benda berada pada ketinggian nol.
+>:: solve(-5*t^2+20*t=0,t)
+
+                            [t = 0, t = 4]
+
+% Diperoleh t=0 dan t=4. Tinggi benda bernilai positif pada 0<t<4.
+% 
+% Contoh 6. Sebuah persegi panjang memiliki luas 40 cm^2. Lebarnya
+% adalah x cm dan panjangnya x+3 cm. Tentukan ukuran persegi panjang
+% tersebut.
+>:: solve(x*(x+3)=40,x)
+
+                           [x = - 8, x = 5]
+
+% Diperoleh x=-8 atau x=5. Karena ukuran tidak mungkin negatif, lebar
+% persegi panjang adalah 5 cm dan panjangnya adalah 8 cm.
+% 
+% * 13. PEMERIKSAAN HASIL PERHITUNGAN
+% 
+% Pemeriksaan dilakukan untuk memastikan bahwa hasil perhitungan sesuai
+% dengan persamaan awal. Salah satu cara yang dapat digunakan adalah
+% melakukan substitusi nilai variabel ke persamaan.
+% 
+% Jika selisih kedua ruas bernilai nol, berarti kedua ruas memiliki
+% nilai yang sama.
+% 
+% Contoh 1. Periksa x=2 pada persamaan x^2-5x+6=0.
+>:: subst(x=2,x^2-5*x+6)
+
+                                  0
+
+% Hasil 0 menunjukkan bahwa x=2 memenuhi persamaan.
+% 
+% Contoh 2. Periksa x=-3 pada persamaan 3x-4=2x-7.
+>:: ratsimp(subst(x=-3,3*x-4)-subst(x=-3,2*x-7))
+
+                                  0
+
+% Hasil 0 menunjukkan bahwa kedua ruas sama.
+% 
+% Contoh 3. Periksa identitas perkalian.
+>:: ratsimp((x+2)*(x+3)-(x^2+5*x+6))
+
+                                  0
+
+% Hasil 0 menunjukkan bahwa kedua bentuk setara.
+% 
+% Contoh 4. Kembangkan kembali hasil pemfaktoran.
+>:: expand((x-3)*(x-1))
+
+                              2
+                             x  - 4 x + 3
+
+% Hasil: x^2-4x+3.
+% 
+% * 14. LATIHAN MANDIRI
+% 
+% Latihan berikut digunakan untuk menguji pemahaman terhadap materi
+% persamaan dan pertidaksamaan. Kerjakan setiap soal menggunakan
+% perintah EMT dan periksa kembali hasil yang diperoleh.
+% 
+% A. PERSAMAAN LINEAR
+% 
+>:: solve(7*x-9=26,x)
+
+                               [x = 5]
+
+>:: solve(4*(2*x+1)=3*x+18,x)
+
+                                    14
+                               [x = --]
+                                    5
+
+>:: solve(6*x-5=2*x+7,x)
+
+                               [x = 3]
+
+>:: solve(3*x+4=x+8,x)
+
+                               [x = 2]
+
+% 
+% B. PERSAMAAN KUADRAT
+% 
+>:: factor(x^2-9*x+20)
+
+                           (x - 5) (x - 4)
+
+>:: solve(x^2-9*x+20=0,x)
+
+                            [x = 4, x = 5]
+
+>:: factor(2*x^2+x-6)
+
+                          (x + 2) (2 x - 3)
+
+>:: solve(2*x^2+x-6=0,x)
+
+                                3
+                           [x = -, x = - 2]
+                                2
+
+% 
+% C. PERSAMAAN POLINOM
+% 
+>:: factor(x^3-4*x^2-x+4)
+
+                       (x - 4) (x - 1) (x + 1)
+
+>:: solve(x^3-4*x^2-x+4=0,x)
+
+                       [x = 4, x = - 1, x = 1]
+
+% 
+% D. PERSAMAAN RASIONAL Perhatikan bahwa x tidak sama dengan 3.
+% 
+>:: solve((x+2)/(x-3)=2,x)
+
+                               [x = 8]
+
+% 
+% E. PERSAMAAN IRASIONAL Selesaikan sqrt(3x+1)=4.
+% 
+>:: solve(3*x+1=16,x)
+
+                               [x = 5]
+
+% Periksa domain dan substitusikan hasil ke persamaan awal.
+% 
+% F. PERTIDAKSAMAAN LINEAR Selesaikan 4x-7>9.
+% 
+>:: solve(4*x-7=9,x)
+
+                               [x = 4]
+
+% Gunakan titik batas untuk menentukan arah solusi.
+% 
+% G. PERTIDAKSAMAAN KUADRAT Selesaikan x^2-7x+10>=0.
+% 
+>:: factor(x^2-7*x+10)
+
+                           (x - 5) (x - 2)
+
+>:: solve(x^2-7*x+10=0,x)
+
+                            [x = 5, x = 2]
+
+% Lanjutkan dengan melakukan uji tanda interval.
+% 
+% H. PERTIDAKSAMAAN RASIONAL Selesaikan (x-4)/(x+2)<0.
+% 
+>:: solve(x-4=0,x)
+
+                               [x = 4]
+
+>:: solve(x+2=0,x)
+
+                              [x = - 2]
+
+% Lanjutkan dengan uji tanda dan keluarkan x=-2.
+% 
+% I. PERTIDAKSAMAAN NILAI MUTLAK Selesaikan |2x-1|<=5.
+% 
+>:: solve(2*x-1=-5,x)
+
+                              [x = - 2]
+
+>:: solve(2*x-1=5,x)
+
+                               [x = 3]
+
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+% Gabungkan kedua batas untuk memperoleh himpunan solusi.
+% 
+% * KESIMPULAN
+% 
+% Persamaan dan pertidaksamaan merupakan bagian penting
+% dalam materi aljabar. Persamaan linear diselesaikan
+% dengan mengisolasi variabel, sedangkan persamaan kuadrat
+% dan polinom dapat diselesaikan melalui pemfaktoran
+% atau menggunakan perintah solve.
+% 
+% Persamaan rasional dan irasional memerlukan perhatian
+% khusus terhadap syarat domain serta pemeriksaan
+% kembali kandidat solusi yang diperoleh.
+% 
+% Pertidaksamaan diselesaikan dengan menentukan titik batas,
+% menganalisis tanda pada setiap interval, dan memperhatikan
+% apakah titik batas termasuk dalam himpunan solusi.
+% Pada pertidaksamaan rasional, nilai yang membuat
+% penyebut bernilai nol harus dikeluarkan dari solusi.
+% 
+% Euler Math Toolbox membantu proses perhitungan simbolik
+% melalui berbagai perintah yang tersedia pada Maxima.
+% Meskipun demikian, pemahaman konsep dan langkah
+% penyelesaian secara matematis tetap diperlukan agar
+% hasil perhitungan dapat dipahami dan diperiksa dengan benar.

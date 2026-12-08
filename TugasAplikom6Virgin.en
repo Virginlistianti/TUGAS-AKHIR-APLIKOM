@@ -1,0 +1,1882 @@
+﻿
+% * MENGGAMBAR GRAFIK 2D DENGAN EULER MATH TOOLBOX (EMT)
+% * PENGENALAN, PEMAHAMAN, DAN LATIHAN PENGGUNAAN
+% 
+% Nama : Virgin Listianti NIM  : 25030630020
+% 
+% ============================================================
+% PENDAHULUAN
+% ============================================================
+% 
+% Grafik dua dimensi merupakan representasi visual hubungan antara dua
+% variabel, yaitu x dan y, pada bidang koordinat.
+% 
+% Grafik dapat digunakan untuk menunjukkan pola perubahan suatu fungsi,
+% membandingkan beberapa persamaan, mengamati titik potong, serta
+% memahami karakteristik suatu kurva.
+% 
+% Euler Math Toolbox (EMT) merupakan perangkat lunak matematika yang
+% menyediakan fasilitas perhitungan numerik, aljabar simbolik, dan
+% visualisasi grafik matematika.
+% 
+% Salah satu perintah yang digunakan untuk menggambar grafik fungsi satu
+% variabel adalah plot2d().
+% 
+% Bentuk umum perintah: plot2d("ekspresi fungsi",batas bawah x,batas
+% atas x):
+% 
+% Keterangan: - Ekspresi fungsi ditulis di dalam tanda kutip. - Batas
+% bawah merupakan nilai minimum x yang ditampilkan. - Batas atas
+% merupakan nilai maksimum x yang ditampilkan. - Tanda titik dua
+% digunakan pada akhir perintah.
+% 
+% CONTOH DASAR:
+>plot2d("x^2",-4,4):
+ %image% TugasAplikom6Virgin-001.png
+% 
+% Grafik tersebut merupakan parabola yang terbuka ke atas. Titik
+% puncaknya berada di (0,0) dan simetris terhadap sumbu y.
+% 
+% 
+% ============================================================ BAGIAN 1.
+% MENGGAMBAR GRAFIK PASANGAN NILAI X DAN Y
+% ============================================================
+% 
+% 1.1 PENGERTIAN
+% 
+% Grafik pasangan nilai x dan y dibentuk dari pasangan terurut (x,y).
+% Setiap pasangan menyatakan satu titik pada bidang koordinat.
+% 
+% Nilai y dapat diperoleh dengan memasukkan nilai x ke dalam suatu
+% fungsi. Dengan mengamati beberapa pasangan nilai, kita dapat
+% mengetahui pola perubahan fungsi.
+% 
+% Perintah plot2d() digunakan untuk menggambarkan kurva fungsi pada
+% interval tertentu.
+% 
+% 1.2 CONTOH 1: FUNGSI KUADRAT y = x^2
+% 
+% Fungsi kuadrat memiliki pangkat tertinggi variabel x sebesar dua. Pada
+% contoh ini, setiap nilai x dikuadratkan.
+% 
+% Pasangan nilai yang diperoleh: (-3,9), (-2,4), (-1,1), (0,0), (1,1),
+% (2,4), dan (3,9).
+% 
+% PERINTAH EMT:
+>plot2d("x^2",-3,3):
+ %image% TugasAplikom6Virgin-002.png
+% 
+% ANALISIS: Grafik berbentuk parabola terbuka ke atas. Nilai fungsi
+% tidak pernah negatif. Titik terendah atau titik puncaknya adalah
+% (0,0). Grafik simetris terhadap sumbu y.
+% 
+% 1.3 CONTOH 2: FUNGSI LINEAR y = 2x + 1
+% 
+% Fungsi linear memiliki pangkat tertinggi variabel x sebesar satu dan
+% grafiknya berbentuk garis lurus.
+% 
+% PERINTAH EMT:
+>plot2d("2*x+1",-4,4):
+ %image% TugasAplikom6Virgin-003.png
+% 
+% ANALISIS: Gradien garis adalah 2. Titik potong sumbu y adalah (0,1).
+% Titik potong sumbu x adalah (-0.5,0). Grafik meningkat dari kiri ke
+% kanan.
+% 
+% 1.4 CONTOH 3: PERBANDINGAN FUNGSI KUADRAT DAN KUBIK
+% 
+% Fungsi kuadrat memiliki bentuk y = x^2, sedangkan fungsi kubik
+% memiliki bentuk y = x^3.
+% 
+% Grafik fungsi kuadrat:
+>plot2d("x^2",-3,3):
+ %image% TugasAplikom6Virgin-004.png
+% 
+% Grafik fungsi kubik:
+>plot2d("x^3",-3,3):
+ %image% TugasAplikom6Virgin-005.png
+% 
+% ANALISIS: Fungsi kuadrat selalu bernilai tidak negatif. Fungsi kubik
+% bernilai negatif ketika x negatif dan positif ketika x positif. Fungsi
+% kuadrat simetris terhadap sumbu y. Fungsi kubik simetris terhadap
+% titik asal.
+% 
+% 1.5 LATIHAN 1: GRAFIK FUNGSI LINEAR
+% 
+% Soal: Gambarkan fungsi y = 3x - 2 pada interval -3 sampai 3.
+% 
+>plot2d("3*x-2",-3,3):
+ %image% TugasAplikom6Virgin-006.png
+% 
+% PEMBAHASAN: Grafik merupakan garis lurus dengan gradien 3. Jika x = 0,
+% maka y = -2. Titik potong sumbu y adalah (0,-2).
+% 
+% Untuk mencari titik potong sumbu x: 3x - 2 = 0 3x = 2 x = 2/3
+% 
+% Titik potong sumbu x adalah (2/3,0).
+% 
+% 1.6 LATIHAN 2: GRAFIK FUNGSI KUADRAT
+% 
+% Soal: Gambarkan y = -x^2 + 4 pada interval -3 sampai 3.
+% 
+>plot2d("-x^2+4",-3,3):
+ %image% TugasAplikom6Virgin-007.png
+% 
+% PEMBAHASAN: Grafik merupakan parabola yang terbuka ke bawah. Titik
+% puncaknya adalah (0,4).
+% 
+% Untuk mencari titik potong sumbu x: -x^2 + 4 = 0 x^2 = 4 x = -2 atau x
+% = 2
+% 
+% Titik potong sumbu x adalah (-2,0) dan (2,0).
+% 
+% 
+% ============================================================ BAGIAN 2.
+% MENGATUR RENTANG DAN TAMPILAN GRAFIK
+% ============================================================
+% 
+% 2.1 PENGERTIAN
+% 
+% Rentang grafik menentukan bagian bidang koordinat yang akan
+% ditampilkan pada jendela grafik.
+% 
+% Perubahan batas bawah dan batas atas x akan mengubah bagian kurva yang
+% terlihat, tetapi tidak mengubah persamaan fungsi yang digambarkan.
+% 
+% Ukuran tampilan grafik juga dapat diamati dengan memperbesar atau
+% memperkecil jendela grafik EMT.
+% 
+% 2.2 CONTOH 1: MENGUBAH RENTANG HORIZONTAL
+% 
+% Grafik fungsi x^2 dengan rentang -2 sampai 2:
+>plot2d("x^2",-2,2):
+ %image% TugasAplikom6Virgin-008.png
+% 
+% Grafik fungsi x^2 dengan rentang -6 sampai 6:
+>plot2d("x^2",-6,6):
+ %image% TugasAplikom6Virgin-009.png
+% 
+% ANALISIS: Kedua perintah menggunakan persamaan yang sama. Perbedaannya
+% terletak pada rentang horizontal. Rentang yang lebih kecil
+% memperlihatkan bagian kurva secara lebih dekat, sedangkan rentang
+% lebih besar memperlihatkan bagian kurva yang lebih luas.
+% 
+% 2.3 CONTOH 2: GRAFIK FUNGSI TRIGONOMETRI
+% 
+% Fungsi sinus:
+>plot2d("sin(x)",-2*pi,2*pi):
+ %image% TugasAplikom6Virgin-010.png
+% 
+% Fungsi kosinus:
+>plot2d("cos(x)",-2*pi,2*pi):
+ %image% TugasAplikom6Virgin-011.png
+% 
+% ANALISIS: Fungsi sinus dan kosinus merupakan fungsi periodik. Grafik
+% sinus melalui titik asal (0,0). Grafik kosinus memiliki nilai 1 ketika
+% x = 0. Keduanya mempunyai amplitudo 1 dan periode 2*pi.
+% 
+% 2.4 CONTOH 3: FUNGSI RASIONAL
+% 
+% Fungsi yang digunakan: y = 1/(1+x^2)
+% 
+>plot2d("1/(1+x^2)",-5,5):
+ %image% TugasAplikom6Virgin-012.png
+% 
+% ANALISIS: Fungsi selalu bernilai positif. Nilai maksimum terjadi pada
+% titik (0,1). Ketika nilai mutlak x semakin besar, nilai fungsi semakin
+% mendekati nol.
+% 
+% 2.5 LATIHAN 3: PERUBAHAN RENTANG FUNGSI SINUS
+% 
+% Soal: Gambarkan y = sin(x) pada interval -pi sampai pi, kemudian pada
+% interval -4*pi sampai 4*pi.
+% 
+>plot2d("sin(x)",-pi,pi):
+ %image% TugasAplikom6Virgin-013.png
+% 
+>plot2d("sin(x)",-4*pi,4*pi):
+ %image% TugasAplikom6Virgin-014.png
+% 
+% PEMBAHASAN: Interval -pi sampai pi memperlihatkan satu gelombang utama
+% fungsi sinus. Interval -4*pi sampai 4*pi memperlihatkan lebih banyak
+% pengulangan gelombang. Perubahan rentang tidak mengubah bentuk dasar
+% fungsi.
+% 
+% 
+% ============================================================ BAGIAN 3.
+% MEMBANDINGKAN SEKUMPULAN KURVA
+% ============================================================
+% 
+% 3.1 PENGERTIAN
+% 
+% Perbandingan kurva dilakukan untuk mengetahui perbedaan bentuk,
+% posisi, kemiringan, dan karakteristik beberapa fungsi matematika.
+% 
+% Setiap fungsi dapat digambarkan menggunakan perintah plot2d() dengan
+% rentang x yang sama.
+% 
+% Catatan: Setiap perintah plot2d di bawah dijalankan secara terpisah.
+% Perintah-perintah ini tidak otomatis menggabungkan kurva dalam satu
+% bidang grafik.
+% 
+% 3.2 CONTOH 1: MEMBANDINGKAN FUNGSI LINEAR
+% 
+% Fungsi pertama:
+>plot2d("x",-4,4):
+ %image% TugasAplikom6Virgin-015.png
+% 
+% Fungsi kedua:
+>plot2d("2*x",-4,4):
+ %image% TugasAplikom6Virgin-016.png
+% 
+% Fungsi ketiga:
+>plot2d("-x",-4,4):
+ %image% TugasAplikom6Virgin-017.png
+% 
+% ANALISIS: Ketiga grafik melalui titik asal. Fungsi y = 2x mempunyai
+% gradien 2. Fungsi y = x mempunyai gradien 1. Fungsi y = -x mempunyai
+% gradien -1. Gradien menentukan kemiringan garis.
+% 
+% 3.3 CONTOH 2: MEMBANDINGKAN FUNGSI KUADRAT
+% 
+% Fungsi pertama:
+>plot2d("x^2",-3,3):
+ %image% TugasAplikom6Virgin-018.png
+% 
+% Fungsi kedua:
+>plot2d("2*x^2",-3,3):
+ %image% TugasAplikom6Virgin-019.png
+% 
+% Fungsi ketiga:
+>plot2d("0.5*x^2",-3,3):
+ %image% TugasAplikom6Virgin-020.png
+% 
+% ANALISIS: Ketiga grafik mempunyai titik puncak (0,0). Semua parabola
+% terbuka ke atas. Koefisien yang lebih besar membuat parabola lebih
+% sempit. Koefisien yang lebih kecil membuat parabola lebih lebar.
+% 
+% 3.4 CONTOH 3: MEMBANDINGKAN FUNGSI TRIGONOMETRI
+% 
+% Fungsi sinus:
+>plot2d("sin(x)",-2*pi,2*pi):
+ %image% TugasAplikom6Virgin-021.png
+% 
+% Fungsi kosinus:
+>plot2d("cos(x)",-2*pi,2*pi):
+ %image% TugasAplikom6Virgin-022.png
+% 
+% Fungsi sinus dengan frekuensi lebih besar:
+>plot2d("sin(2*x)",-2*pi,2*pi):
+ %image% TugasAplikom6Virgin-023.png
+% 
+% ANALISIS: Fungsi sin(x) dan cos(x) memiliki amplitudo 1. Periode kedua
+% fungsi tersebut adalah 2*pi. Fungsi sin(2*x) memiliki periode pi.
+% Faktor 2 di dalam argumen sinus membuat gelombang mengalami
+% pengulangan lebih cepat.
+% 
+% 3.5 LATIHAN 4: PERGESERAN GRAFIK KUADRAT
+% 
+% Soal: Bandingkan fungsi y = x^2, y = x^2+2, dan y = x^2-2 pada
+% interval -3 sampai 3.
+% 
+>plot2d("x^2",-3,3):
+ %image% TugasAplikom6Virgin-024.png
+% 
+>plot2d("x^2+2",-3,3):
+ %image% TugasAplikom6Virgin-025.png
+% 
+>plot2d("x^2-2",-3,3):
+ %image% TugasAplikom6Virgin-026.png
+% 
+% PEMBAHASAN: Ketiga grafik mempunyai bentuk dan lebar yang sama. Grafik
+% x^2+2 bergeser dua satuan ke atas. Grafik x^2-2 bergeser dua satuan ke
+% bawah. Titik puncaknya berturut-turut adalah: (0,0), (0,2), dan
+% (0,-2).
+% 
+% 
+% ============================================================ BAGIAN 4.
+% MENGAMATI GRAFIK SECARA INTERAKTIF
+% ============================================================
+% 
+% 4.1 PENGERTIAN
+% 
+% Grafik interaktif merupakan grafik yang dapat diamati melalui tindakan
+% pengguna pada jendela grafik.
+% 
+% Beberapa tindakan yang dapat dilakukan antara lain: - Zoom in untuk
+% memperbesar tampilan. - Zoom out untuk memperkecil tampilan. - Pan
+% untuk menggeser tampilan. - Mengubah rentang pengamatan.
+% 
+% Fasilitas tersebut membantu pengguna mengamati bagian tertentu dari
+% kurva tanpa mengubah persamaan fungsi.
+% 
+% 4.2 CONTOH 1: FUNGSI RASIONAL DENGAN ASIMTOT
+% 
+% Fungsi yang digunakan: y = 1/(x^2-1)
+% 
+>plot2d("1/(x^2-1)",-4,4):
+ %image% TugasAplikom6Virgin-027.png
+% 
+% ANALISIS: Fungsi tidak terdefinisi ketika x = -1 dan x = 1. Kedua
+% nilai tersebut merupakan letak asimtot tegak. Pengamatan dapat
+% difokuskan pada daerah sekitar x = -1 dan x = 1 menggunakan fasilitas
+% zoom.
+% 
+% 4.3 CONTOH 2: FUNGSI EKSPONENSIAL
+% 
+% Fungsi eksponensial mempunyai bentuk y = exp(x).
+% 
+>plot2d("exp(x)",-4,4):
+ %image% TugasAplikom6Virgin-028.png
+% 
+% ANALISIS: Fungsi eksponensial selalu bernilai positif. Grafik
+% meningkat dari kiri ke kanan. Grafik melalui titik (0,1).
+% 
+% 4.4 CONTOH 3: FUNGSI LOGARITMA
+% 
+% Fungsi logaritma natural ditulis y = log(x). Domain fungsi adalah x >
+% 0.
+% 
+>plot2d("log(x)",0.05,5):
+ %image% TugasAplikom6Virgin-029.png
+% 
+% ANALISIS: Grafik melalui titik (1,0). Fungsi meningkat pada domainnya.
+% Grafik mempunyai asimtot tegak pada x = 0.
+% 
+% 4.5 LATIHAN 5: FUNGSI y = 1/x
+% 
+% Soal: Gambarkan fungsi y = 1/x pada interval -5 sampai 5.
+% 
+>plot2d("1/x",-5,5):
+ %image% TugasAplikom6Virgin-030.png
+% 
+% PEMBAHASAN: Fungsi tidak terdefinisi ketika x = 0. Grafik memiliki dua
+% cabang. Asimtot tegaknya adalah x = 0. Asimtot horizontalnya adalah y
+% = 0. Perhatikan perilaku grafik di sekitar x = 0.
+% 
+% 
+% ============================================================ BAGIAN 5.
+% MENGGAMBAR KURVA FUNGSI PARAMETRIK
+% ============================================================
+% 
+% 5.1 PENGERTIAN
+% 
+% Fungsi parametrik merupakan fungsi yang koordinat x dan y dinyatakan
+% melalui suatu parameter yang sama, biasanya t.
+% 
+% Bentuk umumnya: x = f(t) y = g(t)
+% 
+% Ketika parameter t berubah pada interval tertentu, pasangan koordinat
+% (x(t),y(t)) membentuk suatu kurva.
+% 
+% Perintah plot2d() digunakan untuk menggambarkan bentuk kurva tersebut
+% melalui cabang fungsi eksplisit apabila persamaan dapat diubah menjadi
+% y sebagai fungsi x.
+% 
+% 5.2 CONTOH 1: LINGKARAN SATUAN
+% 
+% Persamaan lingkaran parametrik: x = cos(t) y = sin(t)
+% 
+% Dengan identitas: cos(t)^2 + sin(t)^2 = 1
+% 
+% Persamaan tersebut membentuk lingkaran satuan. Bagian atas lingkaran:
+>plot2d("sqrt(1-x^2)",-1,1):
+ %image% TugasAplikom6Virgin-031.png
+% 
+% Bagian bawah lingkaran:
+>plot2d("-sqrt(1-x^2)",-1,1):
+ %image% TugasAplikom6Virgin-032.png
+% 
+% ANALISIS: Kedua cabang jika digabungkan membentuk lingkaran dengan
+% pusat (0,0) dan jari-jari 1.
+% 
+% 5.3 CONTOH 2: ELIPS
+% 
+% Persamaan elips: x^2/9 + y^2/4 = 1
+% 
+% Bagian atas elips:
+>plot2d("2*sqrt(1-x^2/9)",-3,3):
+ %image% TugasAplikom6Virgin-033.png
+% 
+% Bagian bawah elips:
+>plot2d("-2*sqrt(1-x^2/9)",-3,3):
+ %image% TugasAplikom6Virgin-034.png
+% 
+% ANALISIS: Elips mempunyai pusat (0,0). Setengah sumbu horizontal
+% adalah 3. Setengah sumbu vertikal adalah 2. Titik ujung horizontal
+% adalah (-3,0) dan (3,0). Titik ujung vertikal adalah (0,-2) dan (0,2).
+% 
+% 5.4 CONTOH 3: PARABOLA MENYAMPING
+% 
+% Persamaan parametrik: x = t^2 y = t
+% 
+% Dengan mengeliminasi parameter diperoleh: x = y^2
+% 
+% Bentuk eksplisit: y = sqrt(x) dan y = -sqrt(x).
+% 
+% Bagian atas:
+>plot2d("sqrt(x)",0,5):
+ %image% TugasAplikom6Virgin-035.png
+% 
+% Bagian bawah:
+>plot2d("-sqrt(x)",0,5):
+ %image% TugasAplikom6Virgin-036.png
+% 
+% ANALISIS: Kedua cabang membentuk parabola yang membuka ke kanan. Titik
+% puncaknya adalah (0,0). Grafik simetris terhadap sumbu x.
+% 
+% 5.5 LATIHAN 6: ELIPS
+% 
+% Soal: Gambarkan elips x^2/16 + y^2/9 = 1.
+% 
+>plot2d("3*sqrt(1-x^2/16)",-4,4):
+ %image% TugasAplikom6Virgin-037.png
+% 
+>plot2d("-3*sqrt(1-x^2/16)",-4,4):
+ %image% TugasAplikom6Virgin-038.png
+% 
+% PEMBAHASAN: Pusat elips adalah (0,0). Setengah sumbu horizontal adalah
+% 4. Setengah sumbu vertikal adalah 3. Titik ujung horizontal adalah
+% (-4,0) dan (4,0). Titik ujung vertikal adalah (0,-3) dan (0,3).
+% 
+% Catatan: Kedua grafik merupakan cabang atas dan bawah. Keduanya perlu
+% diamati sebagai satu bentuk elips.
+% 
+% 
+% ============================================================ BAGIAN 6.
+% MENGGAMBAR KURVA FUNGSI IMPLISIT
+% ============================================================
+% 
+% 6.1 PENGERTIAN
+% 
+% Persamaan implisit menyatakan hubungan antara variabel x dan y dalam
+% satu persamaan.
+% 
+% Contoh: x^2 + y^2 = 9
+% 
+% Persamaan tersebut tidak langsung ditulis dalam bentuk y = f(x).
+% Namun, persamaan dapat diubah menjadi dua cabang fungsi eksplisit
+% apabila memungkinkan.
+% 
+% 6.2 CONTOH 1: LINGKARAN
+% 
+% Persamaan: x^2 + y^2 = 9
+% 
+% Diubah menjadi: y = sqrt(9-x^2) y = -sqrt(9-x^2)
+% 
+% Bagian atas:
+>plot2d("sqrt(9-x^2)",-3,3):
+ %image% TugasAplikom6Virgin-039.png
+% 
+% Bagian bawah:
+>plot2d("-sqrt(9-x^2)",-3,3):
+ %image% TugasAplikom6Virgin-040.png
+% 
+% ANALISIS: Lingkaran mempunyai pusat (0,0). Jari-jari lingkaran adalah
+% 3. Titik potong sumbu x adalah (-3,0) dan (3,0). Titik potong sumbu y
+% adalah (0,-3) dan (0,3).
+% 
+% 6.3 CONTOH 2: ELIPS
+% 
+% Persamaan: x^2/4 + y^2 = 1
+% 
+% Bagian atas:
+>plot2d("sqrt(1-x^2/4)",-2,2):
+ %image% TugasAplikom6Virgin-041.png
+% 
+% Bagian bawah:
+>plot2d("-sqrt(1-x^2/4)",-2,2):
+ %image% TugasAplikom6Virgin-042.png
+% 
+% ANALISIS: Grafik merupakan elips yang berpusat di (0,0). Setengah
+% sumbu horizontal adalah 2. Setengah sumbu vertikal adalah 1. Titik
+% ujungnya adalah (-2,0), (2,0), (0,-1), dan (0,1).
+% 
+% 6.4 CONTOH 3: PARABOLA y^2 = x
+% 
+% Persamaan implisit: y^2 = x
+% 
+% Bentuk eksplisit: y = sqrt(x) y = -sqrt(x)
+% 
+% Bagian atas:
+>plot2d("sqrt(x)",0,5):
+ %image% TugasAplikom6Virgin-043.png
+% 
+% Bagian bawah:
+>plot2d("-sqrt(x)",0,5):
+ %image% TugasAplikom6Virgin-044.png
+% 
+% ANALISIS: Grafik membentuk parabola yang membuka ke kanan. Titik
+% puncaknya adalah (0,0). Grafik simetris terhadap sumbu x.
+% 
+% 6.5 LATIHAN 7: LINGKARAN BERJARI-JARI 4
+% 
+% Soal: Gambarkan persamaan x^2 + y^2 = 16.
+% 
+>plot2d("sqrt(16-x^2)",-4,4):
+ %image% TugasAplikom6Virgin-045.png
+% 
+>plot2d("-sqrt(16-x^2)",-4,4):
+ %image% TugasAplikom6Virgin-046.png
+% 
+% PEMBAHASAN: Pusat lingkaran adalah (0,0). Jari-jari lingkaran adalah
+% 4. Titik potong sumbu x adalah (-4,0) dan (4,0). Titik potong sumbu y
+% adalah (0,-4) dan (0,4).
+% 
+% 
+% ============================================================ BAGIAN 7.
+% MENGGAMBAR KURVA PADA BIDANG KOMPLEKS
+% ============================================================
+% 
+% 7.1 PENGERTIAN
+% 
+% Bilangan kompleks memiliki bentuk: z = x + i*y
+% 
+% Dengan: x adalah bagian real. y adalah bagian imajiner. i merupakan
+% satuan imajiner.
+% 
+% Bidang kompleks menggunakan sumbu horizontal untuk bagian real dan
+% sumbu vertikal untuk bagian imajiner.
+% 
+% Modulus bilangan kompleks menyatakan jarak suatu titik terhadap titik
+% asal.
+% 
+% 7.2 CONTOH 1: LINGKARAN SATUAN
+% 
+% Lingkaran satuan memenuhi: |z| = 1
+% 
+% Bentuk persamaannya: x^2 + y^2 = 1
+% 
+% Bagian atas:
+>plot2d("sqrt(1-x^2)",-1,1):
+ %image% TugasAplikom6Virgin-047.png
+% 
+% Bagian bawah:
+>plot2d("-sqrt(1-x^2)",-1,1):
+ %image% TugasAplikom6Virgin-048.png
+% 
+% ANALISIS: Grafik membentuk lingkaran satuan. Pusatnya berada di titik
+% asal. Jarak setiap titik pada lingkaran ke titik asal adalah 1.
+% 
+% 7.3 CONTOH 2: MODULUS TETAP 2
+% 
+% Syarat: |z| = 2
+% 
+% Persamaan: x^2 + y^2 = 4
+% 
+% Bagian atas:
+>plot2d("sqrt(4-x^2)",-2,2):
+ %image% TugasAplikom6Virgin-049.png
+% 
+% Bagian bawah:
+>plot2d("-sqrt(4-x^2)",-2,2):
+ %image% TugasAplikom6Virgin-050.png
+% 
+% ANALISIS: Himpunan titik membentuk lingkaran berpusat di (0,0).
+% Jari-jari lingkaran adalah 2. Modulus menunjukkan jarak titik kompleks
+% dari titik asal.
+% 
+% 7.4 CONTOH 3: GARIS HORIZONTAL
+% 
+% Bagian imajiner bernilai -1 dinyatakan dengan: Im(z) = -1
+% 
+% Pada bidang koordinat, persamaan tersebut menjadi: y = -1
+% 
+>plot2d("-1",-4,4):
+ %image% TugasAplikom6Virgin-051.png
+% 
+% ANALISIS: Grafik merupakan garis horizontal. Semua titik pada garis
+% memiliki koordinat y = -1.
+% 
+% Catatan: Persamaan Re(z) = 2 merupakan garis vertikal x = 2. Garis
+% vertikal tidak dapat dinyatakan sebagai y=f(x) menggunakan bentuk
+% dasar plot2d() dalam notebook ini.
+% 
+% 7.5 LATIHAN 8: MODULUS BILANGAN KOMPLEKS
+% 
+% Soal: Gambarkan himpunan bilangan kompleks dengan |z| = 3.
+% 
+>plot2d("sqrt(9-x^2)",-3,3):
+ %image% TugasAplikom6Virgin-052.png
+% 
+>plot2d("-sqrt(9-x^2)",-3,3):
+ %image% TugasAplikom6Virgin-053.png
+% 
+% PEMBAHASAN: Himpunan |z| = 3 membentuk lingkaran. Pusatnya adalah
+% titik asal (0,0). Jari-jarinya adalah 3. Modulus menyatakan jarak
+% bilangan kompleks dari titik asal.
+% 
+% 
+% ============================================================ BAGIAN 8.
+% DAERAH YANG DIBATASI OLEH BEBERAPA KURVA
+% ============================================================
+% 
+% 8.1 PENGERTIAN
+% 
+% Daerah antara kurva merupakan himpunan titik yang terletak di antara
+% dua atau lebih grafik pada interval tertentu.
+% 
+% Batas daerah dapat ditentukan melalui titik potong kurva. Luas daerah
+% dapat dihitung menggunakan integral tentu.
+% 
+% Jika f(x) berada di atas g(x), maka:
+% 
+% A = integral dari a sampai b [f(x)-g(x)] dx
+% 
+% 8.2 CONTOH 1: DAERAH ANTARA y = x DAN y = x^2
+% 
+% Grafik fungsi pertama:
+>plot2d("x",-1,2):
+ %image% TugasAplikom6Virgin-054.png
+% 
+% Grafik fungsi kedua:
+>plot2d("x^2",-1,2):
+ %image% TugasAplikom6Virgin-055.png
+% 
+% ANALISIS: Titik potong diperoleh dari: x = x^2 x(x-1) = 0 x = 0 atau x
+% = 1
+% 
+% Pada interval 0 sampai 1, garis y = x berada di atas kurva y = x^2.
+% 
+% Luas daerah: A = integral 0 sampai 1 (x-x^2) dx A = 1/2 - 1/3 A = 1/6
+% satuan luas.
+% 
+% 8.3 CONTOH 2: DAERAH ANTARA y = 4 DAN y = x^2
+% 
+>plot2d("4",-3,3):
+ %image% TugasAplikom6Virgin-056.png
+% 
+>plot2d("x^2",-3,3):
+ %image% TugasAplikom6Virgin-057.png
+% 
+% ANALISIS: Titik potong diperoleh dari: x^2 = 4 x = -2 atau x = 2
+% 
+% Pada interval -2 sampai 2, garis y = 4 berada di atas kurva y = x^2.
+% 
+% Luas daerah: A = integral -2 sampai 2 (4-x^2) dx A = 32/3 satuan luas.
+% 
+% 8.4 CONTOH 3: DAERAH ANTARA y = 2x DAN y = x^2
+% 
+>plot2d("2*x",-1,3):
+ %image% TugasAplikom6Virgin-058.png
+% 
+>plot2d("x^2",-1,3):
+ %image% TugasAplikom6Virgin-059.png
+% 
+% ANALISIS: Titik potong diperoleh dari: 2x = x^2 x(x-2) = 0 x = 0 atau
+% x = 2
+% 
+% Pada interval 0 sampai 2, garis y = 2x berada di atas kurva y = x^2.
+% 
+% Luas daerah: A = integral 0 sampai 2 (2x-x^2) dx A = 4/3 satuan luas.
+% 
+% 8.5 LATIHAN 9: DAERAH ANTARA GARIS DAN PARABOLA
+% 
+% Soal: Tentukan titik potong dan luas daerah yang dibatasi oleh y = x +
+% 2 dan y = x^2.
+% 
+>plot2d("x+2",-2,3):
+ %image% TugasAplikom6Virgin-060.png
+% 
+>plot2d("x^2",-2,3):
+ %image% TugasAplikom6Virgin-061.png
+% 
+% PEMBAHASAN: Titik potong diperoleh dari: x + 2 = x^2 x^2 - x - 2 = 0
+% (x-2)(x+1) = 0 x = 2 atau x = -1
+% 
+% Interval daerah adalah [-1,2]. Garis y = x+2 berada di atas parabola y
+% = x^2.
+% 
+% Luas daerah: A = integral -1 sampai 2 (x+2-x^2) dx A = 9/2 satuan
+% luas.
+% 
+% 
+% ============================================================ BAGIAN 9.
+% MENGGAMBAR SEGI BANYAK
+% ============================================================
+% 
+% 9.1 PENGERTIAN
+% 
+% Segi banyak atau poligon merupakan bangun datar yang dibatasi oleh
+% ruas-ruas garis.
+% 
+% Poligon dibentuk dari titik-titik sudut yang dihubungkan secara
+% berurutan.
+% 
+% Contoh poligon adalah segitiga, persegi, persegi panjang, dan
+% trapesium.
+% 
+% Catatan penggunaan EMT: Perintah plot2d() menggambarkan fungsi y
+% sebagai fungsi x. Garis vertikal tidak dapat digambarkan langsung
+% dengan bentuk dasar tersebut. Oleh karena itu, contoh berikut
+% menggunakan garis-garis fungsi yang dapat ditampilkan.
+% 
+% 9.2 CONTOH 1: SEGITIGA
+% 
+% Titik sudut segitiga: A(0,0), B(4,0), dan C(2,3).
+% 
+% Alas segitiga berada pada sumbu x. Sisi miring pertama:
+>plot2d("1.5*x",0,2):
+ %image% TugasAplikom6Virgin-062.png
+% 
+% Sisi miring kedua:
+>plot2d("-1.5*x+6",2,4):
+ %image% TugasAplikom6Virgin-063.png
+% 
+% ANALISIS: Kedua garis miring bertemu di titik (2,3). Panjang alas
+% adalah 4 satuan. Tinggi segitiga adalah 3 satuan.
+% 
+% Luas segitiga: L = 1/2 * 4 * 3 L = 6 satuan luas.
+% 
+% 9.3 CONTOH 2: PERSEGI
+% 
+% Persegi memiliki titik sudut: (-2,-2), (2,-2), (2,2), dan (-2,2).
+% 
+% Sisi horizontal bawah:
+>plot2d("-2",-3,3):
+ %image% TugasAplikom6Virgin-064.png
+% 
+% Sisi horizontal atas:
+>plot2d("2",-3,3):
+ %image% TugasAplikom6Virgin-065.png
+% 
+% ANALISIS: Kedua perintah menampilkan sisi horizontal. Sisi vertikal
+% berada pada x = -2 dan x = 2. Sisi vertikal tersebut tidak dapat
+% digambarkan dengan bentuk dasar plot2d("fungsi",batas,atas).
+% 
+% Panjang sisi persegi adalah 4 satuan. Luas persegi: L = 4 * 4 L = 16
+% satuan persegi.
+% 
+% 9.4 CONTOH 3: TRAPESIUM
+% 
+% Trapesium memiliki sisi sejajar pada y = 0 dan y = 3. Batas bawah
+% berada pada x = -3 sampai x = 3. Batas atas berada pada x = -1 sampai
+% x = 2.
+% 
+% Sisi sejajar bawah:
+>plot2d("0",-3,3):
+ %image% TugasAplikom6Virgin-066.png
+% 
+% Sisi sejajar atas:
+>plot2d("3",-1,2):
+ %image% TugasAplikom6Virgin-067.png
+% 
+% ANALISIS: Kedua garis merupakan sisi sejajar trapesium. Panjang sisi
+% sejajar bawah adalah 6 satuan. Panjang sisi sejajar atas adalah 3
+% satuan. Tinggi trapesium adalah 3 satuan.
+% 
+% Luas trapesium: L = 1/2 * (6+3) * 3 L = 13.5 satuan luas.
+% 
+% 9.5 LATIHAN 10: PERSEGI PANJANG
+% 
+% Soal: Persegi panjang memiliki titik sudut: (-1,-2), (3,-2), (3,2),
+% dan (-1,2).
+% 
+% Gambarkan sisi horizontalnya.
+% 
+>plot2d("-2",-2,4):
+ %image% TugasAplikom6Virgin-068.png
+% 
+>plot2d("2",-2,4):
+ %image% TugasAplikom6Virgin-069.png
+% 
+% PEMBAHASAN: Panjang horizontal: 3 - (-1) = 4 satuan.
+% 
+% Lebar vertikal: 2 - (-2) = 4 satuan.
+% 
+% Luas: L = 4 * 4 L = 16 satuan persegi.
+% 
+% Sisi vertikal berada pada x = -1 dan x = 3. Sisi horizontal berada
+% pada y = -2 dan y = 2.
+% 
+% 
+% ============================================================ BAGIAN
+% 10. LATIHAN TERPADU DAN PEMBAHASAN
+% ============================================================
+% 
+% LATIHAN 11. FUNGSI KUADRAT
+% 
+% Soal: Gambarkan y = x^2 - 4x + 3. Tentukan titik puncak, sumbu
+% simetri, dan titik potong sumbu x.
+% 
+>plot2d("x^2-4*x+3",-1,5):
+ %image% TugasAplikom6Virgin-070.png
+% 
+% PEMBAHASAN: Dengan melengkapkan kuadrat: y = (x-2)^2 - 1
+% 
+% Titik puncak adalah (2,-1). Sumbu simetri adalah x = 2.
+% 
+% Faktorisasi: x^2 - 4x + 3 = (x-1)(x-3)
+% 
+% Titik potong sumbu x adalah (1,0) dan (3,0).
+% 
+% LATIHAN 12. FUNGSI RASIONAL
+% 
+% Soal: Gambarkan y = (x+1)/(x-2). Tentukan asimtot tegak dan
+% horizontal.
+% 
+>plot2d("(x+1)/(x-2)",-5,5):
+ %image% TugasAplikom6Virgin-071.png
+% 
+% PEMBAHASAN: Penyebut bernilai nol ketika x = 2. Asimtot tegaknya
+% adalah x = 2. Derajat pembilang dan penyebut sama. Asimtot
+% horizontalnya adalah y = 1.
+% 
+% LATIHAN 13. FUNGSI NILAI MUTLAK
+% 
+% Soal: Gambarkan y = |x-2| dan tentukan titik minimumnya.
+% 
+>plot2d("abs(x-2)",-3,6):
+ %image% TugasAplikom6Virgin-072.png
+% 
+% PEMBAHASAN: Grafik berbentuk huruf V. Titik minimumnya adalah (2,0).
+% Grafik bergeser dua satuan ke kanan dari y = |x|.
+% 
+% LATIHAN 14. FUNGSI EKSPONENSIAL DAN LOGARITMA
+% 
+% Soal: Gambarkan fungsi y = exp(x) dan y = log(x).
+% 
+% Fungsi eksponensial:
+>plot2d("exp(x)",-3,3):
+ %image% TugasAplikom6Virgin-073.png
+% 
+% Fungsi logaritma:
+>plot2d("log(x)",0.05,5):
+ %image% TugasAplikom6Virgin-074.png
+% 
+% PEMBAHASAN: Domain exp(x) adalah seluruh bilangan real. Domain log(x)
+% adalah x > 0. Grafik exp(x) melalui titik (0,1). Grafik log(x) melalui
+% titik (1,0).
+% 
+% LATIHAN 15. FUNGSI TRIGONOMETRI
+% 
+% Soal: Gambarkan y = 2*sin(x). Tentukan amplitudo dan periodenya.
+% 
+>plot2d("2*sin(x)",-2*pi,2*pi):
+ %image% TugasAplikom6Virgin-075.png
+% 
+% PEMBAHASAN: Amplitudo fungsi adalah 2. Periode fungsi adalah 2*pi.
+% Nilai maksimum adalah 2. Nilai minimum adalah -2.
+% 
+% LATIHAN 16. DAERAH YANG DIBATASI KURVA
+% 
+% Soal: Tentukan luas daerah antara y = x dan y = 0 pada interval 0
+% sampai 2.
+% 
+>plot2d("x",0,2):
+ %image% TugasAplikom6Virgin-076.png
+% 
+>plot2d("0",0,2):
+ %image% TugasAplikom6Virgin-077.png
+% 
+% PEMBAHASAN: Daerah berbentuk segitiga. Panjang alas adalah 2 satuan.
+% Tinggi adalah 2 satuan.
+% 
+% Luas: L = 1/2 * 2 * 2 L = 2 satuan luas.
+% 
+% LATIHAN 17. LINGKARAN
+% 
+% Soal: Gambarkan x^2 + y^2 = 25. Tentukan jari-jarinya.
+% 
+>plot2d("sqrt(25-x^2)",-5,5):
+ %image% TugasAplikom6Virgin-078.png
+% 
+>plot2d("-sqrt(25-x^2)",-5,5):
+ %image% TugasAplikom6Virgin-079.png
+% 
+% PEMBAHASAN: Grafik membentuk lingkaran berpusat di (0,0). Jari-jari
+% lingkaran adalah 5 satuan.
+% 
+% LATIHAN 18. TRANSFORMASI GRAFIK
+% 
+% Soal: Gambarkan y = x^2, y = (x-1)^2, dan y = (x+2)^2.
+% 
+>plot2d("x^2",-4,4):
+ %image% TugasAplikom6Virgin-080.png
+% 
+>plot2d("(x-1)^2",-4,4):
+ %image% TugasAplikom6Virgin-081.png
+% 
+>plot2d("(x+2)^2",-4,4):
+ %image% TugasAplikom6Virgin-082.png
+% 
+% PEMBAHASAN: Grafik pertama mempunyai titik puncak (0,0). Grafik kedua
+% bergeser satu satuan ke kanan. Titik puncaknya adalah (1,0). Grafik
+% ketiga bergeser dua satuan ke kiri. Titik puncaknya adalah (-2,0).
+% 
+% LATIHAN 19. PERSAMAAN GARIS
+% 
+% Soal: Gambarkan persamaan 2x + 3y = 6. Ubah persamaan menjadi bentuk y
+% = mx + b.
+% 
+>plot2d("(6-2*x)/3",-2,5):
+ %image% TugasAplikom6Virgin-083.png
+% 
+% PEMBAHASAN: 2x + 3y = 6 3y = 6 - 2x y = 2 - (2/3)x
+% 
+% Gradien adalah -2/3. Titik potong sumbu y adalah (0,2). Titik potong
+% sumbu x adalah (3,0).
+% 
+% LATIHAN 20. FUNGSI KUBIK
+% 
+% Soal: Gambarkan y = x^3 - 3x. Tentukan titik potong sumbu x.
+% 
+>plot2d("x^3-3*x",-3,3):
+ %image% TugasAplikom6Virgin-084.png
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+% 
+% PEMBAHASAN:
+% Faktorisasi:
+% x^3 - 3x = x(x^2-3)
+% 
+% Titik potong sumbu x diperoleh dari:
+% x = 0
+% x^2 - 3 = 0
+% x = -sqrt(3) atau x = sqrt(3)
+% 
+% Jadi, titik potong sumbu x adalah:
+% (-sqrt(3),0), (0,0), dan (sqrt(3),0).
+% 
+% Fungsi bersifat simetris terhadap titik asal.
+% 
+% 
+% ============================================================
+% KESIMPULAN
+% ============================================================
+% 
+% Euler Math Toolbox menyediakan fasilitas untuk menggambar
+% grafik dua dimensi menggunakan perintah plot2d().
+% 
+% Melalui latihan ini, pengguna dapat mempelajari berbagai
+% bentuk grafik, seperti fungsi linear, kuadrat, kubik,
+% trigonometri, eksponensial, logaritma, dan rasional.
+% 
+% Selain itu, grafik dapat digunakan untuk memahami
+% persamaan parametrik, persamaan implisit, bidang kompleks,
+% daerah yang dibatasi kurva, dan bentuk geometri.
+% 
+% Penggunaan rentang yang tepat membantu memperjelas
+% karakteristik grafik. Analisis terhadap titik potong,
+% titik puncak, gradien, domain, dan asimtot juga membantu
+% memahami sifat suatu fungsi secara lebih mendalam.
+% 
+% Dengan memahami perintah dasar plot2d(), pengguna dapat
+% mengembangkan kemampuan dalam memvisualisasikan berbagai
+% persoalan matematika menggunakan Euler Math Toolbox.

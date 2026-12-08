@@ -1,0 +1,1022 @@
+\documentclass[12pt,a4paper]{article}
+
+% ============================================================
+% PAKET
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\geometry{
+    left=3cm,
+    right=3cm,
+    top=3cm,
+    bottom=3cm
+}
+
+\onehalfspacing
+
+% ============================================================
+% PENGATURAN BLOK KODE EMT
+% ============================================================
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{gray!10},
+    frame=single,
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false
+}
+
+\begin{document}
+
+% ============================================================
+% HALAMAN JUDUL
+% ============================================================
+
+\begin{center}
+    \Large\textbf{STATISTIKA DAN ANALISIS DATA}\\[0.3cm]
+    \large\textbf{EULER MATH TOOLBOX (EMT)}\\[1cm]
+
+    \normalsize
+    \textbf{Nama:} Virgin Listianti\\
+    \textbf{NIM:} 25030630020\\
+    \textbf{Program Studi:} Matematika
+\end{center}
+
+\newpage
+
+% ============================================================
+% BAB 1
+% ============================================================
+
+\section*{BAB 1. PENYIMPANAN DATA DALAM MATRIKS}
+
+\subsection*{1.1 Membuat Data Nilai Mahasiswa}
+
+Data nilai mahasiswa disimpan dalam bentuk vektor sebagai berikut.
+
+\begin{lstlisting}
+nilai=[75,80,85,90,70,88,92,78,84,95]
+[75, 80, 85, 90, 70, 88, 92, 78, 84, 95]
+
+nilai
+[75, 80, 85, 90, 70, 88, 92, 78, 84, 95]
+\end{lstlisting}
+
+\subsection*{1.2 Membuat Matriks Nilai Mahasiswa}
+
+Matriks nilai mahasiswa dibuat dengan tiga baris dan tiga kolom.
+
+\begin{lstlisting}
+mahasiswa=[75,80,85;70,88,92;78,84,95]
+
+75 80 85
+70 88 92
+78 84 95
+
+mahasiswa
+
+75 80 85
+70 88 92
+78 84 95
+\end{lstlisting}
+
+\subsection*{1.3 Mengakses Elemen Matriks}
+
+\begin{lstlisting}
+mahasiswa[1,1]
+75
+
+mahasiswa[2,2]
+88
+
+mahasiswa[3,3]
+95
+\end{lstlisting}
+
+\subsection*{1.4 Mengakses Baris Pertama}
+
+\begin{lstlisting}
+mahasiswa[1,]
+[75, 80, 85]
+\end{lstlisting}
+
+\subsection*{1.5 Mengakses Kolom Pertama}
+
+\begin{lstlisting}
+mahasiswa[:,1]
+
+75
+70
+78
+\end{lstlisting}
+
+\subsection*{1.6 Menghitung Jumlah Nilai}
+
+\begin{lstlisting}
+sum(nilai)
+837
+\end{lstlisting}
+
+\subsection*{1.7 Menghitung Banyak Data}
+
+\begin{lstlisting}
+length(nilai)
+10
+\end{lstlisting}
+
+\subsection*{1.8 Membuat Vektor Kolom}
+
+\begin{lstlisting}
+kolom=nilai'
+
+75
+80
+85
+90
+70
+88
+92
+78
+84
+95
+
+kolom
+
+75
+80
+85
+90
+70
+88
+92
+78
+84
+95
+\end{lstlisting}
+
+% ============================================================
+% BAB 2
+% ============================================================
+
+\section*{BAB 2. MEMBANGKITKAN DATA ACAK}
+
+\subsection*{2.1 Membuat 10 Bilangan Acak antara 0 dan 1}
+
+\begin{lstlisting}
+acak=random(10)
+
+[0.655416, 0.200995, 0.893622, 0.281887,
+ 0.525, 0.314127, 0.444616, 0.299474,
+ 0.28269, 0.883227]
+
+acak
+[0.655416, 0.200995, 0.893622, 0.281887,
+ 0.525, 0.314127, 0.444616, 0.299474,
+ 0.28269, 0.883227]
+\end{lstlisting}
+
+\subsection*{2.2 Membuat Matriks Acak $3 \times 3$}
+
+\begin{lstlisting}
+matriksacak=random(3,3)
+
+0.270906  0.704419  0.217693
+0.445363  0.308411  0.914541
+0.193585  0.463387  0.095153
+
+matriksacak
+
+0.270906  0.704419  0.217693
+0.445363  0.308411  0.914541
+0.193585  0.463387  0.095153
+\end{lstlisting}
+
+\subsection*{2.3 Membuat 10 Bilangan Bulat Acak dari 1 sampai 100}
+
+\begin{lstlisting}
+bilangan=intrandom(10,100)
+
+[60, 44, 73, 47, 33, 53, 51, 17, 27, 87]
+
+bilangan
+[60, 44, 73, 47, 33, 53, 51, 17, 27, 87]
+\end{lstlisting}
+
+\subsection*{2.4 Membuat Data Acak Seragam antara 0 dan 100}
+
+\begin{lstlisting}
+seragam=random(10)*100
+
+[53.6137, 49.3453, 60.1344, 65.9461,
+ 96.7468, 19.3151, 93.5921, 7.28753,
+ 98.8966, 1.04376]
+
+seragam
+[53.6137, 49.3453, 60.1344, 65.9461,
+ 96.7468, 19.3151, 93.5921, 7.28753,
+ 98.8966, 1.04376]
+\end{lstlisting}
+
+\subsection*{2.5 Membuat Data Acak Berdistribusi Normal}
+
+Rata-rata 70 dan standar deviasi 10.
+
+\begin{lstlisting}
+datnormal=normal(10)*10+70
+
+[47.9905, 73.2898, 67.3919, 57.8274,
+ 61.3526, 64.2229, 86.4827, 68.2159,
+ 57.2234, 58.3862]
+
+datnormal
+[47.9905, 73.2898, 67.3919, 57.8274,
+ 61.3526, 64.2229, 86.4827, 68.2159,
+ 57.2234, 58.3862]
+\end{lstlisting}
+
+\subsection*{2.6 Membuat Data Acak Berdistribusi Eksponensial}
+
+\begin{lstlisting}
+eksponensial=randexponential(1,10,2)
+
+[3.26445, 1.61456, 3.05991, 1.02673,
+ 0.631419, 0.102548, 0.467151, 1.7415,
+ 1.51363, 0.213472]
+
+eksponensial
+[3.26445, 1.61456, 3.05991, 1.02673,
+ 0.631419, 0.102548, 0.467151, 1.7415,
+ 1.51363, 0.213472]
+\end{lstlisting}
+
+\subsection*{2.7 Membuat Data Acak Distribusi Chi-Square}
+
+\begin{lstlisting}
+chisquare=randchi(1,10,5)
+
+[1.98235, 10.8637, 3.43269, 3.6164,
+ 5.09737, 2.21291, 0.806793, 6.64526,
+ 4.00273, 1.44661]
+
+chisquare
+[1.98235, 10.8637, 3.43269, 3.6164,
+ 5.09737, 2.21291, 0.806793, 6.64526,
+ 4.00273, 1.44661]
+\end{lstlisting}
+
+\subsection*{2.8 Membuat Data Acak Distribusi $t$-Student}
+
+\begin{lstlisting}
+student=randt(1,10,10)
+
+[-0.585417, 0.894116, -1.14583, -2.25711,
+ 1.15472, -0.617309, -1.25059, -0.402802,
+ -0.949707, -2.4978]
+
+student
+[-0.585417, 0.894116, -1.14583, -2.25711,
+ 1.15472, -0.617309, -1.25059, -0.402802,
+ -0.949707, -2.4978]
+\end{lstlisting}
+
+% ============================================================
+% BAB 3
+% ============================================================
+
+\section*{BAB 3. MEMBACA DAN MENYIMPAN DATA DARI FILE}
+
+\subsection*{3.1 Membuat Data Contoh}
+
+\begin{lstlisting}
+contoh=[70,75,80;85,90,95;65,75,85]
+
+70 75 80
+85 90 95
+65 75 85
+
+contoh
+
+70 75 80
+85 90 95
+65 75 85
+\end{lstlisting}
+
+\subsection*{3.2 Menyimpan Data ke File CSV}
+
+\begin{lstlisting}
+writematrix(contoh,"mahasiswa.csv")
+\end{lstlisting}
+
+\subsection*{3.3 Membaca Kembali File CSV}
+
+\begin{lstlisting}
+hasil=readmatrix("mahasiswa.csv")
+
+70 75 80
+85 90 95
+65 75 85
+
+hasil
+
+70 75 80
+85 90 95
+65 75 85
+\end{lstlisting}
+
+\subsection*{3.4 Membuat File Teks Berisi Data}
+
+\begin{lstlisting}
+printfile("mahasiswa.csv")
+
+70,75,80
+85,90,95
+65,75,85
+\end{lstlisting}
+
+\textbf{Catatan:} File \texttt{mahasiswa.csv} tersimpan pada folder kerja EMT. Pastikan folder kerja dapat ditulisi.
+
+% ============================================================
+% BAB 4
+% ============================================================
+
+\section*{BAB 4. MEMBACA DATA DARI INTERNET}
+
+\subsection*{4.1 Membuka Halaman Internet}
+
+Bagian ini membutuhkan koneksi internet.
+
+\begin{lstlisting}
+urlopen("https://eumat.sourceforge.net/")
+0
+\end{lstlisting}
+
+\subsection*{4.2 Membaca Satu Baris dari Halaman Internet}
+
+\begin{lstlisting}
+barisinternet=urlgetline()
+
+barisinternet
+\end{lstlisting}
+
+\subsection*{4.3 Menutup Koneksi Internet}
+
+\begin{lstlisting}
+urlclose()
+\end{lstlisting}
+
+\textbf{Catatan:} Bagian ini merupakan demonstrasi pembacaan halaman web. Ini belum mengubah data dari internet menjadi matriks angka.
+
+% ============================================================
+% BAB 5
+% ============================================================
+
+\section*{BAB 5. STATISTIKA DESKRIPTIF}
+
+Menggunakan data nilai pada BAB 1.
+
+\subsection*{5.1 Menghitung Rata-Rata}
+
+\begin{lstlisting}
+mean(nilai)
+83.7
+\end{lstlisting}
+
+\subsection*{5.2 Menghitung Median}
+
+\begin{lstlisting}
+median(nilai)
+84.5
+\end{lstlisting}
+
+\subsection*{5.3 Menghitung Nilai Minimum}
+
+\begin{lstlisting}
+min(nilai)
+70
+\end{lstlisting}
+
+\subsection*{5.4 Menghitung Nilai Maksimum}
+
+\begin{lstlisting}
+max(nilai)
+95
+\end{lstlisting}
+
+\subsection*{5.5 Menghitung Standar Deviasi}
+
+\begin{lstlisting}
+dev(nilai)
+7.93095202356
+\end{lstlisting}
+
+\subsection*{5.6 Menghitung Rata-Rata dan Standar Deviasi}
+
+\begin{lstlisting}
+meandev(nilai)
+83.7
+\end{lstlisting}
+
+\subsection*{5.7 Menghitung Kuartil}
+
+\begin{lstlisting}
+quartiles(nilai)
+[70, 78, 84.5, 90, 95]
+\end{lstlisting}
+
+\subsection*{5.8 Menghitung Kuantil 25 Persen}
+
+\begin{lstlisting}
+quantile(nilai,0.25)
+78.5
+\end{lstlisting}
+
+\subsection*{5.9 Menghitung Kuantil 75 Persen}
+
+\begin{lstlisting}
+quantile(nilai,0.75)
+89.5
+\end{lstlisting}
+
+\subsection*{5.10 Mengurutkan Data}
+
+\begin{lstlisting}
+sort(nilai)
+[70, 75, 78, 80, 84, 85, 88, 90, 92, 95]
+\end{lstlisting}
+
+\subsection*{5.11 Menghitung Jumlah Data}
+
+\begin{lstlisting}
+length(nilai)
+10
+\end{lstlisting}
+
+\subsection*{5.12 Menghitung Jumlah Seluruh Nilai}
+
+\begin{lstlisting}
+sum(nilai)
+837
+\end{lstlisting}
+
+% ============================================================
+% BAB 6
+% ============================================================
+
+\section*{BAB 6. DISTRIBUSI FREKUENSI}
+
+\subsection*{6.1 Membuat Data Kategori}
+
+\begin{lstlisting}
+kategori=[1,2,2,3,3,3,4,4,4,4,5,5]
+
+[1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5]
+
+kategori
+[1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5]
+\end{lstlisting}
+
+\subsection*{6.2 Menentukan Kategori yang Dihitung}
+
+\begin{lstlisting}
+jenis=1:5
+[1, 2, 3, 4, 5]
+
+jenis
+[1, 2, 3, 4, 5]
+\end{lstlisting}
+
+\subsection*{6.3 Menghitung Frekuensi Setiap Kategori}
+
+\begin{lstlisting}
+frekuensi=getmultiplicities(jenis,kategori)
+[1, 2, 3, 4, 2]
+
+frekuensi
+[1, 2, 3, 4, 2]
+\end{lstlisting}
+
+\subsection*{6.4 Menghitung Frekuensi Relatif}
+
+\begin{lstlisting}
+relatif=frekuensi/sum(frekuensi)
+
+[0.0833333, 0.166667, 0.25, 0.333333, 0.166667]
+
+relatif
+[0.0833333, 0.166667, 0.25, 0.333333, 0.166667]
+\end{lstlisting}
+
+\subsection*{6.5 Menghitung Frekuensi dalam Persen}
+
+\begin{lstlisting}
+persen=relatif*100
+
+[8.33333, 16.6667, 25, 33.3333, 16.6667]
+
+persen
+[8.33333, 16.6667, 25, 33.3333, 16.6667]
+\end{lstlisting}
+
+\subsection*{6.6 Menghitung Frekuensi Kumulatif}
+
+\begin{lstlisting}
+kumulatif=cumsum(frekuensi)
+[1, 3, 6, 10, 12]
+
+kumulatif
+[1, 3, 6, 10, 12]
+\end{lstlisting}
+
+\subsection*{6.7 Menghitung Frekuensi Berdasarkan Interval}
+
+\begin{lstlisting}
+batas=0:6
+[0, 1, 2, 3, 4, 5, 6]
+
+frekuensiinterval=getfrequencies(kategori,batas)
+[0, 1, 2, 3, 4, 2]
+
+frekuensiinterval
+[0, 1, 2, 3, 4, 2]
+\end{lstlisting}
+
+% ============================================================
+% BAB 7
+% ============================================================
+
+\section*{BAB 7. VISUALISASI DATA STATISTIK}
+
+\subsection*{7.1 Diagram Batang}
+
+\begin{lstlisting}
+columnsplot(nilai)
+\end{lstlisting}
+
+\subsection*{7.2 Diagram Lingkaran}
+
+\begin{lstlisting}
+piechart([20,30,25,25])
+\end{lstlisting}
+
+\subsection*{7.3 Diagram Boxplot}
+
+\begin{lstlisting}
+boxplot(nilai)
+\end{lstlisting}
+
+\subsection*{7.4 Histogram Distribusi Data}
+
+\begin{lstlisting}
+plot2d(nilai,>distribution)
+\end{lstlisting}
+
+\subsection*{7.5 Membuat Data untuk Diagram Pencar}
+
+\begin{lstlisting}
+x=[1,2,3,4,5,6,7,8,9,10]
+
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+y=[2,4,5,4,6,7,8,8,9,10]
+
+[2, 4, 5, 4, 6, 7, 8, 8, 9, 10]
+\end{lstlisting}
+
+\subsection*{7.6 Diagram Pencar}
+
+\begin{lstlisting}
+plot2d(x,y,>points)
+\end{lstlisting}
+
+\subsection*{7.7 Grafik Garis}
+
+\begin{lstlisting}
+statplot(x,y,"l")
+\end{lstlisting}
+
+\subsection*{7.8 Grafik Titik dan Garis}
+
+\begin{lstlisting}
+statplot(x,y,"b")
+\end{lstlisting}
+
+\subsection*{7.9 Grafik Batang}
+
+\begin{lstlisting}
+plot2d(x,y,>bar)
+\end{lstlisting}
+
+\subsection*{7.10 Grafik Impuls Logaritmik}
+
+\begin{lstlisting}
+logimpulseplot(x,y)
+\end{lstlisting}
+
+\subsection*{7.11 Diagram Bintang}
+
+\begin{lstlisting}
+starplot(nilai)
+\end{lstlisting}
+
+\subsection*{7.12 Kurva Distribusi Empiris}
+
+\begin{lstlisting}
+dataterurut=sort(nilai)
+
+[70, 75, 78, 80, 84, 85, 88, 90, 92, 95]
+
+hasilemp=empdist(dataterurut,dataterurut)
+
+[0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]
+
+plot2d(dataterurut,hasilemp,style="-")
+\end{lstlisting}
+
+\subsection*{7.13 Histogram dengan 10 Interval}
+
+\begin{lstlisting}
+plot2d(nilai,distribution=10)
+\end{lstlisting}
+
+% ============================================================
+% BAB 8
+% ============================================================
+
+\section*{BAB 8. KORELASI DAN REGRESI}
+
+\subsection*{8.1 Membuat Data Variabel X dan Y}
+
+\begin{lstlisting}
+x=[1,2,3,4,5,6,7,8,9,10]
+
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+y=[2,4,5,4,6,7,8,8,9,10]
+
+[2, 4, 5, 4, 6, 7, 8, 8, 9, 10]
+\end{lstlisting}
+
+\subsection*{8.2 Menghitung Kovarians}
+
+\begin{lstlisting}
+covar(x,y)
+7.5
+\end{lstlisting}
+
+\subsection*{8.3 Menghitung Koefisien Korelasi}
+
+\begin{lstlisting}
+correl(x,y)
+0.974964342234
+\end{lstlisting}
+
+\subsection*{8.4 Menghitung Koefisien Regresi Linear}
+
+\begin{lstlisting}
+koef=polyfit(x,y,1)
+
+[1.8, 0.818182]
+
+koef
+[1.8, 0.818182]
+\end{lstlisting}
+
+\subsection*{8.5 Menghitung Nilai Prediksi}
+
+\begin{lstlisting}
+prediksi=polyval(koef,x)
+
+[2.61818, 3.43636, 4.25455, 5.07273,
+ 5.89091, 6.70909, 7.52727, 8.34545,
+ 9.16364, 9.98182]
+
+prediksi
+[2.61818, 3.43636, 4.25455, 5.07273,
+ 5.89091, 6.70909, 7.52727, 8.34545,
+ 9.16364, 9.98182]
+\end{lstlisting}
+
+\subsection*{8.6 Menghitung Residual}
+
+\begin{lstlisting}
+residual=y-prediksi
+
+[-0.618182, 0.563636, 0.745455, -1.07273,
+ 0.109091, 0.290909, 0.472727, -0.345455,
+ -0.163636, 0.0181818]
+
+residual
+[-0.618182, 0.563636, 0.745455, -1.07273,
+ 0.109091, 0.290909, 0.472727, -0.345455,
+ -0.163636, 0.0181818]
+\end{lstlisting}
+
+\subsection*{8.7 Menghitung Koefisien Determinasi}
+
+\begin{lstlisting}
+r2=1-sum(residual^2)/sum((y-mean(y))^2)
+0.950555468628
+
+r2
+0.950555468628
+\end{lstlisting}
+
+\subsection*{8.8 Membuat Grafik Titik}
+
+\begin{lstlisting}
+plot2d(x,y,>points)
+\end{lstlisting}
+
+\subsection*{8.9 Membuat Grafik Regresi}
+
+\begin{lstlisting}
+statplot(x,prediksi,"l")
+\end{lstlisting}
+
+% ============================================================
+% BAB 9
+% ============================================================
+
+\section*{BAB 9. DISTRIBUSI PROBABILITAS}
+
+\subsection*{9.1 Distribusi Normal Standar}
+
+\begin{lstlisting}
+normaldis(1.96)
+0.975002104852
+\end{lstlisting}
+
+\subsection*{9.2 Fungsi Kepadatan Normal Standar}
+
+\begin{lstlisting}
+qnormal(0,0,1)
+0.398942280401
+\end{lstlisting}
+
+\subsection*{9.3 Distribusi Binomial Kumulatif}
+
+\begin{lstlisting}
+bindis(4,10,0.5)
+0.376953125
+\end{lstlisting}
+
+\subsection*{9.4 Distribusi Chi-Square}
+
+\begin{lstlisting}
+chidis(2,5)
+0.150854963915
+\end{lstlisting}
+
+\subsection*{9.5 Distribusi $t$-Student}
+
+\begin{lstlisting}
+tdis(2,10)
+0.963305982615
+\end{lstlisting}
+
+\subsection*{9.6 Membuat Simulasi Data Normal}
+
+\begin{lstlisting}
+simulasi=randnormal(1,100,70,10)
+
+[99.7666, 66.6959, 73.2891, 82.8571,
+ 57.0398, 76.7983, 63.5936, 65.4374,
+ 62.5671, 81.6909, 49.2298, 83.5647,
+ 72.3949, 65.2892, 56.4222, 58.9201,
+ 53.172, 51.0617, 67.8977, 59.2888,
+ 63.8338, 76.2431, 77.8125, 56.5242,
+ 77.5016, 42.6739, 61.7011, 87.9506,
+ 76.5575, 75.2545, 68.4869, 85.537,
+ 71.3862, 63.3534, 64.996, 74.4271,
+ 88.1325, 68.8997, 53.6187, 65.0206,
+ 91.6221, 73.7056, 70.685, 70.3921,
+ 85.013, 74.0904, 60.2418, 60.4422,
+ 64.6736, 69.4267, 52.4333, 99.6967,
+ 85.17, 61.3902, 73.6912, 62.2597,
+ 68.2468, 47.427, 65.5368, 70.6854,
+ 63.7641, 62.5766, 63.2335, 78.3985,
+ 67.46, 74.6411, 86.6108, 82.0472,
+ 68.5574, 56.7223, 65.6726, 66.4496,
+ 65.3893, 66.3146, 83.2699, 71.3651,
+ 58.1515, 68.3217, 81.8944, 71.7412,
+ 51.1643, 62.5716, 77.3167, 67.3644,
+ 62.3829, 56.0168, 76.9762, 49.9865,
+ 79.7017, 64.2073, 56.637, 66.9747,
+ 73.4251, 68.0913, 77.4096, 67.5462,
+ 61.8276, 77.2279, 55.7097, 67.2746]
+
+simulasi
+[99.7666, 66.6959, 73.2891, 82.8571,
+ 57.0398, 76.7983, 63.5936, 65.4374,
+ 62.5671, 81.6909, 49.2298, 83.5647,
+ 72.3949, 65.2892, 56.4222, 58.9201,
+ 53.172, 51.0617, 67.8977, 59.2888,
+ 63.8338, 76.2431, 77.8125, 56.5242,
+ 77.5016, 42.6739, 61.7011, 87.9506,
+ 76.5575, 75.2545, 68.4869, 85.537,
+ 71.3862, 63.3534, 64.996, 74.4271,
+ 88.1325, 68.8997, 53.6187, 65.0206,
+ 91.6221, 73.7056, 70.685, 70.3921,
+ 85.013, 74.0904, 60.2418, 60.4422,
+ 64.6736, 69.4267, 52.4333, 99.6967,
+ 85.17, 61.3902, 73.6912, 62.2597,
+ 68.2468, 47.427, 65.5368, 70.6854,
+ 63.7641, 62.5766, 63.2335, 78.3985,
+ 67.46, 74.6411, 86.6108, 82.0472,
+ 68.5574, 56.7223, 65.6726, 66.4496,
+ 65.3893, 66.3146, 83.2699, 71.3651,
+ 58.1515, 68.3217, 81.8944, 71.7412,
+ 51.1643, 62.5716, 77.3167, 67.3644,
+ 62.3829, 56.0168, 76.9762, 49.9865,
+ 79.7017, 64.2073, 56.637, 66.9747,
+ 73.4251, 68.0913, 77.4096, 67.5462,
+ 61.8276, 77.2279, 55.7097, 67.2746]
+\end{lstlisting}
+
+\subsection*{9.7 Menampilkan Histogram Simulasi}
+
+\begin{lstlisting}
+plot2d(simulasi,>distribution)
+\end{lstlisting}
+
+% ============================================================
+% BAB 10
+% ============================================================
+
+\section*{BAB 10. PENGUJIAN HIPOTESIS DAN UJI STATISTIK}
+
+\subsection*{10.1 Pendahuluan}
+
+Pengujian hipotesis merupakan prosedur statistik yang digunakan untuk mengambil keputusan berdasarkan data sampel.
+
+Pada bab ini dilakukan beberapa contoh pengujian statistik sederhana menggunakan Euler Math Toolbox.
+
+\subsection*{10.2 Membuat Data Dua Kelompok}
+
+Data kelompok A dan data kelompok B dibuat untuk digunakan dalam pengujian.
+
+\subsection*{10.3 Menghitung Selisih Kedua Kelompok}
+
+Menghitung selisih setiap pasangan data.
+
+\subsection*{10.4 Menghitung Jumlah Tanda Positif, Negatif, dan Nol}
+
+Menghitung selisih positif, selisih negatif, dan selisih nol.
+
+\subsection*{10.5 Menghitung Jumlah Data yang Digunakan}
+
+Data dengan selisih nol tidak digunakan dalam pengujian tanda.
+
+\subsection*{10.6 Pengujian Tanda Secara Manual}
+
+Hipotesis yang digunakan adalah:
+
+\begin{itemize}
+    \item $H_0$: Tidak terdapat kecenderungan perbedaan antara kedua kelompok.
+    \item $H_1$: Kelompok A cenderung memiliki nilai lebih besar daripada kelompok B.
+\end{itemize}
+
+Taraf signifikansi digunakan untuk menghitung peluang kumulatif binomial dengan peluang keberhasilan sebesar 0,5.
+
+\subsection*{10.7 Pengambilan Keputusan}
+
+Pengambilan keputusan dilakukan berdasarkan hasil pengujian dan taraf signifikansi yang digunakan.
+
+\subsection*{10.8 Menghitung Rata-Rata Kedua Kelompok}
+
+Menghitung rata-rata dari masing-masing kelompok data.
+
+\subsection*{10.9 Menghitung Standar Deviasi}
+
+Menghitung standar deviasi dari masing-masing kelompok data.
+
+% ============================================================
+% BAB 11
+% ============================================================
+
+\section*{BAB 11. MENYAJIKAN TABEL DATA}
+
+\subsection*{11.1 Membuat Tabel Nilai}
+
+\begin{lstlisting}
+tabelnilai=[1,75,80;2,85,90;3,70,88]
+
+1 75 80
+2 85 90
+3 70 88
+
+tabelnilai
+
+1 75 80
+2 85 90
+3 70 88
+\end{lstlisting}
+
+\subsection*{11.2 Menyimpan Tabel ke CSV}
+
+\begin{lstlisting}
+writetable(tabelnilai,file="tabelnilai.csv",
+separator=",",labc=["No","Nilai A","Nilai B"])
+\end{lstlisting}
+
+\subsection*{11.3 Membaca Tabel dari CSV}
+
+\begin{lstlisting}
+hasilbaca=readtable("tabelnilai.csv")
+
+1 75 80
+2 85 90
+3 70 88
+
+hasilbaca
+
+1 75 80
+2 85 90
+3 70 88
+\end{lstlisting}
+
+% ============================================================
+% BAB 12
+% ============================================================
+
+\section*{BAB 12. MENYIMPAN HASIL ANALISIS}
+
+\subsection*{12.1 Membuat Ringkasan Statistik}
+
+\begin{lstlisting}
+ringkasan=[mean(nilai),median(nilai),
+min(nilai),max(nilai),dev(nilai)]
+
+[83.7, 84.5, 70, 95, 7.93095]
+
+ringkasan
+[83.7, 84.5, 70, 95, 7.93095]
+\end{lstlisting}
+
+\subsection*{12.2 Menyimpan Ringkasan ke CSV}
+
+\begin{lstlisting}
+writematrix(ringkasan,"ringkasan.csv",separator=",")
+\end{lstlisting}
+
+\subsection*{12.3 Membaca Kembali Ringkasan}
+
+\begin{lstlisting}
+bacahasil=readmatrix("ringkasan.csv")
+
+[83.7, 84.5, 70, 95, 7.93095]
+
+bacahasil
+[83.7, 84.5, 70, 95, 7.93095]
+\end{lstlisting}
+
+\subsection*{12.4 Menampilkan Isi File}
+
+\begin{lstlisting}
+printfile("ringkasan.csv")
+
+83.7,84.5,70,95,7.93095202355934
+\end{lstlisting}
+
+% ============================================================
+% BAB 13
+% ============================================================
+
+\section*{BAB 13. KESIMPULAN}
+
+Euler Math Toolbox dapat digunakan untuk melakukan pengolahan dan analisis data statistik.
+
+Materi yang dipelajari meliputi:
+
+\begin{enumerate}
+    \item Penyimpanan data dalam matriks dan vektor.
+    \item Pembangkitan data acak.
+    \item Pembacaan data dari file.
+    \item Pembacaan informasi dari internet.
+    \item Perhitungan statistika deskriptif.
+    \item Penyusunan distribusi frekuensi.
+    \item Pembuatan grafik statistik.
+    \item Analisis korelasi dan regresi.
+    \item Distribusi probabilitas.
+    \item Pengujian hipotesis.
+    \item Penyajian tabel data.
+    \item Penyimpanan hasil analisis.
+\end{enumerate}
+
+EMT membantu proses pengolahan data secara numerik dan menyajikan hasilnya dalam bentuk tabel maupun grafik.
+
+\vspace{1cm}
+
+\begin{center}
+    \textbf{AKHIR NOTEBOOK STATISTIKA DAN ANALISIS DATA}
+\end{center}
+
+\end{document}

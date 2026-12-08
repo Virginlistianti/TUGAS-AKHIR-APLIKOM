@@ -1,0 +1,1479 @@
+﻿
+% * MENGGAMBAR GRAFIK 2D DENGAN EULER MATH TOOLBOX (EMT)
+% * PENGENALAN, PEMAHAMAN, DAN LATIHAN PENGGUNAAN
+% 
+% Nama : Virgin Listianti NIM  : 25030630020
+% 
+% ============================================================
+% PENDAHULUAN
+% ============================================================
+% 
+% Grafik tiga dimensi merupakan representasi visual hubungan antara tiga
+% besaran, yaitu x, y, dan z.
+% 
+% Pada grafik permukaan, dua variabel bebas x dan y menentukan nilai
+% variabel terikat z. Bentuk umum fungsi tersebut adalah:
+% 
+% z = f(x,y)
+% 
+% Grafik tiga dimensi dapat digunakan untuk mengamati bentuk permukaan,
+% titik maksimum, titik minimum, titik pelana, kemiringan, serta pola
+% perubahan suatu fungsi.
+% 
+% Euler Math Toolbox (EMT) menyediakan fasilitas untuk menggambarkan
+% permukaan tiga dimensi menggunakan perintah plot3d().
+% 
+% Bentuk umum perintah:
+% 
+% plot3d("ekspresi",xmin,xmax,ymin,ymax):
+% 
+% Keterangan: - Ekspresi merupakan rumus fungsi dua variabel. - xmin
+% merupakan batas minimum variabel x. - xmax merupakan batas maksimum
+% variabel x. - ymin merupakan batas minimum variabel y. - ymax
+% merupakan batas maksimum variabel y.
+% 
+% Contoh dasar:
+>plot3d("x^2+y^2",-3,3,-3,3):
+ %image% TugasAplikom7Virgin-001.png
+% 
+% Penjelasan: Grafik tersebut membentuk paraboloid yang terbuka ke atas.
+% Nilai minimum z adalah 0 ketika x=0 dan y=0. Semakin jauh posisi titik
+% dari pusat koordinat, semakin besar nilai z yang dihasilkan.
+% 
+% 
+% ************************************************************ BAGIAN 1.
+% FUNGSI DUA VARIABEL DALAM BENTUK EKSPRESI LANGSUNG
+% ************************************************************
+% 
+% 1.1 PENGERTIAN FUNGSI DUA VARIABEL
+% 
+% Fungsi dua variabel merupakan fungsi yang memiliki dua variabel bebas,
+% yaitu x dan y.
+% 
+% Bentuk umumnya:
+% 
+% z = f(x,y)
+% 
+% Setiap pasangan nilai (x,y) menghasilkan satu nilai z. Kumpulan titik
+% (x,y,z) tersebut membentuk suatu permukaan dalam ruang tiga dimensi.
+% 
+% 1.2 CONTOH 1: PARABOLOID TERBUKA KE ATAS
+% 
+% Fungsi:
+% 
+% z = x^2 + y^2
+% 
+% Kedua suku kuadrat selalu bernilai tidak negatif. Oleh karena itu,
+% nilai terkecil z adalah 0.
+% 
+% Perintah EMT:
+>plot3d("x^2+y^2",-3,3,-3,3):
+ %image% TugasAplikom7Virgin-002.png
+% 
+% Analisis: Permukaan berbentuk mangkuk. Titik minimumnya adalah
+% (0,0,0). Permukaan simetris terhadap sumbu z.
+% 
+% 1.3 CONTOH 2: PERMUKAAN PELANA
+% 
+% Fungsi:
+% 
+% z = x^2 - y^2
+% 
+>plot3d("x^2-y^2",-3,3,-3,3):
+ %image% TugasAplikom7Virgin-003.png
+% 
+% Analisis: Permukaan naik ketika bergerak sepanjang arah sumbu x.
+% Permukaan turun ketika bergerak sepanjang arah sumbu y. Bentuk ini
+% disebut paraboloid hiperbolik atau permukaan pelana.
+% 
+% Titik (0,0,0) merupakan titik pelana.
+% 
+% 1.4 CONTOH 3: PERMUKAAN GELOMBANG
+% 
+% Fungsi:
+% 
+% z = sin(x)*cos(y)
+% 
+>plot3d("sin(x)*cos(y)",-2*pi,2*pi,-2*pi,2*pi):
+ %image% TugasAplikom7Virgin-004.png
+% 
+% Analisis: Permukaan mempunyai pola gelombang berulang. Fungsi berubah
+% terhadap x maupun y. Nilai maksimum adalah 1. Nilai minimum adalah -1.
+% 
+% 1.5 CONTOH 4: BIDANG DATAR
+% 
+% Fungsi:
+% 
+% z = 2*x + 3*y
+% 
+>plot3d("2*x+3*y",-3,3,-3,3):
+ %image% TugasAplikom7Virgin-005.png
+% 
+% Analisis: Grafik berbentuk bidang datar. Koefisien 2 menunjukkan
+% perubahan z terhadap x. Koefisien 3 menunjukkan perubahan z terhadap
+% y.
+% 
+% 1.6 CONTOH 5: PERMUKAAN EKSPONENSIAL
+% 
+% Fungsi:
+% 
+% z = exp(-(x^2+y^2))
+% 
+>plot3d("exp(-(x^2+y^2))",-3,3,-3,3):
+ %image% TugasAplikom7Virgin-006.png
+% 
+% Analisis: Permukaan mempunyai bentuk seperti bukit. Nilai maksimum 1
+% terjadi pada (0,0). Semakin jauh dari pusat, nilai fungsi mendekati
+% nol.
+% 
+% 1.7 LATIHAN 1: PARABOLOID
+% 
+% Soal: Gambarkan z = 2*x^2 + y^2. Tentukan letak nilai minimumnya.
+% 
+>plot3d("2*x^2+y^2",-3,3,-3,3):
+ %image% TugasAplikom7Virgin-007.png
+% 
+% Jawaban: Karena x^2 dan y^2 tidak negatif, maka:
+% 
+% 2*x^2 + y^2 >= 0
+% 
+% Nilai minimum adalah 0. Nilai tersebut terjadi ketika x=0 dan y=0.
+% Titik minimum adalah (0,0,0). Permukaan terbuka ke atas.
+% 
+% 
+% ************************************************************ BAGIAN 2.
+% FUNGSI DUA VARIABEL DENGAN RUMUS DALAM VARIABEL EKSPRESI
+% ************************************************************
+% 
+% 2.1 PENGERTIAN
+% 
+% Rumus fungsi dapat disimpan terlebih dahulu dalam suatu variabel
+% berbentuk teks.
+% 
+% Cara ini berguna apabila pengguna ingin mengganti rumus tanpa menulis
+% ulang seluruh perintah plot3d().
+% 
+% 2.2 CONTOH 1: MENYIMPAN EKSPRESI PARABOLOID
+% 
+% Rumus:
+% 
+% f(x,y) = x^2 + y^2
+% 
+% Menyimpan ekspresi:
+>f="x^2+y^2":
+ %image% TugasAplikom7Virgin-008.png
+% 
+% Menggambar permukaan:
+>plot3d(f,-2,2,-2,2):
+ %image% TugasAplikom7Virgin-009.png
+% 
+% Penjelasan: Ekspresi fungsi disimpan dalam variabel f. Variabel f
+% kemudian digunakan sebagai masukan plot3d().
+% 
+% 2.3 CONTOH 2: MENYIMPAN EKSPRESI GELOMBANG
+% 
+>g="sin(x)*sin(y)":
+ %image% TugasAplikom7Virgin-010.png
+% 
+>plot3d(g,-2*pi,2*pi,-2*pi,2*pi):
+ %image% TugasAplikom7Virgin-011.png
+% 
+% Penjelasan: Variabel g menyimpan fungsi gelombang dua variabel. Grafik
+% mempunyai pola gelombang pada dua arah.
+% 
+% 2.4 CONTOH 3: MENYIMPAN EKSPRESI PARABOLOID TERBUKA KE BAWAH
+% 
+>h="4-x^2-y^2":
+ %image% TugasAplikom7Virgin-012.png
+% 
+>plot3d(h,-3,3,-3,3):
+ %image% TugasAplikom7Virgin-013.png
+% 
+% Penjelasan: Permukaan terbuka ke bawah. Nilai maksimum adalah 4. Titik
+% maksimum berada pada (0,0,4).
+% 
+% 2.5 CONTOH 4: MENGGANTI EKSPRESI
+% 
+% Ekspresi pertama:
+>f="x^2+y^2":
+ %image% TugasAplikom7Virgin-014.png
+% 
+>plot3d(f,-2,2,-2,2):
+ %image% TugasAplikom7Virgin-015.png
+% 
+% Ekspresi kedua:
+>f="x^2-y^2":
+ %image% TugasAplikom7Virgin-016.png
+% 
+>plot3d(f,-2,2,-2,2):
+ %image% TugasAplikom7Virgin-017.png
+% 
+% Penjelasan: Variabel f dapat diberi ekspresi yang berbeda. Setelah
+% nilainya diganti, perintah plot3d() akan menggunakan rumus yang baru.
+% 
+% 2.6 LATIHAN 2: MENYIMPAN RUMUS
+% 
+% Soal: Simpan z = 4-x^2-y^2 dalam variabel h. Kemudian gambarkan
+% permukaannya.
+% 
+>h="4-x^2-y^2":
+ %image% TugasAplikom7Virgin-018.png
+% 
+>plot3d(h,-3,3,-3,3):
+ %image% TugasAplikom7Virgin-019.png
+% 
+% Jawaban: Grafik merupakan paraboloid terbuka ke bawah. Titik tertinggi
+% berada pada (0,0,4). Nilai maksimum adalah 4. Semakin jauh dari titik
+% asal, nilai z semakin kecil.
+% 
+% 
+% ************************************************************ BAGIAN 3.
+% FUNGSI DUA VARIABEL YANG DIDEFINISIKAN SEBAGAI FUNGSI NUMERIK
+% ************************************************************
+% 
+% 3.1 PENGERTIAN FUNGSI NUMERIK
+% 
+% Fungsi numerik menghasilkan nilai keluaran berdasarkan masukan angka
+% tertentu.
+% 
+% Pada EMT, fungsi dapat didefinisikan menggunakan bentuk:
+% 
+% function nama_fungsi(x,y) := ekspresi
+% 
+% Fungsi tersebut dapat menerima nilai x dan y, kemudian menghitung
+% nilai z berdasarkan rumus yang ditentukan.
+% 
+% 3.2 CONTOH 1: FUNGSI KUADRAT DUA VARIABEL
+% 
+% Mendefinisikan fungsi:
+>function f(x,y) := x^2+y^2
+% 
+% Menghitung nilai fungsi pada (1,2):
+>f(1,2)
+-3
+% 
+% Menggambar permukaan:
+>plot3d("f",-2,2,-2,2):
+ %image% TugasAplikom7Virgin-020.png
+% 
+% Pembahasan: f(1,2) = 1^2 + 2^2 f(1,2) = 1 + 4 f(1,2) = 5
+% 
+% Jadi, tinggi permukaan pada titik (1,2) adalah 5.
+% 
+% 3.3 CONTOH 2: FUNGSI LINEAR DUA VARIABEL
+% 
+>function g(x,y) := 3*x-y
+% 
+>g(2,1)
+0.765147401234
+% 
+>plot3d("g",-2,2,-2,2):
+ %image% TugasAplikom7Virgin-021.png
+% 
+% Pembahasan: g(2,1) = 3(2)-1 g(2,1) = 5
+% 
+% Permukaan berbentuk bidang datar miring.
+% 
+% 3.4 CONTOH 3: FUNGSI PERKALIAN
+% 
+>function h(x,y) := x*y+2
+% 
+>h(2,3)
+-9
+% 
+>plot3d("h",-3,3,-3,3):
+ %image% TugasAplikom7Virgin-022.png
+% 
+% Pembahasan: h(2,3) = (2)(3)+2 h(2,3) = 8
+% 
+% Permukaan mempunyai bentuk pelana yang bergeser dua satuan ke atas.
+% 
+% 3.5 CONTOH 4: FUNGSI POLINOMIAL
+% 
+>function p(x,y) := x^2+2*y^2+3
+% 
+>p(1,2)
+12
+% 
+>plot3d("p",-3,3,-3,3):
+ %image% TugasAplikom7Virgin-023.png
+% 
+% Pembahasan: p(1,2) = 1^2+2(2^2)+3 p(1,2) = 1+8+3 p(1,2) = 12
+% 
+% 3.6 LATIHAN 3: FUNGSI NUMERIK
+% 
+% Soal: Definisikan f(x,y)=x*y+2. Hitung f(2,3), kemudian gambarkan
+% permukaannya.
+% 
+>function f(x,y) := x*y+2
+% 
+>f(2,3)
+-5
+% 
+>plot3d("f",-3,3,-3,3):
+ %image% TugasAplikom7Virgin-024.png
+% 
+% Jawaban: f(2,3) = 2*3+2 f(2,3) = 8
+% 
+% Permukaan berbentuk pelana dan mengalami pergeseran dua satuan ke arah
+% atas.
+% 
+% 
+% ************************************************************ BAGIAN 4.
+% FUNGSI DUA VARIABEL YANG DIDEFINISIKAN SEBAGAI FUNGSI SIMBOLIK
+% ************************************************************
+% 
+% 4.1 PENGERTIAN FUNGSI SIMBOLIK
+% 
+% Fungsi simbolik mempertahankan bentuk aljabar variabel sehingga dapat
+% dianalisis menggunakan operasi matematika.
+% 
+% Salah satu analisis yang dapat dilakukan adalah turunan parsial
+% terhadap variabel x dan y.
+% 
+% Turunan parsial terhadap x ditulis:
+% 
+% dz/dx
+% 
+% Turunan parsial terhadap y ditulis:
+% 
+% dz/dy
+% 
+% 4.2 CONTOH 1: PARABOLOID
+% 
+% Fungsi:
+% 
+% z = x^2+y^2
+% 
+% Turunan parsial:
+% 
+% dz/dx = 2x dz/dy = 2y
+% 
+>plot3d("x^2+y^2",-3,3,-3,3):
+ %image% TugasAplikom7Virgin-025.png
+% 
+% Analisis: Kedua turunan parsial bernilai nol ketika:
+% 
+% 2x = 0 2y = 0
+% 
+% Sehingga:
+% 
+% x = 0 y = 0
+% 
+% Titik stasioner adalah (0,0,0). Karena permukaan terbuka ke atas,
+% titik tersebut merupakan titik minimum.
+% 
+% 4.3 CONTOH 2: PERMUKAAN PELANA
+% 
+% Fungsi:
+% 
+% z = x*y
+% 
+% Turunan parsial:
+% 
+% dz/dx = y dz/dy = x
+% 
+>plot3d("x*y",-3,3,-3,3):
+ %image% TugasAplikom7Virgin-026.png
+% 
+% Analisis: Kedua turunan parsial bernilai nol ketika x=0 dan y=0. Titik
+% (0,0,0) merupakan titik pelana.
+% 
+% 4.4 CONTOH 3: PARABOLOID DENGAN KOEFISIEN BERBEDA
+% 
+% Fungsi:
+% 
+% z = x^2+2*y^2
+% 
+% Turunan parsial:
+% 
+% dz/dx = 2x dz/dy = 4y
+% 
+>plot3d("x^2+2*y^2",-3,3,-3,3):
+ %image% TugasAplikom7Virgin-027.png
+% 
+% Analisis: Titik stasioner berada pada (0,0). Nilai minimum adalah 0.
+% Koefisien 2 pada y^2 membuat permukaan lebih curam pada arah sumbu y.
+% 
+% 4.5 CONTOH 4: FUNGSI DENGAN TITIK MAKSIMUM
+% 
+% Fungsi:
+% 
+% z = 5-x^2-y^2
+% 
+>plot3d("5-x^2-y^2",-3,3,-3,3):
+ %image% TugasAplikom7Virgin-028.png
+% 
+% Turunan parsial:
+% 
+% dz/dx = -2x dz/dy = -2y
+% 
+% Titik stasioner berada pada (0,0). Nilai maksimum adalah 5.
+% 
+% 4.6 LATIHAN 4: TURUNAN PARSIAL
+% 
+% Soal: Gambarkan z=x^2+2*y^2 dan tentukan turunan parsialnya.
+% 
+>plot3d("x^2+2*y^2",-3,3,-3,3):
+ %image% TugasAplikom7Virgin-029.png
+% 
+% Jawaban: Turunan parsial terhadap x adalah 2x. Turunan parsial
+% terhadap y adalah 4y. Titik stasioner berada pada (0,0). Nilai minimum
+% adalah 0.
+% 
+% 
+% ************************************************************ BAGIAN 5.
+% MENGGAMBAR DATA X, Y, Z PADA RUANG 3D
+% ************************************************************
+% 
+% 5.1 PENGERTIAN DATA TIGA DIMENSI
+% 
+% Data tiga dimensi terdiri atas tiga koordinat:
+% 
+% (x,y,z)
+% 
+% Setiap baris data menunjukkan posisi suatu titik dalam ruang tiga
+% dimensi.
+% 
+% Data dapat digunakan untuk mewakili hasil pengukuran, posisi objek,
+% atau sampel dari suatu permukaan.
+% 
+% EMT menyediakan opsi >points untuk menampilkan kumpulan titik tiga
+% dimensi.
+% 
+% 5.2 CONTOH 1: MENGGAMBAR EMPAT TITIK
+% 
+% Data titik:
+% 
+% A = (0,0,0) B = (1,0,1) C = (0,1,1) D = (1,1,2)
+% 
+% Koordinat x:
+>x=[0,1,0,1]:
+ %image% TugasAplikom7Virgin-030.png
+% 
+% Koordinat y:
+>y=[0,0,1,1]:
+ %image% TugasAplikom7Virgin-031.png
+% 
+% Koordinat z:
+>z=[0,1,1,2]:
+ %image% TugasAplikom7Virgin-032.png
+% 
+% Menggambar titik:
+>plot3d(x,y,z,>points):
+ %image% TugasAplikom7Virgin-033.png
+% 
+% Penjelasan: Keempat titik memenuhi persamaan z=x+y. Setiap titik
+% menunjukkan satu posisi dalam ruang.
+% 
+% 5.3 CONTOH 2: DATA TITIK PADA BIDANG
+% 
+>x=[0,1,2,3]:
+ %image% TugasAplikom7Virgin-034.png
+% 
+>y=[0,1,2,3]:
+ %image% TugasAplikom7Virgin-035.png
+% 
+>z=[0,2,4,6]:
+ %image% TugasAplikom7Virgin-036.png
+% 
+>plot3d(x,y,z,>points):
+ %image% TugasAplikom7Virgin-037.png
+% 
+% Penjelasan: Data menunjukkan kumpulan titik yang memenuhi hubungan
+% z=2*x ketika pasangan koordinatnya sesuai.
+% 
+% 5.4 CONTOH 3: KUMPULAN TITIK ACAK
+% 
+% Membuat tiga kelompok data acak:
+>A=normal(3,100):
+ %image% TugasAplikom7Virgin-038.png
+% 
+% Menampilkan titik dalam ruang:
+>plot3d(A[1],A[2],A[3],>points):
+ %image% TugasAplikom7Virgin-039.png
+% 
+% Penjelasan: Fungsi normal menghasilkan data acak. Setiap baris
+% mewakili koordinat dalam ruang. Opsi >points menampilkan data sebagai
+% titik-titik.
+% 
+% 5.5 CONTOH 4: MENAMPILKAN GARIS DARI DATA
+% 
+% Membuat data koordinat:
+>t=linspace(0,2*pi,200):
+ %image% TugasAplikom7Virgin-040.png
+% 
+>plot3d(cos(t),sin(t),t,>wire):
+ %image% TugasAplikom7Virgin-041.png
+% 
+% Penjelasan: Koordinat x dan y membentuk lintasan melingkar. Koordinat
+% z bertambah seiring perubahan parameter t. Hasilnya membentuk kurva
+% heliks.
+% 
+% 5.6 LATIHAN 5: DATA TITIK
+% 
+% Soal: Data titik memenuhi hubungan z=2*x+y. Gambarkan data pada ruang
+% tiga dimensi. Hitung tinggi ketika x=1 dan y=2.
+% 
+>x=[0,1,2,0,1,2]:
+ %image% TugasAplikom7Virgin-042.png
+% 
+>y=[0,0,0,1,1,1]:
+ %image% TugasAplikom7Virgin-043.png
+% 
+>z=2*x+y:
+ %image% TugasAplikom7Virgin-044.png
+% 
+>plot3d(x,y,z,>points):
+ %image% TugasAplikom7Virgin-045.png
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+% 
+% Jawaban: z=2(1)+2 z=4
+% 
+% Tinggi titik tersebut adalah 4.

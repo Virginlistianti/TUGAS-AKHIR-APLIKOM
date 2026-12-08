@@ -1,0 +1,617 @@
+
+\documentclass[12pt,a4paper]{article}
+
+% =========================
+% PAKET YANG DIGUNAKAN
+% =========================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+% =========================
+% PENGATURAN HALAMAN
+% =========================
+\geometry{
+    left=4cm,
+    right=3cm,
+    top=3cm,
+    bottom=3cm
+}
+
+\onehalfspacing
+
+% =========================
+% FORMAT KODE EMT
+% =========================
+\lstdefinestyle{emt}{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{gray!10},
+    frame=single,
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false
+}
+
+\newcommand{\emt}[1]{
+\begin{lstlisting}[style=emt]
+#1
+\end{lstlisting}
+}
+
+% =========================
+% FORMAT JUDUL
+% =========================
+\titleformat{\section}
+{\normalfont\bfseries\large}
+{\thesection}{1em}{}
+
+\titleformat{\subsection}
+{\normalfont\bfseries\normalsize}
+{\thesubsection}{1em}{}
+
+\begin{document}
+
+% ==================================================
+% IDENTITAS
+% ==================================================
+
+\begin{center}
+    {\Large\textbf{EULER MATH TOOLBOX (EMT)}}\\[0.5cm]
+    \rule{\textwidth}{0.8pt}\\[0.3cm]
+    \textbf{Nama :} Virgin Listianti\\
+    \textbf{NIM :} 25030630020\\[0.3cm]
+    \rule{\textwidth}{0.8pt}
+\end{center}
+
+\vspace{0.5cm}
+
+Euler Math Toolbox (EMT) adalah perangkat lunak matematika
+bermutu tinggi yang bersifat free dan open-source berbasis
+GNU General Public License. Dikembangkan sejak tahun 1988
+oleh Rene Grothmann, seorang profesor matematika asal Jerman,
+EMT dirancang sebagai alternatif tangguh untuk MATLAB guna
+menangani perhitungan numerik sekaligus simbolik.
+
+Perangkat lunak ini banyak digunakan di sekolah dan universitas
+untuk pengajaran maupun penelitian di bidang kalkulus,
+optimisasi, matriks, serta statistik.
+
+\subsection*{Fitur Utama Euler Math Toolbox}
+
+\begin{enumerate}[leftmargin=1cm]
+    \item \textbf{Komputasi Numerik dan Bahasa Matriks}
+
+    EMT menggunakan bahasa matriks terinterpretasi mirip MATLAB
+    untuk manipulasi vektor, ruang kompleks, matriks jarang
+    (sparse matrices), dan kalkulasi data besar secara efisien.
+
+    \item \textbf{Komputasi Simbolik (Sistem Aljabar Komputer)}
+
+    Terintegrasi secara bawaan (seamless) dengan Maxima,
+    sistem aljabar komputer bersumber terbuka yang kuat.
+    Hal ini memungkinkan pengguna melakukan turunan, integral,
+    aljabar linear, dan penyederhanaan rumus secara analitis.
+
+    \item \textbf{Visualisasi Grafis 2D dan 3D}
+
+    Menyediakan rendering grafik matematika berkualitas tinggi,
+    animasi kurva, pembuat permukaan parametrik 3D, serta
+    integrasi dengan raytracer POV-Ray untuk tampilan objek
+    3D yang fotorealistik.
+
+    \item \textbf{Aritmatika Interval}
+
+    Menjamin keakuratan matematis serta estimasi galat
+    (error margin) yang ketat lewat kalkulasi berbasis
+    interval angka.
+
+    \item \textbf{Antarmuka Notebook ala Markdown}
+
+    Menggabungkan baris perintah eksekusi matematika dengan
+    teks naratif berformat Markdown, render formula ilmiah
+    berbasis LaTeX, serta visualisasi grafik tersemat
+    langsung (embedded) di satu lembar kerja.
+\end{enumerate}
+
+% ==================================================
+\section{OPERASI DAN FUNGSI MATEMATIKA DASAR}
+% ==================================================
+
+\subsection{Perhitungan dengan Berbagai Operasi Dasar}
+
+EMT dapat digunakan sebagai kalkulator cerdas. Operasi dasar
+menggunakan simbol standar: $+$ (tambah), $-$ (kurang),
+$*$ (kali), $/$ (bagi), dan $^{\wedge}$ (pangkat).
+
+\textbf{Contoh perintah:}
+
+\begin{lstlisting}[style=emt]
+2 + 2
+5 * 14 - 1
+(3 + 5)^2 / 4
+\end{lstlisting}
+
+\subsection{Fungsi Matematika Bawaan (Built-in)}
+
+EMT menyediakan fungsi-fungsi trigonometri, logaritma,
+dan kalkulus dasar. Perlu diingat bahwa argumen untuk
+fungsi trigonometri menggunakan satuan radian.
+
+\textbf{Contoh perintah:}
+
+\begin{lstlisting}[style=emt]
+sin(pi)
+cos(0)
+log(exp(12))
+sqrt(144)
+\end{lstlisting}
+
+\subsection{Membuat Fungsi Satu Baris}
+
+Pengguna dapat mendefinisikan fungsi matematika sendiri
+secara cepat menggunakan operator \texttt{:=} dalam satu baris.
+
+\textbf{Contoh perintah:}
+
+\begin{lstlisting}[style=emt]
+function f(x) := x^2 + 1
+f(2)
+
+function g(x) := sin(x)/x
+g(pi/2)
+\end{lstlisting}
+
+\subsection{Operasi Dasar Bilangan Kompleks}
+
+EMT mendukung perhitungan bilangan kompleks secara langsung
+menggunakan huruf \texttt{I} (huruf kapital) sebagai
+unit imajiner.
+
+Secara matematis, bilangan kompleks dapat dituliskan sebagai:
+
+\[
+z=a+bi
+\]
+
+dengan $a$ merupakan bagian real dan $b$ merupakan
+koefisien bagian imajiner.
+
+\textbf{Contoh perintah:}
+
+\begin{lstlisting}[style=emt]
+z1 := 3 + 4I; z2 := 1 - 2I;
+z1 + z2
+z1 * z2
+z1 / z2
+\end{lstlisting}
+
+\subsection{Fungsi Khusus Bilangan Kompleks}
+
+Berikut merupakan fungsi-fungsi untuk mengekstrak komponen
+dan sifat dari bilangan kompleks $z=3+4i$.
+
+\textbf{Mendefinisikan bilangan kompleks:}
+
+\begin{lstlisting}[style=emt]
+z := 3 + 4I
+\end{lstlisting}
+
+\textbf{Mengambil bagian real:}
+
+\begin{lstlisting}[style=emt]
+re(z)
+\end{lstlisting}
+
+\textbf{Mengambil bagian imajiner:}
+
+\begin{lstlisting}[style=emt]
+im(z)
+\end{lstlisting}
+
+\textbf{Menghitung modulus atau nilai mutlak:}
+
+\begin{lstlisting}[style=emt]
+abs(z)
+\end{lstlisting}
+
+\textbf{Menghitung argumen (sudut dalam radian):}
+
+\begin{lstlisting}[style=emt]
+arg(z)
+\end{lstlisting}
+
+\textbf{Menghitung konjugat kompleks:}
+
+\begin{lstlisting}[style=emt]
+conj(z)
+\end{lstlisting}
+
+% ==================================================
+\section{MANIPULASI EKSPRESI ALJABAR}
+% ==================================================
+
+\subsection{Menjabarkan atau Memperluas Ekspresi (expand)}
+
+\textbf{Pengertian:}
+
+Operasi aljabar untuk mengalikan suku-suku dalam tanda kurung
+(distributif) sehingga menghasilkan deretan suku tunggal
+atau polinomial.
+
+\textbf{Sintaks:}
+
+\begin{lstlisting}[style=emt]
+&expand(ekspresi)
+\end{lstlisting}
+
+atau
+
+\begin{lstlisting}[style=emt]
+mx: expand(ekspresi)
+\end{lstlisting}
+
+\textbf{Contoh 1:} Jabarkan $(x-5)(x+3)$.
+
+\begin{lstlisting}[style=emt]
+&expand((x-5)*(x+3))
+\end{lstlisting}
+
+\textbf{Contoh 2:} Jabarkan bentuk aljabar $(a+b)^3$.
+
+\begin{lstlisting}[style=emt]
+&expand((a+b)^3)
+\end{lstlisting}
+
+\textbf{Contoh Soal:} Jabarkan bentuk aljabar $(x+4)^3$.
+
+\begin{lstlisting}[style=emt]
+&expand((x+4)^3)
+\end{lstlisting}
+
+\subsection{Memfaktorkan Ekspresi (factor)}
+
+\textbf{Pengertian:}
+
+Kebalikan dari expand. Operasi ini memecah persamaan
+polinomial menjadi perkalian suku-suku yang lebih sederhana
+atau derajat yang lebih rendah.
+
+\textbf{Sintaks:}
+
+\begin{lstlisting}[style=emt]
+&factor(ekspresi)
+\end{lstlisting}
+
+\textbf{Contoh 1:} Faktorkan $x^2-5x+6$.
+
+\begin{lstlisting}[style=emt]
+&factor(x^2 - 5*x + 6)
+\end{lstlisting}
+
+\textbf{Contoh Soal:} Faktorkan persamaan kuadrat berikut:
+
+\[
+x^2-7x+12
+\]
+
+\begin{lstlisting}[style=emt]
+&factor(x^2 - 7*x + 12)
+\end{lstlisting}
+
+\subsection{Menyederhanakan Ekspresi dan Pecahan Aljabar
+(ratsimp / radcan)}
+
+\textbf{Pengertian:}
+
+Rational Simplify (\texttt{ratsimp}) berfungsi menyamakan
+penyebut pada pecahan aljabar, menjumlahkannya, dan membagi
+faktor yang sama antara pembilang dan penyebut secara otomatis.
+Sedangkan \texttt{radcan} menyederhanakan bentuk akar dan
+eksponen.
+
+\textbf{Sintaks:}
+
+\begin{lstlisting}[style=emt]
+&ratsimp(ekspresi)
+&radcan(ekspresi)
+\end{lstlisting}
+
+\textbf{Contoh 1:} Sederhanakan:
+
+\[
+\frac{x^2-1}{x+1}
+\]
+
+\begin{lstlisting}[style=emt]
+&ratsimp((x^2 - 1)/(x + 1))
+\end{lstlisting}
+
+\textbf{Contoh Soal:} Sederhanakan bentuk berikut:
+
+\[
+\frac{1}{x}+\frac{2}{x+1}
+\]
+
+\begin{lstlisting}[style=emt]
+&ratsimp(1/x + 2/(x + 1))
+\end{lstlisting}
+
+% ==================================================
+\section{PENYELESAIAN PERSAMAAN TUNGGAL (AKAR ALJABAR)}
+% ==================================================
+
+\subsection{Solusi Eksak Simbolik (solve)}
+
+\textbf{Pengertian:}
+
+Mencari nilai variabel pengganti yang membuat persamaan
+bernilai benar. Hasil disajikan dalam bentuk pecahan atau
+akar murni, bukan desimal.
+
+\textbf{Sintaks:}
+
+\begin{lstlisting}[style=emt]
+&solve(persamaan, variabel)
+\end{lstlisting}
+
+\textbf{Contoh 1:} Selesaikan persamaan:
+
+\[
+x^2-4=0
+\]
+
+\begin{lstlisting}[style=emt]
+&solve(x^2 - 4 = 0, x)
+\end{lstlisting}
+
+\textbf{Contoh Soal:} Tentukan akar-akar eksak dari persamaan
+kuadrat berikut:
+
+\[
+2x^2-5x+1=0
+\]
+
+\begin{lstlisting}[style=emt]
+&solve(2*x^2 - 5*x + 1 = 0, x)
+\end{lstlisting}
+
+\subsection{Solusi Pendekatan Numerik (solve / bisect)}
+
+\textbf{Pengertian:}
+
+Ketika persamaan aljabar terlalu rumit, misalnya polinomial
+derajat lima ke atas, pencarian akar dilakukan melalui
+iterasi numerik untuk menghasilkan angka desimal terdekat.
+
+\textbf{Sintaks:}
+
+\begin{lstlisting}[style=emt]
+solve("fungsi", tebakan_awal)
+bisect("fungsi", batas_bawah, batas_atas)
+\end{lstlisting}
+
+\textbf{Contoh 1:} Cari akar dari $\cos(x)=x$ di sekitar 1.
+
+\begin{lstlisting}[style=emt]
+solve("cos(x)-x", 1)
+\end{lstlisting}
+
+\textbf{Contoh Soal:} Cari akar desimal dari persamaan
+non-linear berikut:
+
+\[
+x^5+x-1=0
+\]
+
+\begin{lstlisting}[style=emt]
+solve("x^5 + x - 1", 1)
+bisect("x^5 + x - 1", 0, 1)
+\end{lstlisting}
+
+% ==================================================
+\section{SISTEM PERSAMAAN LINEAR DAN NON-LINEAR}
+% ==================================================
+
+\subsection{Sistem Persamaan Linear (SPL)}
+
+\textbf{Pengertian:}
+
+Kumpulan dua atau lebih persamaan linear dengan beberapa
+variabel tak diketahui yang harus dipecahkan secara simultan
+atau serentak.
+
+\textbf{Sintaks:}
+
+\begin{lstlisting}[style=emt]
+&solve([persamaan1, persamaan2, ...],
+       [variabel1, variabel2, ...])
+\end{lstlisting}
+
+\textbf{Contoh 1:} SPL dua variabel:
+
+\[
+\begin{cases}
+x+y=5\\
+2x-y=1
+\end{cases}
+\]
+
+\begin{lstlisting}[style=emt]
+&solve([x + y = 5, 2*x - y = 1], [x, y])
+\end{lstlisting}
+
+\textbf{Contoh Soal:} Selesaikan SPL tiga variabel berikut:
+
+\[
+\begin{cases}
+x+y+z=17\\
+2x-y+z=28\\
+x+2y-z=-2
+\end{cases}
+\]
+
+\begin{lstlisting}[style=emt]
+&solve([x + y + z = 17,
+        2*x - y + z = 28,
+        x + 2*y - z = -2],
+        [x, y, z])
+\end{lstlisting}
+
+\subsection{Sistem Persamaan Non-Linear}
+
+\textbf{Pengertian:}
+
+Mencari titik temu atau titik potong antara fungsi melengkung
+dengan garis atau fungsi melengkung lainnya.
+
+\textbf{Contoh Soal:} Cari titik potong antara lingkaran
+$x^2+y^2=10$ dan garis lurus $y=x+2$.
+
+\begin{lstlisting}[style=emt]
+&solve([x^2 + y^2 = 10, y = x + 2], [x, y])
+\end{lstlisting}
+
+% ==================================================
+\section{PERTIDAKSAMAAN DAN VALIDASI GRAFIK}
+% ==================================================
+
+\subsection{Menyelesaikan Pertidaksamaan dan Sistem
+Pertidaksamaan}
+
+\textbf{Pengertian:}
+
+Mencari himpunan nilai $x$ yang memenuhi kondisi ketaksamaan
+($<$, $>$, $\leq$, $\geq$). Dalam Maxima/EMT, kita dapat
+mencari batas akarnya terlebih dahulu lalu memvalidasi
+daerah penyelesaiannya menggunakan grafik.
+
+\textbf{Contoh Soal:}
+
+Tentukan himpunan penyelesaian dari pertidaksamaan kuadrat:
+
+\[
+x^2-3x+2<0
+\]
+
+\textbf{Langkah 1:} Mencari akar persamaan kuadrat.
+
+\begin{lstlisting}[style=emt]
+&solve(x^2 - 3*x + 2 = 0, x)
+\end{lstlisting}
+
+\textbf{Langkah 2:} Memvisualisasikan grafik fungsi.
+
+\begin{lstlisting}[style=emt]
+plot2d("x^2 - 3*x + 2", -1, 4, grid=7); insimg;
+\end{lstlisting}
+
+% ==================================================
+\section{ALJABAR LINEAR (MATRIKS DAN VEKTOR)}
+% ==================================================
+
+\subsection{Membuat Matriks dan Mencari Nilai Determinan
+(det)}
+
+\textbf{Pengertian:}
+
+Determinan adalah nilai skalar yang dihasilkan dari matriks
+persegi yang menunjukkan sifat-sifat matriks tersebut,
+misalnya apakah matriks mempunyai invers atau tidak.
+
+\textbf{Sintaks:}
+
+\begin{lstlisting}[style=emt]
+det(nama_matriks)
+\end{lstlisting}
+
+\textbf{Contoh Soal:} Hitung determinan matriks:
+
+\[
+A=
+\begin{bmatrix}
+1 & 3\\
+2 & 8
+\end{bmatrix}
+\]
+
+\begin{lstlisting}[style=emt]
+A := [1, 3; 2, 8]
+det(A)
+\end{lstlisting}
+
+\subsection{Invers Matriks (inv)}
+
+\textbf{Pengertian:}
+
+Invers matriks merupakan matriks kebalikan yang jika
+dikalikan dengan matriks asalnya akan menghasilkan
+matriks identitas ($I$).
+
+\textbf{Sintaks:}
+
+\begin{lstlisting}[style=emt]
+inv(nama_matriks)
+\end{lstlisting}
+
+\textbf{Contoh perintah:}
+
+\begin{lstlisting}[style=emt]
+inv(A)
+\end{lstlisting}
+
+\textbf{Pembuktian $A \times A^{-1}=I$:}
+
+\begin{lstlisting}[style=emt]
+A . inv(A)
+\end{lstlisting}
+
+\subsection{Operasi Dasar Vektor dan Matriks Tambahan}
+
+EMT menyediakan operasi dasar vektor dan matriks, seperti
+perkalian titik (dot product), perkalian elemen (\texttt{.*}),
+dan transpose (\texttt{'}).
+
+\textbf{Contoh perintah:}
+
+\begin{lstlisting}[style=emt]
+v1 := [1, 2, 3]; v2 := [4, 5, 6];
+v1 . v2'
+A'
+\end{lstlisting}
+
+% ==================================================
+\section{VISUALISASI SOLUSI ALJABAR (GRAFIK 2D)}
+% ==================================================
+
+\subsection{Plot Grafik Fungsi Kuadrat untuk Validasi Akar}
+
+Grafik sangat membantu untuk memvalidasi secara visual
+ke mana arah akar atau penyelesaian aljabar.
+
+\textbf{Contoh Kasus:}
+
+Kita ingin memplot grafik fungsi kuadrat:
+
+\[
+f(x)=x^2-4x+3
+\]
+
+Kita mengetahui dari hasil aljabar faktorisasi bahwa
+akarnya adalah $x=1$ dan $x=3$. Mari kita buktikan
+melalui grafik.
+
+\textbf{Langkah 1:} Melakukan faktorisasi fungsi.
+
+\begin{lstlisting}[style=emt]
+&factor(x^2 - 4*x + 3)
+\end{lstlisting}
+
+\end{document}

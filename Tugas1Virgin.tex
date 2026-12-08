@@ -1,0 +1,295 @@
+\documentclass[12pt,a4paper]{article}
+
+% ============================================================
+% PAKET
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{geometry}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{ragged2e}
+\usepackage{pdflscape}
+\usepackage{hyperref}
+\usepackage{setspace}
+
+\geometry{
+    left=2cm,
+    right=2cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\onehalfspacing
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue
+}
+
+\renewcommand{\arraystretch}{1.4}
+
+% ============================================================
+% DOKUMEN
+% ============================================================
+
+\begin{document}
+
+\begin{center}
+    \Large\textbf{DAFTAR SOFTWARE MATEMATIKA DAN PENDIDIKAN MATEMATIKA}
+\end{center}
+
+\vspace{0.5cm}
+
+% ============================================================
+% TABEL 1
+% ============================================================
+
+\section*{A. Identitas Software Matematika}
+
+\small
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.6cm}
+    |>{\RaggedRight\arraybackslash}p{2.4cm}
+    |>{\RaggedRight\arraybackslash}p{3.3cm}
+    |>{\RaggedRight\arraybackslash}p{2.7cm}
+    |>{\RaggedRight\arraybackslash}p{2.1cm}
+    |>{\RaggedRight\arraybackslash}p{3cm}|
+}
+
+\hline
+\textbf{No.} &
+\textbf{Nama Software} &
+\textbf{Nama Pembuat/Pengembang} &
+\textbf{Alamat Software} &
+\textbf{Klasifikasi Lisensi} &
+\textbf{Klasifikasi Kegunaan Utama} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{No.} &
+\textbf{Nama Software} &
+\textbf{Nama Pembuat/Pengembang} &
+\textbf{Alamat Software} &
+\textbf{Klasifikasi Lisensi} &
+\textbf{Klasifikasi Kegunaan Utama} \\
+\hline
+\endhead
+
+1 &
+MATLAB &
+Cleve Moler; dikembangkan dan dipasarkan oleh MathWorks &
+\url{https://www.mathworks.com/products/matlab.html} &
+Komersial &
+Analisis numerik, komputasi ilmiah \\
+\hline
+
+2 &
+Mathematica &
+Stephen Wolfram; Wolfram Research &
+\url{https://www.wolfram.com/mathematica/} &
+Komersial &
+CAS, analisis numerik, visualisasi \\
+\hline
+
+3 &
+Maple &
+Keith Geddes, Gaston Gonnet, dan tim University of Waterloo; Maplesoft &
+\url{https://www.maplesoft.com/products/Maple/} &
+Komersial &
+CAS, aljabar, kalkulus \\
+\hline
+
+4 &
+GNU Octave &
+Proyek GNU dan komunitas pengembang &
+\url{https://octave.org/} &
+Open source dan gratis &
+Analisis numerik, komputasi matriks \\
+\hline
+
+5 &
+Scilab &
+Tim Scilab; berawal dari pengembangan di INRIA, Prancis &
+\url{https://www.scilab.org/} &
+Open source dan gratis &
+Analisis numerik, simulasi \\
+\hline
+
+6 &
+SageMath &
+William Stein dan komunitas SageMath &
+\url{https://www.sagemath.org/} &
+Open source dan gratis &
+CAS, teori bilangan, aljabar, geometri \\
+\hline
+
+7 &
+GeoGebra &
+Markus Hohenwarter dan tim GeoGebra &
+\url{https://www.geogebra.org/} &
+Gratis; tersedia komponen sumber terbuka dengan ketentuan lisensi masing-masing &
+Geometri, aljabar, kalkulus, pendidikan matematika \\
+\hline
+
+8 &
+Desmos &
+Tim Desmos, didirikan oleh Eli Luberoff &
+\url{https://www.desmos.com/} &
+Gratis untuk penggunaan inti; layanan dan ketentuan tertentu dapat berbeda &
+Grafik fungsi, aljabar, pendidikan matematika \\
+\hline
+
+9 &
+R &
+Ross Ihaka dan Robert Gentleman; komunitas R &
+\url{https://www.r-project.org/} &
+Open source dan gratis &
+Statistika, analisis data \\
+\hline
+
+10 &
+Python dengan NumPy dan SciPy &
+Guido van Rossum; komunitas Python dan pengembang NumPy/SciPy &
+\url{https://www.python.org/} dan \url{https://scipy.org/} &
+Open source dan gratis &
+Analisis numerik, statistika, komputasi ilmiah \\
+\hline
+
+11 &
+Maxima &
+Komunitas Maxima; berakar pada sistem Macsyma di MIT &
+\url{https://maxima.sourceforge.io/} &
+Open source dan gratis &
+CAS, manipulasi simbolik \\
+\hline
+
+12 &
+IBM SPSS Statistics &
+Norman H. Nie, C. Hadlai Hull, Dale H. Bent, dan tim awal; kini IBM &
+\url{https://www.ibm.com/products/spss-statistics} &
+Komersial &
+Statistika, analisis data \\
+\hline
+
+\end{longtable}
+\normalsize
+
+% ============================================================
+% TABEL 2
+% ============================================================
+
+\clearpage
+
+\begin{landscape}
+
+\section*{B. Kegunaan, Sejarah Singkat, dan Komentar Software}
+
+\scriptsize
+
+\begin{longtable}{
+    |>{\centering\arraybackslash}p{0.7cm}
+    |>{\RaggedRight\arraybackslash}p{4.5cm}
+    |>{\RaggedRight\arraybackslash}p{4.5cm}
+    |>{\RaggedRight\arraybackslash}p{8cm}|
+}
+
+\hline
+\textbf{No.} &
+\textbf{Kegunaan Software} &
+\textbf{Sejarah Singkat Pengembangan} &
+\textbf{Komentar dan Catatan Berdasarkan 5W1H} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{No.} &
+\textbf{Kegunaan Software} &
+\textbf{Sejarah Singkat Pengembangan} &
+\textbf{Komentar dan Catatan Berdasarkan 5W1H} \\
+\hline
+\endhead
+
+1 &
+MATLAB digunakan untuk menyelesaikan persoalan matematika numerik, operasi matriks, pemodelan, simulasi, pengolahan sinyal, dan visualisasi data. &
+Berawal dari program Matrix Laboratory yang dibuat Cleve Moler untuk mempermudah penggunaan pustaka komputasi matriks. MATLAB kemudian dikembangkan menjadi produk komersial oleh MathWorks pada awal 1980-an. &
+What: lingkungan komputasi teknis. Who: Cleve Moler dan MathWorks. When: berkembang sejak akhir 1970-an hingga awal 1980-an. Where: berawal dari lingkungan akademik di Amerika Serikat. Why: mempermudah komputasi numerik. How: melalui bahasa pemrograman, fungsi matematika, dan toolbox. Sangat kuat untuk penelitian dan rekayasa, tetapi lisensinya berbayar. \\
+\hline
+
+2 &
+Mathematica mampu melakukan perhitungan simbolik dan numerik, menyelesaikan persamaan, menghitung turunan dan integral, serta membuat grafik dua dan tiga dimensi. &
+Stephen Wolfram mulai mengembangkan Mathematica pada 1986. Versi pertamanya dirilis pada 23 Juni 1988 melalui Wolfram Research. &
+What: sistem komputasi matematika terpadu. Who: Stephen Wolfram dan Wolfram Research. When: 1986--1988 sebagai periode pengembangan awal. Where: dikembangkan di Amerika Serikat. Why: mengintegrasikan berbagai komputasi matematika. How: menggunakan bahasa Wolfram dan mesin simbolik-numerik. Cocok untuk matematika tingkat lanjut, tetapi memerlukan lisensi berbayar untuk penggunaan penuh. \\
+\hline
+
+3 &
+Maple digunakan untuk aljabar simbolik, kalkulus, persamaan diferensial, visualisasi, serta penulisan solusi matematika secara terstruktur. &
+Proyek Maple dimulai pada November 1980 di University of Waterloo, Kanada. Versi awal sudah beroperasi pada Desember 1980, lalu didistribusikan secara komersial pada pertengahan 1980-an. &
+What: software aljabar komputer. Who: tim peneliti University of Waterloo dan Maplesoft. When: sejak 1980. Where: Kanada. Why: membuat komputasi simbolik lebih efisien dan mudah diakses. How: menerapkan algoritma aljabar komputer. Sangat bermanfaat untuk pembelajaran kalkulus dan penelitian, tetapi termasuk produk komersial. \\
+\hline
+
+4 &
+GNU Octave digunakan untuk operasi matriks, penyelesaian persamaan linear, analisis numerik, optimasi, dan pembuatan grafik. Sintaksnya mirip MATLAB sehingga dapat membantu pengguna mempelajari komputasi numerik. &
+Proyek ini dikembangkan sebagai bahasa komputasi ilmiah dan menjadi alternatif bebas untuk komputasi numerik. Pengembangannya melibatkan komunitas perangkat lunak bebas dan sumber terbuka. &
+What: lingkungan komputasi numerik. Who: proyek GNU dan komunitas pengembang. When: mulai dikembangkan pada awal 1990-an. Where: dikembangkan secara kolaboratif melalui komunitas internasional. Why: menyediakan alternatif gratis untuk komputasi teknis. How: menggunakan bahasa berbasis matriks dan fungsi numerik. Sangat cocok untuk mahasiswa karena gratis, walaupun beberapa fitur dan toolbox MATLAB tidak tersedia secara identik. \\
+\hline
+
+5 &
+Scilab digunakan untuk perhitungan numerik, simulasi sistem dinamis, pemodelan matematika, optimasi, dan analisis sistem kontrol. &
+Scilab berasal dari pengembangan perangkat lunak kontrol otomatis bernama Blaise pada 1980-an. Namanya berubah menjadi Scilab pada awal 1990-an, kemudian dirilis sebagai perangkat lunak bebas dan sumber terbuka pada 2 Januari 1994. &
+What: platform komputasi ilmiah. Who: tim Scilab dan komunitas pengembang. When: berawal pada 1980-an, dengan rilis Scilab pada 1994. Where: Prancis. Why: mendukung penelitian kontrol otomatis dan komputasi teknik. How: menyediakan bahasa numerik, pustaka, serta alat simulasi. Menjadi alternatif gratis yang berguna untuk analisis numerik dan rekayasa. \\
+\hline
+
+6 &
+SageMath menyediakan berbagai fitur matematika, seperti teori bilangan, aljabar, kalkulus, kombinatorika, geometri, dan statistika. Software ini mengintegrasikan berbagai pustaka matematika ke dalam satu lingkungan. &
+William Stein memulai Sage pada 2004 ketika berada di Harvard University. Versi awal Sage dirilis pada 2005 untuk menggabungkan kemampuan berbagai software matematika bebas dalam satu sistem. &
+What: sistem matematika terpadu. Who: William Stein dan komunitas SageMath. When: mulai dikembangkan pada 2004 dan dirilis pada 2005. Where: berawal dari lingkungan akademik di Amerika Serikat. Why: menyediakan alternatif sumber terbuka bagi software matematika komersial. How: mengintegrasikan pustaka matematika dan bahasa Python. Sangat menarik untuk mahasiswa matematika karena cakupan luas dan tidak memerlukan lisensi berbayar. \\
+\hline
+
+7 &
+GeoGebra digunakan untuk membangun objek geometri, menggambar grafik fungsi, mempelajari transformasi, mengeksplorasi kalkulus, dan menghubungkan representasi aljabar dengan visual. &
+GeoGebra dikembangkan oleh Markus Hohenwarter sebagai proyek pendidikan matematika pada awal 2000-an. Software ini berkembang menjadi platform pembelajaran interaktif yang dapat digunakan melalui komputer maupun peramban web. &
+What: software matematika interaktif. Who: Markus Hohenwarter dan tim GeoGebra. When: mulai dikembangkan sekitar 2001. Where: berawal dari proyek akademik di Austria. Why: menghubungkan geometri dan aljabar untuk pembelajaran. How: menggunakan objek matematika dinamis yang saling terhubung. Sangat cocok untuk mengajar karena konsep abstrak dapat divisualisasikan dan dimanipulasi secara langsung. \\
+\hline
+
+8 &
+Desmos merupakan kalkulator grafik yang membantu pengguna menggambar fungsi, mengeksplorasi parameter, mempelajari persamaan, dan mengamati hubungan antarkuantitas secara visual. &
+Desmos didirikan oleh Eli Luberoff pada 2011 dan berkembang dari kalkulator grafik berbasis web menjadi platform aktivitas pembelajaran matematika. &
+What: kalkulator grafik interaktif. Who: Eli Luberoff dan tim Desmos. When: sejak 2011. Where: Amerika Serikat. Why: membuat grafik matematika mudah diakses dan digunakan. How: melalui antarmuka berbasis web dengan grafik yang diperbarui secara dinamis. Sangat ramah bagi pemula dan praktis untuk pembelajaran fungsi, meskipun bukan pengganti penuh CAS untuk perhitungan simbolik tingkat lanjut. \\
+\hline
+
+9 &
+R digunakan untuk statistika deskriptif, uji hipotesis, regresi, analisis varians, visualisasi data, dan pemodelan statistik. Banyak paket tambahan tersedia untuk analisis yang lebih khusus. &
+R dikembangkan oleh Ross Ihaka dan Robert Gentleman di University of Auckland, Selandia Baru, pada 1990-an. Bahasa ini berkembang dari lingkungan statistika S dan menjadi proyek perangkat lunak sumber terbuka. &
+What: bahasa dan lingkungan komputasi statistika. Who: Ross Ihaka, Robert Gentleman, dan komunitas R. When: mulai berkembang pada awal 1990-an. Where: Selandia Baru. Why: menyediakan alat analisis statistik yang fleksibel. How: melalui bahasa pemrograman, paket statistik, dan grafik. Sangat baik untuk mahasiswa yang mempelajari statistika dan penelitian berbasis data, tetapi membutuhkan latihan pemrograman. \\
+\hline
+
+10 &
+Python dengan NumPy dan SciPy dapat digunakan untuk operasi array dan matriks, aljabar linear, integrasi numerik, optimasi, statistika, simulasi, dan pemrosesan data. &
+Python mulai dikembangkan oleh Guido van Rossum pada akhir 1980-an dan dirilis pada 1991. NumPy kemudian berkembang sebagai fondasi komputasi array, sedangkan SciPy menyediakan beragam algoritma komputasi ilmiah. &
+What: bahasa pemrograman untuk komputasi ilmiah. Who: Guido van Rossum serta komunitas Python, NumPy, dan SciPy. When: Python dirilis pada 1991; NumPy dan ekosistem ilmiahnya berkembang kemudian. Where: berawal di Belanda dan berkembang secara global. Why: menyediakan komputasi yang fleksibel dan dapat diperluas. How: melalui pustaka dan program yang ditulis pengguna. Sangat bermanfaat karena gratis dan serbaguna, tetapi memerlukan pemahaman pemrograman. \\
+\hline
+
+11 &
+Maxima digunakan untuk manipulasi ekspresi aljabar, diferensiasi, integrasi simbolik, penyelesaian persamaan, serta pengembangan perhitungan matematika eksak. &
+Maxima berakar pada Macsyma, sistem aljabar komputer yang dikembangkan di Massachusetts Institute of Technology (MIT) sejak akhir 1960-an. Maxima kemudian dipelihara sebagai proyek perangkat lunak bebas. &
+What: sistem aljabar komputer. Who: pengembang awal Macsyma dan komunitas Maxima. When: berakar sejak akhir 1960-an. Where: MIT, Amerika Serikat, lalu komunitas internasional. Why: mengotomatisasi manipulasi simbolik matematika. How: menggunakan perintah aljabar dan kalkulus simbolik. Menjadi pilihan yang baik untuk mempelajari CAS tanpa biaya lisensi, walaupun tampilannya tidak selalu semudah kalkulator grafik modern. \\
+\hline
+
+12 &
+IBM SPSS Statistics digunakan untuk analisis statistik, pengolahan data survei, regresi, uji hipotesis, analisis varians, dan penyusunan laporan penelitian. &
+SPSS didirikan pada akhir 1960-an oleh Norman H. Nie, C. Hadlai Hull, dan Dale H. Bent. Perangkat lunak ini awalnya berfokus pada analisis data ilmu sosial, lalu berkembang dan menjadi bagian dari IBM. &
+What: software analisis statistik. Who: tim pendiri SPSS dan IBM sebagai pengembang/pemilik saat ini. When: sejak 1968. Where: berawal di Amerika Serikat. Why: memudahkan pengolahan data penelitian sosial. How: menyediakan antarmuka berbasis menu dan fasilitas sintaks. Sangat membantu pemula yang ingin menganalisis data tanpa banyak menulis kode, tetapi penggunaan penuh memerlukan lisensi berbayar. \\
+\hline
+
+\end{longtable}
+
+\normalsize
+
+\end{landscape}
+
+\end{document}

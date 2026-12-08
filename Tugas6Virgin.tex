@@ -1,0 +1,791 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\geometry{left=3cm,right=3cm,top=3cm,bottom=3cm}
+\onehalfspacing
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{gray!10},
+    frame=single,
+    breaklines=true,
+    columns=fullflexible
+}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries MENGGAMBAR GRAFIK 2D DENGAN EULER MATH TOOLBOX (EMT)}\\[0.3cm]
+{\large PENGENALAN, PEMAHAMAN, DAN LATIHAN PENGGUNAAN}\\[0.5cm]
+Nama: Virgin Listianti\\
+NIM: 25030630020
+\end{center}
+
+\vspace{0.5cm}
+
+\section*{Pendahuluan}
+
+Grafik dua dimensi merupakan representasi visual hubungan antara dua variabel, yaitu x dan y, pada bidang koordinat.
+
+Grafik dapat digunakan untuk menunjukkan pola perubahan suatu fungsi, membandingkan beberapa persamaan, mengamati titik potong, serta memahami karakteristik suatu kurva.
+
+Euler Math Toolbox (EMT) merupakan perangkat lunak matematika yang menyediakan fasilitas perhitungan numerik, aljabar simbolik, dan visualisasi grafik matematika.
+
+Salah satu perintah yang digunakan untuk menggambar grafik fungsi satu variabel adalah plot2d().
+
+Bentuk umum perintah: plot2d("ekspresi fungsi",batas bawah x,batas atas x):
+
+Keterangan:
+\begin{itemize}
+    \item Ekspresi fungsi ditulis di dalam tanda kutip.
+    \item Batas bawah merupakan nilai minimum x yang ditampilkan.
+    \item Batas atas merupakan nilai maksimum x yang ditampilkan.
+    \item Tanda titik dua digunakan pada akhir perintah.
+\end{itemize}
+
+\noindent\textbf{Contoh dasar:}
+
+\begin{lstlisting}
+plot2d("x^2",-4,4):
+\end{lstlisting}
+
+Grafik tersebut merupakan parabola yang terbuka ke atas. Titik puncaknya berada di (0,0) dan simetris terhadap sumbu y.
+
+\section{Bagian 1. Menggambar Grafik Pasangan Nilai X dan Y}
+
+\subsection{1.1 Pengertian}
+
+Grafik pasangan nilai x dan y dibentuk dari pasangan terurut (x,y). Setiap pasangan menyatakan satu titik pada bidang koordinat.
+
+Nilai y dapat diperoleh dengan memasukkan nilai x ke dalam suatu fungsi. Dengan mengamati beberapa pasangan nilai, kita dapat mengetahui pola perubahan fungsi.
+
+Perintah plot2d() digunakan untuk menggambarkan kurva fungsi pada interval tertentu.
+
+\subsection{1.2 Contoh 1: Fungsi Kuadrat}
+
+Fungsi kuadrat memiliki pangkat tertinggi variabel x sebesar dua. Pada contoh ini, setiap nilai x dikuadratkan.
+
+Pasangan nilai yang diperoleh: (-3,9), (-2,4), (-1,1), (0,0), (1,1), (2,4), dan (3,9).
+
+\noindent\textbf{Perintah EMT:}
+
+\begin{lstlisting}
+plot2d("x^2",-3,3):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Grafik berbentuk parabola terbuka ke atas. Nilai fungsi tidak pernah negatif. Titik terendah atau titik puncaknya adalah (0,0). Grafik simetris terhadap sumbu y.
+
+\subsection{1.3 Contoh 2: Fungsi Linear}
+
+Fungsi linear memiliki pangkat tertinggi variabel x sebesar satu dan grafiknya berbentuk garis lurus.
+
+\begin{lstlisting}
+plot2d("2*x+1",-4,4):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Gradien garis adalah 2. Titik potong sumbu y adalah (0,1). Titik potong sumbu x adalah (-0.5,0). Grafik meningkat dari kiri ke kanan.
+
+\subsection{1.4 Contoh 3: Perbandingan Fungsi Kuadrat dan Kubik}
+
+Fungsi kuadrat memiliki bentuk y = x^2, sedangkan fungsi kubik memiliki bentuk y = x^3.
+
+Grafik fungsi kuadrat:
+
+\begin{lstlisting}
+plot2d("x^2",-3,3):
+\end{lstlisting}
+
+Grafik fungsi kubik:
+
+\begin{lstlisting}
+plot2d("x^3",-3,3):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Fungsi kuadrat membentuk parabola, sedangkan fungsi kubik membentuk kurva yang melewati titik asal dan memiliki pola perubahan yang berbeda.
+
+\subsection{1.5 Latihan 1: Grafik Fungsi Linear}
+
+\noindent\textbf{Soal:}
+
+Gambarkan grafik fungsi y = 3x - 2 pada interval -4 sampai 4.
+
+\begin{lstlisting}
+plot2d("3*x-2",-4,4):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Fungsi tersebut merupakan fungsi linear dengan gradien 3 dan titik potong sumbu y sebesar -2.
+
+\subsection{1.6 Latihan 2: Grafik Fungsi Kuadrat}
+
+\noindent\textbf{Soal:}
+
+Gambarkan fungsi y = -x^2 + 4 pada interval -3 sampai 3.
+
+\begin{lstlisting}
+plot2d("-x^2+4",-3,3):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Grafik merupakan parabola yang terbuka ke bawah. Titik puncaknya adalah (0,4).
+
+Untuk mencari titik potong sumbu x:
+
+\[
+-x^2+4=0
+\]
+
+\[
+x^2=4
+\]
+
+\[
+x=-2 \quad \text{atau} \quad x=2
+\]
+
+Titik potong sumbu x adalah (-2,0) dan (2,0).
+
+\section{Bagian 2. Mengatur Rentang dan Tampilan Grafik}
+
+\subsection{2.1 Pengertian}
+
+Rentang grafik menentukan bagian bidang koordinat yang akan ditampilkan pada jendela grafik.
+
+Perubahan batas bawah dan batas atas x akan mengubah bagian kurva yang terlihat.
+
+\subsection{2.2 Contoh 1: Mengubah Rentang Horizontal}
+
+\begin{lstlisting}
+plot2d("x^2",-2,2):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Grafik menampilkan bagian fungsi kuadrat pada interval x dari -2 sampai 2.
+
+\subsection{2.3 Contoh 2: Grafik Fungsi Trigonometri}
+
+\begin{lstlisting}
+plot2d("sin(x)",-2*pi,2*pi):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Grafik fungsi sinus berbentuk gelombang periodik. Periode fungsi sinus adalah 2π.
+
+\subsection{2.4 Contoh 3: Fungsi Rasional}
+
+\begin{lstlisting}
+plot2d("1/x",-5,5):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Grafik fungsi rasional memiliki asimtot vertikal pada x = 0.
+
+\subsection{2.5 Latihan 3: Perubahan Rentang Fungsi Sinus}
+
+\noindent\textbf{Soal:}
+
+Gambarkan fungsi sinus pada rentang -4π sampai 4π.
+
+\begin{lstlisting}
+plot2d("sin(x)",-4*pi,4*pi):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Rentang yang lebih luas menampilkan lebih banyak gelombang fungsi sinus.
+
+\section{Bagian 3. Membandingkan Beberapa Grafik Fungsi}
+
+\subsection{3.1 Pengertian}
+
+Beberapa fungsi dapat digambarkan dalam satu bidang koordinat untuk melihat perbedaan bentuk dan karakteristiknya.
+
+\subsection{3.2 Contoh 1: Membandingkan Fungsi Linear}
+
+\begin{lstlisting}
+plot2d(["x","2*x","3*x"],-4,4):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Ketiga fungsi berbentuk garis lurus dengan gradien yang berbeda.
+
+\subsection{3.3 Contoh 2: Membandingkan Fungsi Kuadrat}
+
+\begin{lstlisting}
+plot2d(["x^2","2*x^2","-x^2"],-3,3):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Grafik menunjukkan perbedaan bentuk parabola berdasarkan koefisien dan tanda fungsi kuadrat.
+
+\subsection{3.4 Contoh 3: Membandingkan Fungsi Trigonometri}
+
+\begin{lstlisting}
+plot2d(["sin(x)","cos(x)"],-2*pi,2*pi):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Fungsi sinus dan kosinus memiliki bentuk gelombang yang sama, tetapi memiliki pergeseran fase.
+
+\subsection{3.5 Latihan 4: Pergeseran Grafik Kuadrat}
+
+\noindent\textbf{Soal:}
+
+Gambarkan fungsi y = x^2 dan y = (x-2)^2.
+
+\begin{lstlisting}
+plot2d(["x^2","(x-2)^2"],-4,5):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Grafik kedua merupakan pergeseran grafik pertama sejauh 2 satuan ke kanan.
+
+\section{Bagian 4. Menggambar Fungsi Rasional, Eksponensial, dan Logaritma}
+
+\subsection{4.1 Pengertian}
+
+Fungsi rasional, eksponensial, dan logaritma memiliki karakteristik grafik yang berbeda. Masing-masing dapat divisualisasikan menggunakan perintah plot2d().
+
+\subsection{4.2 Contoh 1: Fungsi Rasional dengan Asimtot}
+
+\begin{lstlisting}
+plot2d("1/(x-2)",-4,6):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Grafik memiliki asimtot vertikal pada x = 2.
+
+\subsection{4.3 Contoh 2: Fungsi Eksponensial}
+
+\begin{lstlisting}
+plot2d("exp(x)",-3,3):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Fungsi eksponensial meningkat dengan cepat ketika nilai x bertambah.
+
+\subsection{4.4 Contoh 3: Fungsi Logaritma}
+
+\begin{lstlisting}
+plot2d("log(x)",0.1,5):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Fungsi logaritma hanya terdefinisi untuk x positif dan memiliki asimtot vertikal pada x = 0.
+
+\subsection{4.5 Latihan 5: Fungsi y = 1/x}
+
+\noindent\textbf{Soal:}
+
+Gambarkan fungsi y = 1/x pada interval -5 sampai 5.
+
+\begin{lstlisting}
+plot2d("1/x",-5,5):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Grafik memiliki dua cabang dan tidak terdefinisi pada x = 0.
+
+\section{Bagian 5. Menggambar Persamaan Parametrik}
+
+\subsection{5.1 Pengertian}
+
+Persamaan parametrik menyatakan koordinat x dan y berdasarkan suatu parameter.
+
+\subsection{5.2 Contoh 1: Lingkaran Satuan}
+
+\begin{lstlisting}
+plot2d("cos(t)","sin(t)",0,2*pi):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Grafik membentuk lingkaran satuan dengan pusat (0,0) dan jari-jari 1.
+
+\subsection{5.3 Contoh 2: Elips}
+
+\begin{lstlisting}
+plot2d("3*cos(t)","2*sin(t)",0,2*pi):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Grafik membentuk elips dengan sumbu horizontal sepanjang 6 satuan dan sumbu vertikal sepanjang 4 satuan.
+
+\subsection{5.4 Contoh 3: Parabola Menyamping}
+
+\begin{lstlisting}
+plot2d("t^2","2*t",-3,3):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Persamaan parametrik tersebut membentuk parabola yang membuka ke arah kanan.
+
+\subsection{5.5 Latihan 6: Elips}
+
+\noindent\textbf{Soal:}
+
+Gambarkan elips dengan setengah sumbu horizontal 4 dan setengah sumbu vertikal 3.
+
+\begin{lstlisting}
+plot2d("4*cos(t)","3*sin(t)",0,2*pi):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Grafik membentuk elips dengan pusat di (0,0). Setengah sumbu horizontal adalah 4 dan setengah sumbu vertikal adalah 3.
+
+\section{Bagian 6. Menggambar Persamaan Implisit}
+
+\subsection{6.1 Pengertian}
+
+Persamaan implisit merupakan persamaan yang melibatkan variabel x dan y tanpa harus menyatakan y sebagai fungsi dari x.
+
+\subsection{6.2 Contoh 1: Lingkaran}
+
+\begin{lstlisting}
+plot2d("x^2+y^2=9"):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Grafik membentuk lingkaran dengan pusat (0,0) dan jari-jari 3.
+
+\subsection{6.3 Contoh 2: Elips}
+
+\begin{lstlisting}
+plot2d("x^2/16+y^2/9=1"):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Grafik membentuk elips dengan setengah sumbu horizontal 4 dan setengah sumbu vertikal 3.
+
+\subsection{6.4 Contoh 3: Parabola}
+
+\begin{lstlisting}
+plot2d("y^2=x"):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Grafik membentuk parabola yang membuka ke arah kanan.
+
+\subsection{6.5 Latihan 7: Lingkaran Berjari-jari 4}
+
+\noindent\textbf{Soal:}
+
+Gambarkan lingkaran dengan pusat (0,0) dan jari-jari 4.
+
+\begin{lstlisting}
+plot2d("x^2+y^2=16"):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Persamaan lingkaran adalah:
+
+\[
+x^2+y^2=16
+\]
+
+Titik potong sumbu x adalah (-4,0) dan (4,0). Titik potong sumbu y adalah (0,-4) dan (0,4).
+
+\section{Bagian 7. Menggambar Grafik pada Bidang Kompleks}
+
+\subsection{7.1 Pengertian}
+
+Bilangan kompleks terdiri dari bagian real dan bagian imajiner. Bilangan kompleks dapat direpresentasikan sebagai titik pada bidang kompleks.
+
+\subsection{7.2 Contoh 1: Lingkaran Satuan}
+
+\begin{lstlisting}
+plot2d("cos(t)","sin(t)",0,2*pi):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Grafik membentuk lingkaran satuan pada bidang kompleks.
+
+\subsection{7.3 Contoh 2: Modulus Tetap 2}
+
+\begin{lstlisting}
+plot2d("2*cos(t)","2*sin(t)",0,2*pi):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Grafik membentuk lingkaran dengan jari-jari 2. Setiap titik pada lingkaran memiliki modulus 2.
+
+\subsection{7.4 Contoh 3: Garis Horizontal}
+
+\begin{lstlisting}
+plot2d("t","2", -3,3):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Grafik membentuk garis horizontal pada y = 2.
+
+\subsection{7.5 Latihan 8: Modulus Bilangan Kompleks}
+
+\noindent\textbf{Soal:}
+
+Gambarkan himpunan bilangan kompleks dengan modulus 3.
+
+\begin{lstlisting}
+plot2d("3*cos(t)","3*sin(t)",0,2*pi):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Himpunan bilangan kompleks dengan modulus 3 membentuk lingkaran berpusat di titik asal dengan jari-jari 3.
+
+\section{Bagian 8. Menggambar Daerah yang Dibatasi Kurva}
+
+\subsection{8.1 Pengertian}
+
+Daerah yang dibatasi kurva merupakan wilayah pada bidang koordinat yang terletak di antara dua atau lebih grafik fungsi.
+
+\subsection{8.2 Contoh 1: Daerah antara y = x dan y = x^2}
+
+\begin{lstlisting}
+plot2d(["x","x^2"],0,1):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Kedua kurva berpotongan pada x = 0 dan x = 1. Daerah di antara kedua kurva berada pada interval tersebut.
+
+\subsection{8.3 Contoh 2: Daerah antara y = 4 dan y = x^2}
+
+\begin{lstlisting}
+plot2d(["4","x^2"],-2,2):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Kedua kurva berpotongan pada x = -2 dan x = 2.
+
+\subsection{8.4 Contoh 3: Daerah antara y = 2x dan y = x^2}
+
+\begin{lstlisting}
+plot2d(["2*x","x^2"],0,2):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Kedua kurva berpotongan pada x = 0 dan x = 2.
+
+\subsection{8.5 Latihan 9: Daerah antara Garis dan Parabola}
+
+\noindent\textbf{Soal:}
+
+Gambarkan daerah yang dibatasi oleh y = x dan y = x^2.
+
+\begin{lstlisting}
+plot2d(["x","x^2"],0,1):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Titik potong kedua kurva diperoleh dari:
+
+\[
+x=x^2
+\]
+
+\[
+x(x-1)=0
+\]
+
+Sehingga diperoleh x = 0 atau x = 1.
+
+\section{Bagian 9. Menggambar Bentuk Geometri}
+
+\subsection{9.1 Pengertian}
+
+Bentuk geometri dapat digambarkan pada bidang koordinat dengan menggunakan persamaan garis atau kurva.
+
+\subsection{9.2 Contoh 1: Segitiga}
+
+\begin{lstlisting}
+plot2d(["0","x","-x+2"],0,2):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Grafik menunjukkan garis-garis yang dapat membentuk batas suatu segitiga.
+
+\subsection{9.3 Contoh 2: Persegi}
+
+\begin{lstlisting}
+plot2d(["-2","2","x","-x"],-2,2):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Garis-garis tersebut dapat digunakan untuk menggambarkan batas persegi pada bidang koordinat.
+
+\subsection{9.4 Contoh 3: Trapesium}
+
+\begin{lstlisting}
+plot2d(["-2","2","x+1","-x+1"],-2,2):
+\end{lstlisting}
+
+\noindent\textbf{Analisis:}
+
+Garis-garis tersebut membentuk batas bangun trapesium.
+
+\subsection{9.5 Latihan 10: Persegi Panjang}
+
+\noindent\textbf{Soal:}
+
+Gambarkan persegi panjang dengan batas horizontal x = -1 dan x = 3 serta batas vertikal y = -2 dan y = 2.
+
+\begin{lstlisting}
+plot2d(["-1","3","-2","2"],-2,4):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Panjang horizontal:
+
+\[
+3-(-1)=4
+\]
+
+Lebar vertikal:
+
+\[
+2-(-2)=4
+\]
+
+Luas:
+
+\[
+L=4\times4=16
+\]
+
+Jadi, luas persegi panjang adalah 16 satuan persegi.
+
+\section{Bagian 10. Latihan Terpadu dan Pembahasan}
+
+\subsection*{Latihan 11. Fungsi Kuadrat}
+
+\noindent\textbf{Soal:}
+
+Gambarkan y = x^2 - 4x + 3. Tentukan titik puncak, sumbu simetri, dan titik potong sumbu x.
+
+\begin{lstlisting}
+plot2d("x^2-4*x+3",-1,5):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Dengan melengkapkan kuadrat:
+
+\[
+y=(x-2)^2-1
+\]
+
+Titik puncak adalah (2,-1), sedangkan sumbu simetri adalah x = 2.
+
+Untuk mencari titik potong sumbu x:
+
+\[
+x^2-4x+3=0
+\]
+
+\[
+(x-1)(x-3)=0
+\]
+
+Sehingga diperoleh x = 1 atau x = 3.
+
+\subsection*{Latihan 12. Fungsi Rasional}
+
+\noindent\textbf{Soal:}
+
+Gambarkan fungsi y = 1/(x-2).
+
+\begin{lstlisting}
+plot2d("1/(x-2)",-4,6):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Fungsi memiliki asimtot vertikal pada x = 2 dan asimtot horizontal pada y = 0.
+
+\subsection*{Latihan 13. Fungsi Nilai Mutlak}
+
+\noindent\textbf{Soal:}
+
+Gambarkan fungsi y = |x|.
+
+\begin{lstlisting}
+plot2d("abs(x)",-5,5):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Grafik berbentuk huruf V dengan titik puncak di (0,0).
+
+\subsection*{Latihan 14. Fungsi Eksponensial dan Logaritma}
+
+\noindent\textbf{Soal:}
+
+Gambarkan fungsi eksponensial dan logaritma.
+
+\begin{lstlisting}
+plot2d(["exp(x)","log(x)"],0.1,4):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Fungsi eksponensial meningkat dengan cepat, sedangkan fungsi logaritma meningkat secara lebih lambat.
+
+\subsection*{Latihan 15. Fungsi Trigonometri}
+
+\noindent\textbf{Soal:}
+
+Gambarkan fungsi sinus, kosinus, dan tangen.
+
+\begin{lstlisting}
+plot2d(["sin(x)","cos(x)","tan(x)"],-2*pi,2*pi):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Ketiga fungsi memiliki karakteristik grafik yang berbeda. Fungsi sinus dan kosinus bersifat periodik, sedangkan fungsi tangen memiliki asimtot vertikal.
+
+\subsection*{Latihan 16. Daerah yang Dibatasi Kurva}
+
+\noindent\textbf{Soal:}
+
+Gambarkan daerah yang dibatasi oleh y = x dan y = x^2.
+
+\begin{lstlisting}
+plot2d(["x","x^2"],0,1):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Kedua kurva berpotongan pada x = 0 dan x = 1. Daerah yang dibatasi kedua kurva terletak di antara kedua titik tersebut.
+
+\subsection*{Latihan 17. Lingkaran}
+
+\noindent\textbf{Soal:}
+
+Gambarkan lingkaran dengan persamaan x^2 + y^2 = 9.
+
+\begin{lstlisting}
+plot2d("x^2+y^2=9"):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Grafik membentuk lingkaran dengan pusat (0,0) dan jari-jari 3.
+
+\subsection*{Latihan 18. Transformasi Grafik}
+
+\noindent\textbf{Soal:}
+
+Gambarkan fungsi y = x^2 dan y = (x-2)^2 + 1.
+
+\begin{lstlisting}
+plot2d(["x^2","(x-2)^2+1"],-4,5):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Grafik kedua merupakan hasil pergeseran grafik pertama sejauh 2 satuan ke kanan dan 1 satuan ke atas.
+
+\subsection*{Latihan 19. Persamaan Garis}
+
+\noindent\textbf{Soal:}
+
+Gambarkan garis y = 2x + 3.
+
+\begin{lstlisting}
+plot2d("2*x+3",-4,4):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Gradien garis adalah 2 dan titik potong sumbu y adalah (0,3).
+
+\subsection*{Latihan 20. Fungsi Kubik}
+
+\noindent\textbf{Soal:}
+
+Gambarkan fungsi y = x^3 - 3x.
+
+\begin{lstlisting}
+plot2d("x^3-3*x",-3,3):
+\end{lstlisting}
+
+\noindent\textbf{Pembahasan:}
+
+Untuk mencari titik potong sumbu x:
+
+\[
+x^3-3x=0
+\]
+
+\[
+x(x^2-3)=0
+\]
+
+\[
+x=0,\quad x=\sqrt{3},\quad x=-\sqrt{3}
+\]
+
+Jadi, titik potong sumbu x adalah:
+
+\[
+(-\sqrt{3},0),\quad (0,0),\quad (\sqrt{3},0)
+\]
+
+Fungsi bersifat simetris terhadap titik asal.
+
+\section*{Kesimpulan}
+
+Euler Math Toolbox menyediakan fasilitas untuk menggambar grafik dua dimensi menggunakan perintah plot2d().
+
+Melalui latihan ini, pengguna dapat mempelajari berbagai bentuk grafik, seperti fungsi linear, kuadrat, kubik, trigonometri, eksponensial, logaritma, dan rasional.
+
+Selain itu, grafik dapat digunakan untuk memahami persamaan parametrik, persamaan implisit, bidang kompleks, daerah yang dibatasi kurva, dan bentuk geometri.
+
+Penggunaan rentang yang tepat membantu memperjelas karakteristik grafik. Analisis terhadap titik potong, titik puncak, gradien, domain, dan asimtot juga membantu memahami sifat suatu fungsi secara lebih mendalam.
+
+Dengan memahami perintah dasar plot2d(), pengguna dapat mengembangkan kemampuan dalam memvisualisasikan berbagai
+
+\end{document}

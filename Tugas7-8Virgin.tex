@@ -1,0 +1,1312 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==================== PAKET ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+
+% ==================== PENGATURAN HALAMAN ====================
+\geometry{
+    left=3cm,
+    right=3cm,
+    top=3cm,
+    bottom=3cm
+}
+
+\onehalfspacing
+
+% ==================== PENGATURAN KODE EMT ====================
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{gray!10},
+    frame=single,
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true
+}
+
+\begin{document}
+
+% ============================================================
+% JUDUL
+% ============================================================
+
+\begin{center}
+    {\Large\textbf{MENGGAMBAR GRAFIK 2D DENGAN EULER MATH TOOLBOX (EMT)}}\\[0.3cm]
+    {\large\textbf{PENGENALAN, PEMAHAMAN, DAN LATIHAN PENGGUNAAN}}\\[0.8cm]
+
+    Nama: Virgin Listianti\\
+    NIM: 25030630020
+\end{center}
+
+\newpage
+
+% ============================================================
+% PENDAHULUAN
+% ============================================================
+
+\section*{PENDAHULUAN}
+
+Grafik tiga dimensi merupakan representasi visual hubungan antara tiga besaran, yaitu $x$, $y$, dan $z$.
+
+Pada grafik permukaan, dua variabel bebas $x$ dan $y$ menentukan nilai variabel terikat $z$. Bentuk umum fungsi tersebut adalah:
+
+\[
+z=f(x,y)
+\]
+
+Grafik tiga dimensi dapat digunakan untuk mengamati bentuk permukaan, titik maksimum, titik minimum, titik pelana, kemiringan, serta pola perubahan suatu fungsi.
+
+Euler Math Toolbox (EMT) menyediakan fasilitas untuk menggambarkan permukaan tiga dimensi menggunakan perintah \texttt{plot3d()}.
+
+Bentuk umum perintah:
+
+\begin{lstlisting}
+plot3d("ekspresi",xmin,xmax,ymin,ymax):
+\end{lstlisting}
+
+Keterangan:
+\begin{itemize}
+    \item Ekspresi merupakan rumus fungsi dua variabel.
+    \item xmin merupakan batas minimum variabel $x$.
+    \item xmax merupakan batas maksimum variabel $x$.
+    \item ymin merupakan batas minimum variabel $y$.
+    \item ymax merupakan batas maksimum variabel $y$.
+\end{itemize}
+
+Contoh dasar:
+
+\begin{lstlisting}
+plot3d("x^2+y^2",-3,3,-3,3):
+\end{lstlisting}
+
+Penjelasan: Grafik tersebut membentuk paraboloid yang terbuka ke atas. Nilai minimum $z$ adalah 0 ketika $x=0$ dan $y=0$. Semakin jauh posisi titik dari pusat koordinat, semakin besar nilai $z$ yang dihasilkan.
+
+% ============================================================
+% BAGIAN 1
+% ============================================================
+
+\section{FUNGSI DUA VARIABEL DALAM BENTUK EKSPRESI LANGSUNG}
+
+\subsection{Pengertian Fungsi Dua Variabel}
+
+Fungsi dua variabel merupakan fungsi yang memiliki dua variabel bebas, yaitu $x$ dan $y$.
+
+Bentuk umumnya:
+
+\[
+z=f(x,y)
+\]
+
+Setiap pasangan nilai $(x,y)$ menghasilkan satu nilai $z$. Kumpulan titik $(x,y,z)$ tersebut membentuk suatu permukaan dalam ruang tiga dimensi.
+
+\subsection{Contoh 1: Paraboloid Terbuka ke Atas}
+
+Fungsi:
+
+\[
+z=x^2+y^2
+\]
+
+Kedua suku kuadrat selalu bernilai tidak negatif. Oleh karena itu, nilai terkecil $z$ adalah 0.
+
+Perintah EMT:
+
+\begin{lstlisting}
+plot3d("x^2+y^2",-3,3,-3,3):
+\end{lstlisting}
+
+Analisis: Permukaan berbentuk mangkuk. Titik minimumnya adalah $(0,0,0)$. Permukaan simetris terhadap sumbu $z$.
+
+\subsection{Contoh 2: Permukaan Pelana}
+
+Fungsi:
+
+\[
+z=x^2-y^2
+\]
+
+\begin{lstlisting}
+plot3d("x^2-y^2",-3,3,-3,3):
+\end{lstlisting}
+
+Analisis: Permukaan naik ketika bergerak sepanjang arah sumbu $x$. Permukaan turun ketika bergerak sepanjang arah sumbu $y$. Bentuk ini disebut paraboloid hiperbolik atau permukaan pelana.
+
+Titik $(0,0,0)$ merupakan titik pelana.
+
+\subsection{Contoh 3: Permukaan Gelombang}
+
+Fungsi:
+
+\[
+z=\sin(x)\cos(y)
+\]
+
+\begin{lstlisting}
+plot3d("sin(x)*cos(y)",-2*pi,2*pi,-2*pi,2*pi):
+\end{lstlisting}
+
+Analisis: Permukaan mempunyai pola gelombang berulang. Fungsi berubah terhadap $x$ maupun $y$. Nilai maksimum adalah 1. Nilai minimum adalah $-1$.
+
+\subsection{Contoh 4: Bidang Datar}
+
+Fungsi:
+
+\[
+z=2x+3y
+\]
+
+\begin{lstlisting}
+plot3d("2*x+3*y",-3,3,-3,3):
+\end{lstlisting}
+
+Analisis: Grafik berbentuk bidang datar. Koefisien 2 menunjukkan perubahan $z$ terhadap $x$. Koefisien 3 menunjukkan perubahan $z$ terhadap $y$.
+
+\subsection{Contoh 5: Permukaan Eksponensial}
+
+Fungsi:
+
+\[
+z=\exp(-(x^2+y^2))
+\]
+
+\begin{lstlisting}
+plot3d("exp(-(x^2+y^2))",-3,3,-3,3):
+\end{lstlisting}
+
+Analisis: Permukaan mempunyai bentuk seperti bukit. Nilai maksimum 1 terjadi pada $(0,0)$. Semakin jauh dari pusat, nilai fungsi mendekati nol.
+
+\subsection{Latihan 1: Paraboloid}
+
+Soal: Gambarkan $z=2x^2+y^2$. Tentukan letak nilai minimumnya.
+
+\begin{lstlisting}
+plot3d("2*x^2+y^2",-3,3,-3,3):
+\end{lstlisting}
+
+Jawaban: Karena $x^2$ dan $y^2$ tidak negatif, maka:
+
+\[
+2x^2+y^2\geq 0
+\]
+
+Nilai minimum adalah 0. Nilai tersebut terjadi ketika $x=0$ dan $y=0$. Titik minimum adalah $(0,0,0)$. Permukaan terbuka ke atas.
+
+% ============================================================
+% BAGIAN 2
+% ============================================================
+
+\section{FUNGSI DUA VARIABEL DENGAN RUMUS DALAM VARIABEL EKSPRESI}
+
+\subsection{Pengertian}
+
+Rumus fungsi dapat disimpan terlebih dahulu dalam suatu variabel berbentuk teks.
+
+Cara ini berguna apabila pengguna ingin mengganti rumus tanpa menulis ulang seluruh perintah \texttt{plot3d()}.
+
+\subsection{Contoh 1: Menyimpan Ekspresi Paraboloid}
+
+Rumus:
+
+\[
+f(x,y)=x^2+y^2
+\]
+
+Menyimpan ekspresi:
+
+\begin{lstlisting}
+f="x^2+y^2":
+\end{lstlisting}
+
+Menggambar permukaan:
+
+\begin{lstlisting}
+plot3d(f,-2,2,-2,2):
+\end{lstlisting}
+
+Penjelasan: Ekspresi fungsi disimpan dalam variabel $f$. Variabel $f$ kemudian digunakan sebagai masukan \texttt{plot3d()}.
+
+\subsection{Contoh 2: Menyimpan Ekspresi Gelombang}
+
+\begin{lstlisting}
+g="sin(x)*sin(y)":
+\end{lstlisting}
+
+\begin{lstlisting}
+plot3d(g,-2*pi,2*pi,-2*pi,2*pi):
+\end{lstlisting}
+
+Penjelasan: Variabel $g$ menyimpan fungsi gelombang dua variabel. Grafik mempunyai pola gelombang pada dua arah.
+
+\subsection{Contoh 3: Menyimpan Ekspresi Paraboloid Terbuka ke Bawah}
+
+\begin{lstlisting}
+h="4-x^2-y^2":
+\end{lstlisting}
+
+\begin{lstlisting}
+plot3d(h,-3,3,-3,3):
+\end{lstlisting}
+
+Penjelasan: Permukaan terbuka ke bawah. Nilai maksimum adalah 4. Titik maksimum berada pada $(0,0,4)$.
+
+\subsection{Contoh 4: Mengganti Ekspresi}
+
+Ekspresi pertama:
+
+\begin{lstlisting}
+f="x^2+y^2":
+plot3d(f,-2,2,-2,2):
+\end{lstlisting}
+
+Ekspresi kedua:
+
+\begin{lstlisting}
+f="x^2-y^2":
+plot3d(f,-2,2,-2,2):
+\end{lstlisting}
+
+Penjelasan: Variabel $f$ dapat diberi ekspresi yang berbeda. Setelah nilainya diganti, perintah \texttt{plot3d()} akan menggunakan rumus yang baru.
+
+\subsection{Latihan 2: Menyimpan Rumus}
+
+Soal: Simpan $z=4-x^2-y^2$ dalam variabel $h$. Kemudian gambarkan permukaannya.
+
+\begin{lstlisting}
+h="4-x^2-y^2":
+plot3d(h,-3,3,-3,3):
+\end{lstlisting}
+
+Jawaban: Grafik merupakan paraboloid terbuka ke bawah. Titik tertinggi berada pada $(0,0,4)$. Nilai maksimum adalah 4. Semakin jauh dari titik asal, nilai $z$ semakin kecil.
+
+% ============================================================
+% BAGIAN 3
+% ============================================================
+
+\section{FUNGSI DUA VARIABEL YANG DIDEFINISIKAN SEBAGAI FUNGSI NUMERIK}
+
+\subsection{Pengertian Fungsi Numerik}
+
+Fungsi numerik menghasilkan nilai keluaran berdasarkan masukan angka tertentu.
+
+Pada EMT, fungsi dapat didefinisikan menggunakan bentuk:
+
+\begin{lstlisting}
+function nama_fungsi(x,y) := ekspresi
+\end{lstlisting}
+
+Fungsi tersebut dapat menerima nilai $x$ dan $y$, kemudian menghitung nilai $z$ berdasarkan rumus yang ditentukan.
+
+\subsection{Contoh 1: Fungsi Kuadrat Dua Variabel}
+
+Mendefinisikan fungsi:
+
+\begin{lstlisting}
+function f(x,y) := x^2+y^2
+\end{lstlisting}
+
+Menghitung nilai fungsi pada $(1,2)$:
+
+\begin{lstlisting}
+f(1,2)
+-3
+\end{lstlisting}
+
+Menggambar permukaan:
+
+\begin{lstlisting}
+plot3d("f",-2,2,-2,2):
+\end{lstlisting}
+
+Pembahasan:
+
+\[
+\begin{aligned}
+f(1,2)&=1^2+2^2\\
+&=1+4\\
+&=5
+\end{aligned}
+\]
+
+Jadi, tinggi permukaan pada titik $(1,2)$ adalah 5.
+
+\subsection{Contoh 2: Fungsi Linear Dua Variabel}
+
+\begin{lstlisting}
+function g(x,y) := 3*x-y
+g(2,1)
+0.765147401234
+plot3d("g",-2,2,-2,2):
+\end{lstlisting}
+
+Pembahasan:
+
+\[
+\begin{aligned}
+g(2,1)&=3(2)-1\\
+&=5
+\end{aligned}
+\]
+
+Permukaan berbentuk bidang datar miring.
+
+\subsection{Contoh 3: Fungsi Perkalian}
+
+\begin{lstlisting}
+function h(x,y) := x*y+2
+h(2,3)
+-9
+plot3d("h",-3,3,-3,3):
+\end{lstlisting}
+
+Pembahasan:
+
+\[
+\begin{aligned}
+h(2,3)&=(2)(3)+2\\
+&=8
+\end{aligned}
+\]
+
+Permukaan mempunyai bentuk pelana yang bergeser dua satuan ke atas.
+
+\subsection{Contoh 4: Fungsi Polinomial}
+
+\begin{lstlisting}
+function p(x,y) := x^2+2*y^2+3
+p(1,2)
+12
+plot3d("p",-3,3,-3,3):
+\end{lstlisting}
+
+Pembahasan:
+
+\[
+\begin{aligned}
+p(1,2)&=1^2+2(2^2)+3\\
+&=1+8+3\\
+&=12
+\end{aligned}
+\]
+
+\subsection{Latihan 3: Fungsi Numerik}
+
+Soal: Definisikan $f(x,y)=xy+2$. Hitung $f(2,3)$, kemudian gambarkan permukaannya.
+
+\begin{lstlisting}
+function f(x,y) := x*y+2
+f(2,3)
+-5
+plot3d("f",-3,3,-3,3):
+\end{lstlisting}
+
+Jawaban:
+
+\[
+\begin{aligned}
+f(2,3)&=2(3)+2\\
+&=8
+\end{aligned}
+\]
+
+Permukaan berbentuk pelana dan mengalami pergeseran dua satuan ke arah atas.
+
+% ============================================================
+% BAGIAN 4
+% ============================================================
+
+\section{FUNGSI DUA VARIABEL YANG DIDEFINISIKAN SEBAGAI FUNGSI SIMBOLIK}
+
+\subsection{Pengertian Fungsi Simbolik}
+
+Fungsi simbolik mempertahankan bentuk aljabar variabel sehingga dapat dianalisis menggunakan operasi matematika.
+
+Salah satu analisis yang dapat dilakukan adalah turunan parsial terhadap variabel $x$ dan $y$.
+
+Turunan parsial terhadap $x$ ditulis:
+
+\[
+\frac{\partial z}{\partial x}
+\]
+
+Turunan parsial terhadap $y$ ditulis:
+
+\[
+\frac{\partial z}{\partial y}
+\]
+
+\subsection{Contoh 1: Paraboloid}
+
+Fungsi:
+
+\[
+z=x^2+y^2
+\]
+
+Turunan parsial:
+
+\[
+\frac{\partial z}{\partial x}=2x
+\qquad
+\frac{\partial z}{\partial y}=2y
+\]
+
+\begin{lstlisting}
+plot3d("x^2+y^2",-3,3,-3,3):
+\end{lstlisting}
+
+Analisis: Kedua turunan parsial bernilai nol ketika:
+
+\[
+2x=0
+\qquad
+2y=0
+\]
+
+Sehingga:
+
+\[
+x=0
+\qquad
+y=0
+\]
+
+Titik stasioner adalah $(0,0,0)$. Karena permukaan terbuka ke atas, titik tersebut merupakan titik minimum.
+
+\subsection{Contoh 2: Permukaan Pelana}
+
+Fungsi:
+
+\[
+z=xy
+\]
+
+Turunan parsial:
+
+\[
+\frac{\partial z}{\partial x}=y
+\qquad
+\frac{\partial z}{\partial y}=x
+\]
+
+\begin{lstlisting}
+plot3d("x*y",-3,3,-3,3):
+\end{lstlisting}
+
+Analisis: Kedua turunan parsial bernilai nol ketika $x=0$ dan $y=0$. Titik $(0,0,0)$ merupakan titik pelana.
+
+\subsection{Contoh 3: Paraboloid dengan Koefisien Berbeda}
+
+Fungsi:
+
+\[
+z=x^2+2y^2
+\]
+
+Turunan parsial:
+
+\[
+\frac{\partial z}{\partial x}=2x
+\qquad
+\frac{\partial z}{\partial y}=4y
+\]
+
+\begin{lstlisting}
+plot3d("x^2+2*y^2",-3,3,-3,3):
+\end{lstlisting}
+
+Analisis: Titik stasioner berada pada $(0,0)$. Nilai minimum adalah 0. Koefisien 2 pada $y^2$ membuat permukaan lebih curam pada arah sumbu $y$.
+
+\subsection{Contoh 4: Fungsi dengan Titik Maksimum}
+
+Fungsi:
+
+\[
+z=5-x^2-y^2
+\]
+
+\begin{lstlisting}
+plot3d("5-x^2-y^2",-3,3,-3,3):
+\end{lstlisting}
+
+Turunan parsial:
+
+\[
+\frac{\partial z}{\partial x}=-2x
+\qquad
+\frac{\partial z}{\partial y}=-2y
+\]
+
+Titik stasioner berada pada $(0,0)$. Nilai maksimum adalah 5.
+
+\subsection{Latihan 4: Turunan Parsial}
+
+Soal: Gambarkan $z=x^2+2y^2$ dan tentukan turunan parsialnya.
+
+\begin{lstlisting}
+plot3d("x^2+2*y^2",-3,3,-3,3):
+\end{lstlisting}
+
+Jawaban: Turunan parsial terhadap $x$ adalah $2x$. Turunan parsial terhadap $y$ adalah $4y$. Titik stasioner berada pada $(0,0)$. Nilai minimum adalah 0.
+
+% ============================================================
+% BAGIAN 5
+% ============================================================
+
+\section{MENGGAMBAR DATA X, Y, Z PADA RUANG 3D}
+
+\subsection{Pengertian Data Tiga Dimensi}
+
+Data tiga dimensi terdiri atas tiga koordinat:
+
+\[
+(x,y,z)
+\]
+
+Setiap baris data menunjukkan posisi suatu titik dalam ruang tiga dimensi.
+
+Data dapat digunakan untuk mewakili hasil pengukuran, posisi objek, atau sampel dari suatu permukaan.
+
+EMT menyediakan opsi \texttt{>points} untuk menampilkan kumpulan titik tiga dimensi.
+
+\subsection{Contoh 1: Menggambar Empat Titik}
+
+Data titik:
+
+\[
+\begin{aligned}
+A&=(0,0,0)\\
+B&=(1,0,1)\\
+C&=(0,1,1)\\
+D&=(1,1,2)
+\end{aligned}
+\]
+
+Koordinat $x$:
+
+\begin{lstlisting}
+x=[0,1,0,1]:
+\end{lstlisting}
+
+Koordinat $y$:
+
+\begin{lstlisting}
+y=[0,0,1,1]:
+\end{lstlisting}
+
+Koordinat $z$:
+
+\begin{lstlisting}
+z=[0,1,1,2]:
+\end{lstlisting}
+
+Menggambar titik:
+
+\begin{lstlisting}
+plot3d(x,y,z,>points):
+\end{lstlisting}
+
+Penjelasan: Keempat titik memenuhi persamaan $z=x+y$. Setiap titik menunjukkan satu posisi dalam ruang.
+
+\subsection{Contoh 2: Data Titik pada Bidang}
+
+\begin{lstlisting}
+x=[0,1,2,3]:
+y=[0,1,2,3]:
+z=[0,2,4,6]:
+plot3d(x,y,z,>points):
+\end{lstlisting}
+
+Penjelasan: Data menunjukkan kumpulan titik yang memenuhi hubungan $z=2x$ ketika pasangan koordinatnya sesuai.
+
+\subsection{Contoh 3: Kumpulan Titik Acak}
+
+Membuat tiga kelompok data acak:
+
+\begin{lstlisting}
+A=normal(3,100):
+\end{lstlisting}
+
+Menampilkan titik dalam ruang:
+
+\begin{lstlisting}
+plot3d(A[1],A[2],A[3],>points):
+\end{lstlisting}
+
+Penjelasan: Fungsi normal menghasilkan data acak. Setiap baris mewakili koordinat dalam ruang. Opsi \texttt{>points} menampilkan data sebagai titik-titik.
+
+\subsection{Contoh 4: Menampilkan Garis dari Data}
+
+Membuat data koordinat:
+
+\begin{lstlisting}
+t=linspace(0,2*pi,200):
+\end{lstlisting}
+
+\begin{lstlisting}
+plot3d(cos(t),sin(t),t,>wire):
+\end{lstlisting}
+
+Penjelasan: Koordinat $x$ dan $y$ membentuk lintasan melingkar. Koordinat $z$ bertambah seiring perubahan parameter $t$. Hasilnya membentuk kurva heliks.
+
+\subsection{Latihan 5: Data Titik}
+
+Soal: Data titik memenuhi hubungan $z=2x+y$. Gambarkan data pada ruang tiga dimensi. Hitung tinggi ketika $x=1$ dan $y=2$.
+
+\begin{lstlisting}
+x=[0,1,2,0,1,2]:
+y=[0,0,0,1,1,1]:
+z=2*x+y:
+plot3d(x,y,z,>points):
+\end{lstlisting}
+
+Jawaban:
+
+\[
+\begin{aligned}
+z&=2(1)+2\\
+&=4
+\end{aligned}
+\]
+
+% ============================================================
+% BAGIAN 6
+% ============================================================
+
+\section{GRAFIK 3D DAN PERUBAHAN PARAMETER}
+
+\subsection{Pengertian Grafik 3D}
+
+Grafik tiga dimensi digunakan untuk menggambarkan hubungan antara dua variabel bebas, yaitu $x$ dan $y$, dengan satu variabel terikat, yaitu $z$.
+
+Bentuk umum fungsi dua variabel adalah:
+
+\[
+z=f(x,y)
+\]
+
+Grafik 3D dapat memperlihatkan bentuk permukaan, seperti gelombang, paraboloid, bidang, dan pelana.
+
+Pada bagian ini, grafik dibuat menggunakan perintah \texttt{plot3d()} tanpa mode interaktif agar proses eksekusi notebook dapat berjalan secara berurutan.
+
+\subsection{Contoh 1: Permukaan Gelombang}
+
+Persamaan:
+
+\[
+z=\sin(xy)
+\]
+
+\begin{lstlisting}
+plot3d("sin(x*y)",-4,4,-4,4):
+\end{lstlisting}
+
+Penjelasan: Permukaan mempunyai pola gelombang yang bergantung pada hasil perkalian variabel $x$ dan $y$. Perubahan nilai $x$ dan $y$ memengaruhi ketinggian $z$.
+
+\subsection{Contoh 2: Gelombang Dua Variabel}
+
+Persamaan:
+
+\[
+z=\cos(x)+\sin(y)
+\]
+
+\begin{lstlisting}
+plot3d("cos(x)+sin(y)",-2*pi,2*pi,-2*pi,2*pi):
+\end{lstlisting}
+
+Penjelasan: Fungsi merupakan gabungan kosinus pada arah $x$ dan sinus pada arah $y$. Nilai permukaan berubah secara periodik.
+
+\subsection{Contoh 3: Paraboloid}
+
+Persamaan:
+
+\[
+z=x^2+y^2
+\]
+
+\begin{lstlisting}
+plot3d("x^2+y^2",-3,3,-3,3):
+\end{lstlisting}
+
+Penjelasan: Grafik membentuk paraboloid yang terbuka ke atas. Titik terendah berada pada $(0,0,0)$. Permukaan simetris terhadap sumbu $z$.
+
+\subsection{Contoh 4: Permukaan Pelana}
+
+Persamaan:
+
+\[
+z=x^2-y^2
+\]
+
+\begin{lstlisting}
+plot3d("x^2-y^2",-3,3,-3,3):
+\end{lstlisting}
+
+Penjelasan: Grafik membentuk permukaan pelana. Pada arah $x$, permukaan melengkung ke atas. Pada arah $y$, permukaan melengkung ke bawah.
+
+\subsection{Perubahan Parameter pada Grafik}
+
+Parameter merupakan nilai yang dapat diubah untuk mengamati perubahan bentuk suatu fungsi.
+
+Sebagai contoh, perhatikan fungsi:
+
+\[
+z=\sin(ax)\cos(y)
+\]
+
+Nilai $a$ memengaruhi frekuensi gelombang pada arah $x$. Semakin besar nilai $a$, semakin rapat gelombangnya.
+
+\textbf{Contoh 1: Nilai Parameter $a=1$}
+
+\begin{lstlisting}
+plot3d("sin(x)*cos(y)",-pi,pi,-pi,pi):
+\end{lstlisting}
+
+\textbf{Contoh 2: Nilai Parameter $a=2$}
+
+\begin{lstlisting}
+plot3d("sin(2*x)*cos(y)",-pi,pi,-pi,pi):
+\end{lstlisting}
+
+\textbf{Contoh 3: Nilai Parameter $a=3$}
+
+\begin{lstlisting}
+plot3d("sin(3*x)*cos(y)",-pi,pi,-pi,pi):
+\end{lstlisting}
+
+Penjelasan: Ketiga grafik memiliki bentuk dasar yang sama. Perbedaannya terletak pada frekuensi gelombang yang berubah akibat perubahan nilai parameter $a$.
+
+\subsection{Latihan 6: Grafik Gelombang}
+
+Soal: Gambarkan fungsi $z=\sin(x)\cos(y)$. Amati bentuk permukaan yang dihasilkan.
+
+\begin{lstlisting}
+plot3d("sin(x)*cos(y)",-2*pi,2*pi,-2*pi,2*pi):
+\end{lstlisting}
+
+Jawaban: Grafik menunjukkan permukaan bergelombang. Nilai $z$ dipengaruhi oleh nilai sinus $x$ dan kosinus $y$. Permukaan memiliki puncak dan lembah yang tersebar pada bidang $xy$.
+
+% ============================================================
+% BAGIAN 7
+% ============================================================
+
+\section{FUNGSI PARAMETRIK TIGA DIMENSI}
+
+\subsection{Pengertian Fungsi Parametrik}
+
+Kurva parametrik tiga dimensi menyatakan koordinat $x$, $y$, dan $z$ sebagai fungsi dari satu parameter $t$.
+
+Bentuk umum:
+
+\[
+x=x(t),\qquad y=y(t),\qquad z=z(t)
+\]
+
+Ketika nilai $t$ berubah, titik bergerak mengikuti suatu lintasan dalam ruang tiga dimensi.
+
+Dalam EMT, kurva parametrik dapat digambarkan menggunakan perintah \texttt{plot3d()} dan opsi \texttt{>wire}.
+
+\subsection{Contoh 1: Kurva Heliks}
+
+Persamaan:
+
+\[
+x=\cos(t),\qquad y=\sin(t),\qquad z=t
+\]
+
+Menentukan nilai parameter:
+
+\begin{lstlisting}
+t=linspace(0,4*pi,400):
+\end{lstlisting}
+
+Menggambar kurva:
+
+\begin{lstlisting}
+plot3d(cos(t),sin(t),t,>wire):
+\end{lstlisting}
+
+Penjelasan: Kurva mengelilingi sumbu $z$. Dalam rentang 0 sampai $4\pi$, kurva melakukan dua putaran penuh. Ketinggian $z$ meningkat dari 0 sampai $4\pi$.
+
+\subsection{Contoh 2: Lingkaran pada Bidang XY}
+
+Persamaan:
+
+\[
+x=\cos(t),\qquad y=\sin(t),\qquad z=0
+\]
+
+\begin{lstlisting}
+t=linspace(0,2*pi,300):
+plot3d(cos(t),sin(t),0*t,>wire):
+\end{lstlisting}
+
+Penjelasan: Koordinat $x$ dan $y$ membentuk lingkaran satuan. Koordinat $z$ selalu bernilai nol. Oleh karena itu, seluruh kurva terletak pada bidang $xy$.
+
+\subsection{Contoh 3: Heliks dengan Jari-Jari 2}
+
+Persamaan:
+
+\[
+x=2\cos(t),\qquad y=2\sin(t),\qquad z=\frac{t}{2}
+\]
+
+\begin{lstlisting}
+t=linspace(0,6*pi,500):
+plot3d(2*cos(t),2*sin(t),t/2,>wire):
+\end{lstlisting}
+
+Penjelasan: Jari-jari lintasan horizontal adalah 2. Kurva melakukan tiga putaran penuh. Ketinggian bertambah secara bertahap.
+
+\subsection{Contoh 4: Kurva Parametrik Tiga Dimensi}
+
+Persamaan:
+
+\[
+x=\cos(t),\qquad y=\sin(2t),\qquad z=\sin(3t)
+\]
+
+\begin{lstlisting}
+t=linspace(0,2*pi,400):
+plot3d(cos(t),sin(2*t),sin(3*t),>wire):
+\end{lstlisting}
+
+Penjelasan: Ketiga koordinat berubah mengikuti parameter $t$. Lintasan yang terbentuk memiliki pola yang berbeda dari lingkaran maupun heliks.
+
+\subsection{Latihan 7: Kurva Heliks}
+
+Soal: Gambarkan kurva dengan persamaan:
+
+\[
+x=\cos(t),\qquad y=\sin(t),\qquad z=t
+\]
+
+\begin{lstlisting}
+t=linspace(0,4*pi,400):
+plot3d(cos(t),sin(t),t,>wire):
+\end{lstlisting}
+
+Jawaban: Kurva berbentuk heliks. Titik bergerak mengelilingi sumbu $z$ sebanyak dua putaran. Ketinggian meningkat dari 0 sampai $4\pi$.
+
+% ============================================================
+% BAGIAN 8
+% ============================================================
+
+\section{FUNGSI IMPLISIT TIGA DIMENSI}
+
+\subsection{Pengertian Fungsi Implisit}
+
+Persamaan implisit tiga dimensi menyatakan hubungan antara variabel $x$, $y$, dan $z$ dalam bentuk:
+
+\[
+F(x,y,z)=0
+\]
+
+Berbeda dengan fungsi eksplisit $z=f(x,y)$, persamaan implisit tidak selalu menyatakan $z$ secara langsung.
+
+Salah satu contohnya adalah persamaan bola:
+
+\[
+x^2+y^2+z^2=R^2
+\]
+
+Persamaan tersebut menggambarkan permukaan bola dengan pusat di titik asal.
+
+Pada EMT, permukaan implisit dapat digambarkan menggunakan opsi \texttt{implicit} pada \texttt{plot3d()}.
+
+\subsection{Contoh 1: Bola Satuan}
+
+Persamaan:
+
+\[
+x^2+y^2+z^2=1
+\]
+
+\begin{lstlisting}
+plot3d("x^2+y^2+z^2-1",r=1,implicit=4):
+\end{lstlisting}
+
+Penjelasan: Grafik membentuk bola satuan. Pusat bola berada pada $(0,0,0)$. Jari-jari bola adalah 1.
+
+\subsection{Contoh 2: Bola Berjari-Jari 2}
+
+Persamaan:
+
+\[
+x^2+y^2+z^2=4
+\]
+
+\begin{lstlisting}
+plot3d("x^2+y^2+z^2-4",r=2,implicit=4):
+\end{lstlisting}
+
+Penjelasan: Pusat bola berada pada $(0,0,0)$. Jari-jari bola adalah 2. Seluruh titik pada permukaan mempunyai jarak yang sama dari pusat bola.
+
+\subsection{Contoh 3: Bola Berjari-Jari 3}
+
+Persamaan:
+
+\[
+x^2+y^2+z^2=9
+\]
+
+\begin{lstlisting}
+plot3d("x^2+y^2+z^2-9",r=3,implicit=4):
+\end{lstlisting}
+
+Penjelasan: Pusat bola berada pada titik asal. Jari-jari bola adalah 3.
+
+\subsection{Contoh 4: Kerucut}
+
+Persamaan:
+
+\[
+x^2+y^2-z^2=0
+\]
+
+\begin{lstlisting}
+plot3d("x^2+y^2-z^2",r=3,implicit=4):
+\end{lstlisting}
+
+Penjelasan: Permukaan membentuk kerucut ganda. Bagian atas dan bawah kerucut bertemu pada titik asal.
+
+\subsection{Latihan 8: Bola Berjari-Jari 2}
+
+Soal: Gambarkan bola dengan jari-jari 2. Tentukan pusat dan jari-jarinya.
+
+\begin{lstlisting}
+plot3d("x^2+y^2+z^2-4",r=2,implicit=4):
+\end{lstlisting}
+
+Jawaban: Pusat bola adalah $(0,0,0)$. Jari-jari bola adalah 2. Persamaan bola adalah:
+
+\[
+x^2+y^2+z^2=4
+\]
+
+% ============================================================
+% BAGIAN 9
+% ============================================================
+
+\section{LATIHAN TERPADU GRAFIK 3D}
+
+\subsection*{Latihan 9: Paraboloid Terbuka ke Bawah}
+
+Soal: Gambarkan $z=9-x^2-y^2$. Tentukan nilai maksimumnya.
+
+\begin{lstlisting}
+plot3d("9-x^2-y^2",-3,3,-3,3):
+\end{lstlisting}
+
+Jawaban: Nilai maksimum adalah 9. Titik maksimum berada pada $(0,0,9)$. Permukaan terbuka ke bawah.
+
+\subsection*{Latihan 10: Kurva Potong dengan Bidang XY}
+
+Soal: Gambarkan $z=x^2+y^2-4$. Tentukan kurva potong dengan bidang $z=0$.
+
+\begin{lstlisting}
+plot3d("x^2+y^2-4",-3,3,-3,3):
+\end{lstlisting}
+
+Jawaban: Ketika $z=0$:
+
+\[
+\begin{aligned}
+x^2+y^2-4&=0\\
+x^2+y^2&=4
+\end{aligned}
+\]
+
+Kurva potong merupakan lingkaran. Pusat lingkaran adalah $(0,0)$. Jari-jari lingkaran adalah 2.
+
+\subsection*{Latihan 11: Gelombang Melingkar}
+
+Soal: Gambarkan $z=\sin(x^2+y^2)$.
+
+\begin{lstlisting}
+plot3d("sin(x^2+y^2)",-4,4,-4,4):
+\end{lstlisting}
+
+Jawaban: Permukaan mempunyai pola gelombang melingkar. Fungsi bergantung pada $x^2+y^2$. Titik yang memiliki jarak sama dari pusat mempunyai nilai ketinggian yang sama.
+
+\subsection*{Latihan 12: Fungsi Eksponensial}
+
+Soal: Gambarkan $z=\exp(-(x^2+y^2))$. Tentukan nilai tertingginya.
+
+\begin{lstlisting}
+plot3d("exp(-(x^2+y^2))",-3,3,-3,3):
+\end{lstlisting}
+
+Jawaban: Nilai tertinggi adalah 1. Nilai tersebut terjadi ketika $x=0$ dan $y=0$. Permukaan semakin mendekati nol ketika menjauh dari titik pusat.
+
+\subsection*{Latihan 13: Pengaruh Koefisien}
+
+Soal: Gambarkan $z=3x^2+y^2$. Tentukan titik minimum dan pengaruh koefisien 3.
+
+\begin{lstlisting}
+plot3d("3*x^2+y^2",-2,2,-2,2):
+\end{lstlisting}
+
+Jawaban: Nilai minimum adalah 0. Titik minimum berada pada $(0,0,0)$. Koefisien 3 membuat permukaan lebih curam pada arah $x$ dibandingkan arah $y$.
+
+\subsection*{Latihan 14: Paraboloid Terbuka ke Bawah}
+
+Soal: Gambarkan $z=5-x^2-2y^2$.
+
+\begin{lstlisting}
+plot3d("5-x^2-2*y^2",-2,2,-2,2):
+\end{lstlisting}
+
+Jawaban: Nilai maksimum adalah 5. Titik maksimum berada pada $(0,0,5)$. Permukaan terbuka ke bawah.
+
+\subsection*{Latihan 15: Permukaan Pelana}
+
+Soal: Gambarkan $z=xy+1$. Hitung nilai $z$ ketika $x=2$ dan $y=4$.
+
+\begin{lstlisting}
+plot3d("x*y+1",-3,3,-3,3):
+\end{lstlisting}
+
+Jawaban:
+
+\[
+\begin{aligned}
+z&=2(4)+1\\
+&=9
+\end{aligned}
+\]
+
+Permukaan merupakan pelana yang bergeser satu satuan ke atas.
+
+\subsection*{Latihan 16: Fungsi Kosinus}
+
+Soal: Gambarkan $z=\cos(x)+\cos(y)$. Tentukan nilai maksimum dan minimum.
+
+\begin{lstlisting}
+plot3d("cos(x)+cos(y)",-2*pi,2*pi,-2*pi,2*pi):
+\end{lstlisting}
+
+Jawaban: Nilai maksimum adalah 2. Nilai minimum adalah $-2$. Kedua nilai tersebut diperoleh ketika nilai kosinus pada kedua variabel mencapai nilai ekstremnya.
+
+\subsection*{Latihan 17: Fungsi Rasional}
+
+Soal: Gambarkan $z=\frac{1}{1+x^2+y^2}$. Jelaskan mengapa permukaan selalu positif.
+
+\begin{lstlisting}
+plot3d("1/(1+x^2+y^2)",-4,4,-4,4):
+\end{lstlisting}
+
+Jawaban: Penyebut selalu bernilai positif. Pembilang bernilai 1. Oleh karena itu, nilai $z$ selalu positif. Nilai maksimum adalah 1 pada $(0,0)$.
+
+\subsection*{Latihan 18: Bagian Atas Bola Berjari-Jari 3}
+
+Persamaan:
+
+\[
+z=\sqrt{9-x^2-y^2}
+\]
+
+\begin{lstlisting}
+plot3d("sqrt(max(0,9-x^2-y^2))",-3,3,-3,3):
+\end{lstlisting}
+
+Jawaban: Tinggi maksimum adalah 3. Nilai tersebut terjadi ketika $x=0$ dan $y=0$.
+
+Persamaan bagian atas bola:
+
+\[
+z=\sqrt{9-x^2-y^2}
+\]
+
+Domain fungsi:
+
+\[
+x^2+y^2\leq 9
+\]
+
+Catatan: Penggunaan \texttt{max(0,...)} mencegah perhitungan akar kuadrat dari bilangan negatif. Bagian luar lingkaran akan ditampilkan sebagai bidang datar pada $z=0$.
+
+\subsection*{Latihan 19: Membandingkan Dua Paraboloid}
+
+Soal: Bandingkan $z=x^2+y^2$ dengan $z=2x^2+2y^2$.
+
+Grafik pertama:
+
+\begin{lstlisting}
+plot3d("x^2+y^2",-2,2,-2,2):
+\end{lstlisting}
+
+Grafik kedua:
+
+\begin{lstlisting}
+plot3d("2*x^2+2*y^2",-2,2,-2,2):
+\end{lstlisting}
+
+Jawaban: Kedua permukaan terbuka ke atas. Keduanya mempunyai titik minimum $(0,0,0)$. Permukaan kedua lebih curam karena koefisien kuadratnya lebih besar.
+
+\subsection*{Latihan 20: Paraboloid dan Lingkaran Potong}
+
+Soal: Gambarkan $z=4-x^2-y^2$. Tentukan kurva potong dengan bidang $z=0$.
+
+\begin{lstlisting}
+plot3d("4-x^2-y^2",-3,3,-3,3):
+\end{lstlisting}
+
+Jawaban: Ketika $z=0$:
+
+\[
+\begin{aligned}
+4-x^2-y^2&=0\\
+x^2+y^2&=4
+\end{aligned}
+\]
+
+Kurva potong merupakan lingkaran. Pusatnya adalah $(0,0)$. Jari-jarinya adalah 2.
+
+% ============================================================
+% BAGIAN 10
+% ============================================================
+
+\section{MENGATUR WARNA DAN TAMPILAN GRAFIK 3D}
+
+\subsection{Pengertian}
+
+Warna dan tampilan digunakan untuk membantu pengguna membedakan bagian-bagian permukaan.
+
+Pengaturan tampilan juga membantu memperjelas bentuk dan karakteristik suatu fungsi.
+
+Beberapa opsi tampilan pada EMT antara lain:
+
+\begin{itemize}
+    \item \texttt{>hue}: pewarnaan berdasarkan variasi nilai.
+    \item \texttt{>spectral}: menggunakan variasi warna spektral.
+    \item \texttt{>contour}: menampilkan garis kontur.
+    \item \texttt{>wire}: menampilkan jaringan permukaan.
+\end{itemize}
+
+\subsection{Contoh 1: Pewarnaan Hue}
+
+Persamaan:
+
+\[
+z=x^2+y^2
+\]
+
+\begin{lstlisting}
+plot3d("x^2+y^2",-3,3,-3,3,>hue):
+\end{lstlisting}
+
+Penjelasan: Pewarnaan hue memberikan variasi warna pada permukaan grafik. Perbedaan warna membantu mengamati perubahan nilai ketinggian $z$.
+
+\subsection{Contoh 2: Palet Spektral}
+
+Persamaan:
+
+\[
+z=\sin(x)\cos(y)
+\]
+
+\begin{lstlisting}
+plot3d("sin(x)*cos(y)",-2*pi,2*pi,-2*pi,2*pi,>spectral):
+\end{lstlisting}
+
+Penjelasan: Palet spektral memberikan variasi warna pada permukaan. Perbedaan warna membantu mengamati perubahan nilai fungsi.
+
+\subsection{Contoh 3: Garis Kontur}
+
+Persamaan:
+
+\[
+z=x^2+y^2
+\]
+
+\begin{lstlisting}
+plot3d("x^2+y^2",-3,3,-3,3,>contour):
+\end{lstlisting}
+
+Penjelasan: Garis kontur menghubungkan titik-titik yang mempunyai nilai ketinggian sama. Garis tersebut membantu memahami bentuk permukaan dari perubahan nilai $z$.
+
+\subsection{Contoh 4: Tampilan Jaringan}
+
+Persamaan:
+
+\[
+z=x^2-y^2
+\]
+
+\begin{lstlisting}
+plot3d("x^2-y^2",-3,3,-3,3,>wire):
+\end{lstlisting}
+
+Penjelasan: Tampilan jaringan memperlihatkan garis-garis pembentuk permukaan tiga dimensi. Tampilan ini membantu mengamati bentuk permukaan pelana.
+
+\subsection{Latihan 21: Membandingkan Tampilan}
+
+Soal: Gambarkan fungsi $z=x^2+y^2$ menggunakan tampilan hue, kontur, dan jaringan.
+
+Tampilan hue:
+
+\begin{lstlisting}
+plot3d("x^2+y^2",-3,3,-3,3,>hue):
+\end{lstlisting}
+
+Tampilan kontur:
+
+\begin{lstlisting}
+plot3d("x^2+y^2",-3,3,-3,3,>contour):
+\end{lstlisting}
+
+Tampilan jaringan:
+
+\begin{lstlisting}
+plot3d("x^2+y^2",-3,3,-3,3,>wire):
+\end{lstlisting}
+
+Jawaban:
+
+\begin{itemize}
+    \item Tampilan hue membantu membedakan ketinggian.
+    \item Tampilan kontur memperlihatkan garis dengan nilai ketinggian yang sama.
+    \item Tampilan jaringan memperlihatkan struktur pembentuk permukaan.
+\end{itemize}
+
+% ============================================================
+% KESIMPULAN
+% ============================================================
+
+\section*{KESIMPULAN}
+
+Euler Math Toolbox merupakan perangkat lunak matematika yang dapat digunakan untuk melakukan perhitungan dan visualisasi matematika.
+
+Salah satu fasilitas yang tersedia adalah perintah \texttt{plot3d()} untuk menggambarkan grafik tiga dimensi.
+
+Melalui bagian ini, pengguna telah mempelajari berbagai bentuk visualisasi tiga dimensi, yaitu:
+
+\begin{enumerate}
+    \item Grafik permukaan dari fungsi dua variabel.
+    \item Perubahan bentuk grafik akibat perubahan parameter.
+    \item Kurva parametrik tiga dimensi.
+    \item Permukaan implisit tiga dimensi.
+    \item Analisis bentuk paraboloid dan permukaan pelana.
+    \item Grafik fungsi trigonometri dan eksponensial.
+    \item Pengaturan warna dan tampilan grafik.
+\end{enumerate}
+
+Penggunaan grafik tiga dimensi membantu pengguna memahami hubungan antara variabel $x$, $y$, dan $z$.
+
+Visualisasi juga memudahkan pengamatan terhadap karakteristik fungsi, seperti titik maksimum, titik minimum, bentuk permukaan, dan pola gelombang.
+
+Dengan memahami perintah dasar \texttt{plot3d()}, pengguna dapat mengembangkan visualisasi matematika yang lebih beragam dan kompleks.
+
+% ============================================================
+% AKHIR DOKUMEN
+% ============================================================
+
+\end{document}

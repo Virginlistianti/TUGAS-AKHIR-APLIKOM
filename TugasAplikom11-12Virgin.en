@@ -1,0 +1,1681 @@
+﻿
+% ============================================================
+% PRAKTIKUM GEOMETRI ANALITIK
+% MENGGUNAKAN EULER MATH TOOLBOX (EMT)
+% 
+% Nama          : Virgin Listianti
+% NIM           : 25030630020
+% Program Studi : Matematika
+% 
+% MATERI:
+% 1. Memanggil pustaka geometry.e
+% 2. Mengatur bidang koordinat
+% 3. Menggambar objek geometri
+% 4. Menentukan titik tengah dan titik potong
+% 5. Menentukan persamaan garis
+% 6. Menentukan pusat dan jari-jari lingkaran
+% 7. Menentukan lingkaran melalui tiga titik
+% 8. Menentukan lingkaran luar dan dalam segitiga
+% 9. Menentukan persamaan parabola
+% 10. Menentukan persamaan ellips
+% 11. Melakukan perhitungan geometris
+% 
+% ============================================================
+
+
+% ============================================================
+% BAB 1. PENGENALAN GEOMETRI PADA EMT
+% ============================================================
+
+% 1.1 Pengertian Geometri
+% 
+% Geometri merupakan cabang matematika yang mempelajari
+% bentuk, ukuran, posisi, jarak, sudut, dan hubungan
+% antara objek-objek dalam suatu bidang maupun ruang.
+% 
+% Dalam geometri analitik, objek geometri dinyatakan
+% menggunakan sistem koordinat dan persamaan matematika.
+% 
+% Contoh:
+% Titik A = (2,3)
+% Titik B = (5,6)
+% 
+% Kedua titik tersebut dapat digunakan untuk menentukan
+% panjang ruas garis AB, gradien, dan persamaan garis.
+
+
+% 1.2 Memanggil Pustaka Geometri EMT
+% 
+% EMT memiliki pustaka geometri bernama geometry.e.
+% Pustaka ini berisi fungsi untuk melakukan perhitungan
+% geometri secara numerik dan simbolik.
+% 
+% Perintah berikut digunakan untuk memanggil pustaka
+% geometri agar fungsi-fungsinya dapat digunakan.
+
+>load geometry
+Numerical and symbolic geometry.
+% Setelah pustaka berhasil dipanggil, fungsi-fungsi geometri seperti
+% plotPoint, plotSegment, lineThrough, dan circleThrough dapat
+% digunakan. 1.3 Membuat Titik Koordinat
+% 
+% Titik dalam bidang kartesius dinyatakan dalam bentuk: A = [x,y]
+% 
+% Contoh: A = (1,2) B = (4,5) C = (2,6)
+>A=[1,2];
+>B=[4,5];
+>C=[2,6];
+% Menampilkan koordinat titik
+>A
+[1,  2]
+>B
+[4,  5]
+>C
+[2,  6]
+% ============================================================ BAB 2.
+% MENGATUR BIDANG KOORDINAT
+% ============================================================ 2.1
+% Pengertian Bidang Koordinat
+% 
+% Bidang koordinat merupakan bidang yang memiliki sumbu horizontal (X)
+% dan sumbu vertikal (Y).
+% 
+% Setiap titik dinyatakan menggunakan pasangan koordinat (x,y).
+% 
+% Perintah setPlotRange digunakan untuk mengatur batas tampilan bidang
+% koordinat.
+% 
+% Bentuk umum: setPlotRange(xmin,xmax,ymin,ymax) 2.2 Mengatur Luas
+% Bidang Koordinat
+% 
+% Contoh: Sumbu X dari -5 sampai 5 Sumbu Y dari -5 sampai 5
+>setPlotRange(-5,5,-5,5);
+% Menampilkan beberapa titik pada bidang koordinat
+>A=[-2,1];
+>B=[3,2];
+>C=[1,-3];
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C"):
+ %image% TugasAplikom11Virgin-001.png
+% Ketiga titik akan terlihat pada bidang koordinat. 2.3 Mengubah Ukuran
+% Bidang Koordinat
+% 
+% Contoh bidang koordinat yang lebih luas.
+>setPlotRange(-10,10,-10,10);
+>A=[-5,4];
+>B=[6,-3];
+>plotPoint(A,"A");
+>plotPoint(B,"B"):
+ %image% TugasAplikom11Virgin-002.png
+% ============================================================ BAB 3.
+% MENGGAMBAR OBJEK-OBJEK GEOMETRI
+% ============================================================ 3.1
+% Menggambar Titik
+% 
+% Titik merupakan objek geometri yang menunjukkan suatu posisi dalam
+% bidang koordinat.
+% 
+% Perintah: plotPoint(titik,nama_titik)
+>A=[2,3];
+>B=[-2,1];
+>C=[1,-3];
+>setPlotRange(-5,5,-5,5);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C"):
+ %image% TugasAplikom11Virgin-003.png
+% 3.2 Menggambar Ruas Garis
+% 
+% Ruas garis merupakan bagian garis yang memiliki dua titik ujung.
+% 
+% Perintah: plotSegment(titik_awal,titik_akhir,nama)
+>A=[-2,1];
+>B=[3,4];
+>setPlotRange(-5,5,-5,5);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotSegment(A,B,"AB"):
+ %image% TugasAplikom11Virgin-004.png
+% 3.3 Menggambar Garis
+% 
+% Garis merupakan kumpulan titik yang memanjang tanpa batas ke kedua
+% arah.
+% 
+% Garis dapat dibuat menggunakan dua titik.
+% 
+% Perintah lineThrough(A,B) menghasilkan koefisien garis dalam bentuk
+% [a,b,c].
+% 
+% Persamaan garis: ax + by = c
+>A=[-2,1];
+>B=[3,4];
+>g=lineThrough(A,B);
+% Menampilkan koefisien persamaan garis
+>g
+[-3,  5,  11]
+% Menggambar garis
+>setPlotRange(-5,5,-5,5);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotLine(g,"Garis AB"):
+ %image% TugasAplikom11Virgin-005.png
+% 3.4 Menggambar Segitiga
+% 
+% Segitiga merupakan bangun datar yang memiliki tiga sisi dan tiga titik
+% sudut.
+% 
+% Titik sudut: A = (0,0) B = (4,0) C = (2,3)
+% 
+% Ketiga ruas garis membentuk sebuah segitiga.
+>A=[0,0];
+>B=[4,0];
+>C=[2,3];
+>setPlotRange(-2,6,-2,5);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C");
+>plotSegment(A,B,"");
+>plotSegment(B,C,"");
+>plotSegment(C,A,""):
+ %image% TugasAplikom11Virgin-006.png
+% 3.5 Menggambar Segi Empat
+% 
+% Segi empat merupakan bangun datar yang mempunyai empat sisi dan empat
+% titik sudut.
+% 
+% Contoh: persegi panjang.
+>A=[0,0];
+>B=[4,0];
+>C=[4,2];
+>D=[0,2];
+>setPlotRange(-2,6,-2,4);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C");
+>plotPoint(D,"D");
+>plotSegment(A,B,"");
+>plotSegment(B,C,"");
+>plotSegment(C,D,"");
+>plotSegment(D,A,""):
+ %image% TugasAplikom11Virgin-007.png
+% 3.6 Menggambar Lingkaran
+% 
+% Lingkaran merupakan himpunan titik yang memiliki jarak sama terhadap
+% suatu titik pusat.
+% 
+% Persamaan lingkaran: (x-a)^2 + (y-b)^2 = r^2
+% 
+% Keterangan: (a,b) = titik pusat r     = jari-jari
+% 
+% Perintah: circleWithCenter(pusat,jari_jari) plotCircle(lingkaran,nama)
+% Lingkaran berpusat di (1,2) dengan jari-jari 3.
+>P=[1,2];
+>r=3;
+>c=circleWithCenter(P,r);
+>setPlotRange(-5,7,-4,8);
+>plotPoint(P,"Pusat");
+>plotCircle(c,"Lingkaran"):
+ %image% TugasAplikom11Virgin-008.png
+% 3.7 Menggambar Ellips
+% 
+% Ellips merupakan himpunan titik yang jumlah jaraknya terhadap dua
+% titik fokus selalu tetap.
+% 
+% Persamaan ellips dengan pusat (0,0):
+% 
+% x^2/a^2 + y^2/b^2 = 1
+% 
+% Contoh: x^2/25 + y^2/16 = 1
+% 
+% Nilai: a = 5 b = 4
+>setPlotRange(-7,7,-6,6);
+% Persamaan dibuat sebagai ekspresi simbolik.
+>ell &= x^2/25+y^2/16-1;
+% Menggambar kurva dengan metode level plot. Level 0 berarti menggambar
+% titik-titik yang memenuhi persamaan ell = 0.
+>plot2d(ell,level=0,add=1):
+ %image% TugasAplikom11Virgin-009.png
+% 3.8 Menggambar Parabola
+% 
+% Parabola merupakan himpunan titik yang mempunyai jarak sama terhadap
+% titik fokus dan garis arah.
+% 
+% Contoh: y = x^2/8
+% 
+% Fokus: F = (0,2)
+% 
+% Garis arah: y = -2
+>setPlotRange(-6,6,-4,7);
+>par &= y-x^2/8;
+>plot2d(par,level=0,add=1):
+ %image% TugasAplikom11Virgin-010.png
+% 3.9 Menggambar Hiperbola
+% 
+% Hiperbola merupakan himpunan titik yang selisih jaraknya terhadap dua
+% titik fokus selalu tetap.
+% 
+% Persamaan hiperbola: x^2/a^2 - y^2/b^2 = 1
+% 
+% Contoh: x^2/9 - y^2/4 = 1
+>setPlotRange(-7,7,-5,5);
+>hip &= x^2/9-y^2/4-1;
+>plot2d(hip,level=0,add=1):
+ %image% TugasAplikom11Virgin-011.png
+% ============================================================ BAB 4.
+% MENENTUKAN TITIK TENGAH DAN TITIK POTONG
+% ============================================================ 4.1
+% Menentukan Titik Tengah Ruas Garis
+% 
+% Titik tengah merupakan titik yang membagi suatu ruas garis menjadi dua
+% bagian sama panjang.
+% 
+% Rumus: M = ((x1+x2)/2,(y1+y2)/2)
+% 
+% Contoh: A = (2,4) B = (6,8)
+% 
+% M = (4,6)
+>A=[2,4];
+>B=[6,8];
+>M=(A+B)/2;
+% Menampilkan titik tengah
+>M
+[4,  6]
+% Menggambar ruas garis dan titik tengah
+>setPlotRange(0,8,0,10);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(M,"M");
+>plotSegment(A,B,"AB");
+>plotSegment(A,M,"");
+>plotSegment(M,B,""):
+ %image% TugasAplikom11Virgin-012.png
+% 4.2 Menentukan Titik Potong Dua Garis
+% 
+% Titik potong dua garis adalah titik yang terletak pada kedua garis
+% tersebut.
+% 
+% Perintah: lineIntersection(g,h)
+% 
+% Contoh: Garis g melalui A dan B. Garis h melalui C dan D.
+>A=[0,0];
+>B=[4,4];
+>C=[0,4];
+>D=[4,0];
+>g=lineThrough(A,B);
+>h=lineThrough(C,D);
+% Menentukan titik potong
+>P=lineIntersection(g,h);
+>P
+[2,  2]
+% Menggambar kedua garis dan titik potongnya
+>setPlotRange(-1,5,-1,5);
+>plotLine(g,"Garis g");
+>plotLine(h,"Garis h");
+>plotPoint(P,"P"):
+ %image% TugasAplikom11Virgin-013.png
+% 4.3 Menentukan Titik Potong Garis dan Lingkaran
+% 
+% Perintah: lineCircleIntersections(g,c)
+% 
+% Hasilnya terdiri dari: P1 = titik potong pertama P2 = titik potong
+% kedua n  = banyak titik potong
+% 
+% Contoh: Lingkaran berpusat di (0,0), jari-jari 3. Garis y = 0.
+>O=[0,0];
+>c=circleWithCenter(O,3);
+>A=[-4,0];
+>B=[4,0];
+>g=lineThrough(A,B);
+% Menghitung titik potong
+>{P1,P2,n}=lineCircleIntersections(g,c);
+>P1
+[3,  0]
+>P2
+[-3,  0]
+>n
+2
+% Menggambar objek
+>setPlotRange(-5,5,-5,5);
+>plotCircle(c,"Lingkaran");
+>plotLine(g,"Garis");
+>plotPoint(P1,"P1");
+>plotPoint(P2,"P2"):
+ %image% TugasAplikom11Virgin-014.png
+% 4.4 Menentukan Titik Potong Dua Lingkaran
+% 
+% Perintah: circleCircleIntersections(c1,c2)
+% 
+% Hasilnya terdiri dari dua titik potong dan jumlah titik potong.
+% 
+% Contoh: Lingkaran pertama berpusat di (0,0), r = 3. Lingkaran kedua
+% berpusat di (4,0), r = 3.
+>O1=[0,0];
+>O2=[4,0];
+>c1=circleWithCenter(O1,3);
+>c2=circleWithCenter(O2,3);
+>{P1,P2,n}=circleCircleIntersections(c1,c2);
+>P1
+[2,  2.23607]
+>P2
+[2,  -2.23607]
+>n
+2
+% Menggambar kedua lingkaran
+>setPlotRange(-4,8,-5,5);
+>plotCircle(c1,"Lingkaran 1");
+>plotCircle(c2,"Lingkaran 2");
+>plotPoint(P1,"P1");
+>plotPoint(P2,"P2"):
+ %image% TugasAplikom11Virgin-015.png
+% ============================================================ BAB 5.
+% PERSAMAAN GARIS DAN GARIS ISTIMEWA SEGITIGA
+% ============================================================ 5.1
+% Persamaan Garis Melalui Dua Titik
+% 
+% Bentuk umum: ax + by = c
+% 
+% Perintah: lineThrough(A,B)
+% 
+% Contoh: A = (1,2) B = (3,6)
+>A=[1,2];
+>B=[3,6];
+>g=lineThrough(A,B);
+% Menampilkan koefisien garis
+>g
+[-4,  2,  0]
+% Menggambar garis
+>setPlotRange(-2,6,-2,8);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotLine(g,"Garis AB"):
+ %image% TugasAplikom11Virgin-016.png
+% 5.2 Menentukan Garis Sumbu Ruas Garis
+% 
+% Garis sumbu adalah garis yang tegak lurus terhadap suatu ruas garis
+% dan melewati titik tengahnya.
+% 
+% Perintah: middlePerpendicular(A,B)
+% 
+% Contoh: A = (0,0) B = (4,0)
+>A=[0,0];
+>B=[4,0];
+>g=middlePerpendicular(A,B);
+% Menampilkan persamaan garis sumbu
+>g
+[-4,  0,  -8]
+% Menentukan titik tengah
+>M=(A+B)/2;
+% Menggambar
+>setPlotRange(-2,6,-4,4);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(M,"M");
+>plotSegment(A,B,"AB");
+>plotLine(g,"Garis Sumbu"):
+ %image% TugasAplikom11Virgin-017.png
+% 5.3 Menentukan Garis Bagi Sudut
+% 
+% Garis bagi sudut merupakan garis yang membagi suatu sudut menjadi dua
+% sudut sama besar.
+% 
+% Perintah: angleBisector(A,B,C)
+% 
+% Garis tersebut membagi sudut ABC. Titik B merupakan titik sudutnya.
+>A=[0,0];
+>B=[4,0];
+>C=[2,4];
+>g=angleBisector(A,B,C);
+% Menampilkan garis bagi sudut
+>g
+[-2.21115,  -3.57771,  -8.84458]
+% Menggambar segitiga dan garis bagi sudut
+>setPlotRange(-2,6,-2,6);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C");
+>plotSegment(A,B,"");
+>plotSegment(B,C,"");
+>plotSegment(C,A,"");
+>plotLine(g,"Garis Bagi"):
+ %image% TugasAplikom11Virgin-018.png
+% 5.4 Menentukan Garis Berat Segitiga
+% 
+% Garis berat adalah garis yang menghubungkan titik sudut dengan titik
+% tengah sisi di depannya.
+% 
+% Contoh: A = (0,0) B = (6,0) C = (2,4)
+% 
+% Garis berat dari A menuju titik tengah BC.
+>A=[0,0];
+>B=[6,0];
+>C=[2,4];
+% Menentukan titik tengah sisi BC
+>M=(B+C)/2;
+% Membuat garis berat
+>g=lineThrough(A,M);
+% Menggambar segitiga dan garis berat
+>setPlotRange(-2,8,-2,6);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C");
+>plotPoint(M,"M");
+>plotSegment(A,B,"");
+>plotSegment(B,C,"");
+>plotSegment(C,A,"");
+>plotSegment(A,M,"Garis Berat"):
+ %image% TugasAplikom11Virgin-019.png
+% 5.5 Menentukan Garis Tinggi Segitiga
+% 
+% Garis tinggi adalah garis yang ditarik dari suatu titik sudut dan
+% tegak lurus terhadap sisi di depannya.
+% 
+% Perintah: perpendicular(A,g)
+% 
+% A adalah titik yang dilalui garis tinggi. g adalah garis yang menjadi
+% sisi acuan.
+>A=[0,0];
+>B=[6,0];
+>C=[2,4];
+% Membuat garis BC
+>g=lineThrough(B,C);
+% Membuat garis tinggi dari A
+>h=perpendicular(A,g);
+% Menentukan titik kaki garis tinggi
+>H=lineIntersection(h,g);
+% Menggambar
+>setPlotRange(-2,8,-2,6);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C");
+>plotPoint(H,"H");
+>plotSegment(A,B,"");
+>plotSegment(B,C,"");
+>plotSegment(C,A,"");
+>plotLine(h,"Garis Tinggi");
+>plotSegment(A,H,""):
+ %image% TugasAplikom11Virgin-020.png
+% 5.6 Menentukan Titik Berat Segitiga
+% 
+% Titik berat merupakan titik perpotongan ketiga garis berat segitiga.
+% 
+% Rumus: G = ((x1+x2+x3)/3,(y1+y2+y3)/3)
+>A=[0,0];
+>B=[6,0];
+>C=[2,4];
+>G=(A+B+C)/3;
+% Menampilkan titik berat
+>G
+[2.66667,  1.33333]
+% Menggambar segitiga dan titik berat
+>setPlotRange(-2,8,-2,6);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C");
+>plotPoint(G,"G");
+>plotSegment(A,B,"");
+>plotSegment(B,C,"");
+>plotSegment(C,A,""):
+ %image% TugasAplikom11Virgin-021.png
+% ============================================================ BAB 6.
+% MENENTUKAN PUSAT DAN JARI-JARI LINGKARAN
+% ============================================================ 6.1
+% Membuat Lingkaran dari Pusat dan Jari-Jari
+% 
+% Persamaan: (x-a)^2+(y-b)^2=r^2
+% 
+% Contoh: Pusat = (2,3) Jari-jari = 4
+>P=[2,3];
+>r=4;
+>c=circleWithCenter(P,r);
+% Menampilkan lingkaran
+>c
+[2,  3,  4]
+% Menentukan pusat lingkaran
+>getCircleCenter(c)
+[2,  3]
+% Menentukan jari-jari lingkaran
+>getCircleRadius(c)
+4
+% Menggambar lingkaran
+>setPlotRange(-4,8,-3,9);
+>plotPoint(P,"Pusat");
+>plotCircle(c,"Lingkaran"):
+ %image% TugasAplikom11Virgin-022.png
+% 6.2 Menentukan Persamaan Lingkaran
+% 
+% Bentuk umum: (x-a)^2+(y-b)^2=r^2
+% 
+% Contoh: Pusat = (2,3) Jari-jari = 4
+% 
+% Persamaan: (x-2)^2+(y-3)^2=16 Perhitungan dilakukan dengan Maxima.
+>:: expand((x-2)^2+(y-3)^2-16)
+
+                        2          2
+                       y  - 6 y + x  - 4 x - 3
+
+% Persamaan tersebut sama dengan nol. 6.3 Menentukan Lingkaran yang
+% Melalui Tiga Titik
+% 
+% Tiga titik yang tidak segaris dapat menentukan satu lingkaran.
+% 
+% Perintah: circleThrough(A,B,C)
+% 
+% Contoh: A = (0,0) B = (4,0) C = (0,4)
+>A=[0,0];
+>B=[4,0];
+>C=[0,4];
+>c=circleThrough(A,B,C);
+% Menampilkan data lingkaran
+>c
+[2,  2,  2.82843]
+% Menentukan pusat lingkaran
+>getCircleCenter(c)
+[2,  2]
+% Menentukan jari-jari
+>getCircleRadius(c)
+2.82842712475
+% Menggambar lingkaran dan tiga titik
+>setPlotRange(-2,6,-2,6);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C");
+>plotCircle(c,"Lingkaran ABC"):
+ %image% TugasAplikom11Virgin-023.png
+% ============================================================ BAB 7.
+% LINGKARAN LUAR DAN LINGKARAN DALAM SEGITIGA
+% ============================================================ 7.1
+% Lingkaran Luar Segitiga
+% 
+% Lingkaran luar adalah lingkaran yang melewati ketiga titik sudut suatu
+% segitiga.
+% 
+% Titik pusat lingkaran luar disebut circumcenter.
+% 
+% Titik pusat dapat ditentukan dari perpotongan garis sumbu dua sisi
+% segitiga.
+% 
+% Contoh: A = (0,0) B = (4,0) C = (2,3)
+>A=[0,0];
+>B=[4,0];
+>C=[2,3];
+% Membuat lingkaran luar
+>cu=circleThrough(A,B,C);
+% Menentukan pusat lingkaran luar
+>U=getCircleCenter(cu);
+% Menentukan jari-jari lingkaran luar
+>Ru=getCircleRadius(cu);
+% Menampilkan hasil
+>U
+[2,  0.833333]
+>Ru
+2.16666666667
+% Menggambar segitiga dan lingkaran luar
+>setPlotRange(-3,7,-4,7);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C");
+>plotPoint(U,"Circumcenter");
+>plotSegment(A,B,"");
+>plotSegment(B,C,"");
+>plotSegment(C,A,"");
+>plotCircle(cu,"Lingkaran Luar"):
+ %image% TugasAplikom11Virgin-024.png
+% 7.2 Lingkaran Dalam Segitiga
+% 
+% Lingkaran dalam adalah lingkaran yang menyinggung ketiga sisi
+% segitiga.
+% 
+% Titik pusat lingkaran dalam disebut incenter.
+% 
+% Incenter diperoleh dari perpotongan garis-garis bagi sudut segitiga.
+% 
+% Jari-jari lingkaran dalam adalah jarak tegak lurus dari incenter ke
+% salah satu sisi segitiga.
+>A=[0,0];
+>B=[4,0];
+>C=[2,3];
+% Membuat dua garis bagi sudut
+>g1=angleBisector(A,B,C);
+>g2=angleBisector(B,C,A);
+% Menentukan titik pusat lingkaran dalam
+>I=lineIntersection(g1,g2);
+% Membuat garis AB
+>gAB=lineThrough(A,B);
+% Menentukan proyeksi titik I pada garis AB
+>H=projectToLine(I,gAB);
+% Menentukan jari-jari lingkaran dalam
+>Ri=distance(I,H);
+% Membuat lingkaran dalam
+>ci=circleWithCenter(I,Ri);
+% Menampilkan hasil
+>I
+[2,  1.07037]
+>Ri
+1.07036751698
+% Menggambar segitiga dan lingkaran dalam
+>setPlotRange(-2,6,-2,6);
+>plotPoint(A,"A");
+>plotPoint(B,"B");
+>plotPoint(C,"C");
+>plotPoint(I,"Incenter");
+>plotSegment(A,B,"");
+>plotSegment(B,C,"");
+>plotSegment(C,A,"");
+>plotCircle(ci,"Lingkaran Dalam"):
+ %image% TugasAplikom11Virgin-025.png
+% ============================================================ BAB 8.
+% PARABOLA BERDASARKAN TITIK FOKUS DAN GARIS ARAH
+% ============================================================ 8.1
+% Pengertian Parabola
+% 
+% Parabola merupakan himpunan titik yang memiliki jarak sama terhadap
+% titik fokus dan garis arah.
+% 
+% Titik fokus adalah titik tetap. Garis arah adalah garis tetap.
+% 
+% Setiap titik pada parabola memenuhi: Jarak titik ke fokus = jarak
+% titik ke garis arah. 8.2 Menentukan Persamaan Parabola
+% 
+% Contoh: Fokus F = (0,2) Garis arah y = -2
+% 
+% Jarak antara fokus dan garis arah = 4.
+% 
+% Titik puncak berada di tengah antara fokus dan garis arah, yaitu
+% (0,0).
+% 
+% Parameter p = 2.
+% 
+% Persamaan parabola: x^2 = 4py
+% 
+% x^2 = 8y
+% 
+% atau: y = x^2/8
+>F=[0,2];
+% Menampilkan titik fokus
+>F
+[0,  2]
+% Persamaan simbolik parabola
+>:: x^2-8*y
+
+                                2
+                               x  - 8 y
+
+% Menggambar parabola
+>setPlotRange(-6,6,-4,7);
+>par &= x^2-8*y;
+>plot2d(par,level=0,add=1);
+>plotPoint(F,"Fokus"):
+ %image% TugasAplikom11Virgin-026.png
+% 8.3 Menentukan Persamaan dengan Jarak Fokus dan Garis Arah
+% 
+% Untuk contoh ini: Fokus F = (0,2) Garis arah y = -2
+% 
+% Persamaan diperoleh dari: sqrt((x-0)^2+(y-2)^2) = abs(y+2)
+% 
+% Setelah dikuadratkan: x^2+(y-2)^2 = (y+2)^2
+% 
+% Hasil penyederhanaan: x^2 = 8y
+>:: expand(x^2+(y-2)^2-(y+2)^2)
+
+                                2
+                               x  - 8 y
+
+% ============================================================ BAB 9.
+% ELLIPS BERDASARKAN DUA TITIK FOKUS
+% ============================================================ 9.1
+% Pengertian Ellips
+% 
+% Ellips merupakan himpunan titik yang jumlah jaraknya terhadap dua
+% titik fokus selalu tetap.
+% 
+% Dua titik fokus disebut F1 dan F2.
+% 
+% Jumlah jarak: PF1 + PF2 = 2a
+% 
+% Dengan: a = setengah panjang sumbu mayor. c = setengah jarak antara
+% kedua fokus. b = setengah panjang sumbu minor.
+% 
+% Hubungan: b^2 = a^2-c^2. 9.2 Menentukan Persamaan Ellips dari Dua
+% Fokus
+% 
+% Contoh: Fokus pertama F1 = (-3,0) Fokus kedua F2 = (3,0)
+% 
+% Diketahui jumlah jarak ke kedua fokus = 10.
+% 
+% Maka: 2a = 10 a = 5
+% 
+% Jarak pusat ke fokus: c = 3
+% 
+% b^2 = a^2-c^2 b^2 = 25-9 b^2 = 16 b = 4
+% 
+% Persamaan ellips: x^2/25 + y^2/16 = 1
+>F1=[-3,0];
+>F2=[3,0];
+% Menentukan jarak kedua fokus
+>d=distance(F1,F2);
+>d
+6
+% Menentukan nilai c
+>c=d/2;
+>c
+3
+% Diketahui 2a = 10
+>a=5;
+% Menentukan b
+>b=sqrt(a^2-c^2);
+>b
+4
+% Menggambar kedua fokus dan ellips
+>setPlotRange(-7,7,-6,6);
+>ell &= x^2/25+y^2/16-1;
+>plot2d(ell,level=0,add=1);
+>plotPoint(F1,"F1");
+>plotPoint(F2,"F2"):
+ %image% TugasAplikom11Virgin-027.png
+% 9.3 Persamaan Ellips dengan Sumbu Mayor Vertikal
+% 
+% Jika sumbu mayor vertikal, bentuk persamaan:
+% 
+% x^2/b^2 + y^2/a^2 = 1
+% 
+% Contoh: a = 5 b = 4
+>setPlotRange(-6,6,-7,7);
+>ell2 &= x^2/16+y^2/25-1;
+>plot2d(ell2,level=0,add=1):
+ %image% TugasAplikom11Virgin-028.png
+% ============================================================ BAB 10.
+% PERHITUNGAN GEOMETRIS
+% ============================================================ 10.1
+% Menghitung Jarak Dua Titik
+% 
+% Rumus: AB = sqrt((x2-x1)^2+(y2-y1)^2)
+% 
+% Perintah EMT: distance(A,B)
+% 
+% Contoh: A = (1,2) B = (4,6)
+>A=[1,2];
+>B=[4,6];
+>distance(A,B)
+5
+% 10.2 Menghitung Kuadrat Jarak Dua Titik
+% 
+% Kuadrat jarak merupakan jarak dua titik tanpa mengambil akar kuadrat.
+% 
+% Perintah: distanceSquared(A,B)
+>A=[1,2];
+>B=[4,6];
+>distanceSquared(A,B)
+25
+% 10.3 Menghitung Luas Segitiga
+% 
+% Luas segitiga dapat dihitung dengan: L = 1/2 x alas x tinggi
+% 
+% EMT juga menyediakan fungsi: areaTriangle(A,B,C)
+% 
+% Contoh: A = (0,0) B = (4,0) C = (2,3)
+>A=[0,0];
+>B=[4,0];
+>C=[2,3];
+>areaTriangle(A,B,C)
+6
+% 10.4 Menghitung Keliling Segitiga
+% 
+% Keliling segitiga merupakan jumlah panjang ketiga sisinya.
+% 
+% K = AB + BC + CA
+>A=[0,0];
+>B=[4,0];
+>C=[2,3];
+>AB=distance(A,B);
+>BC=distance(B,C);
+>CA=distance(C,A);
+>K=AB+BC+CA;
+>AB
+4
+>BC
+3.60555127546
+>CA
+3.60555127546
+>K
+11.2111025509
+% 10.5 Menghitung Besar Sudut Segitiga
+% 
+% Fungsi computeAngle(A,B,C) menghitung sudut pada titik B.
+% 
+% Hasilnya dalam radian.
+% 
+% Fungsi degprint dapat digunakan untuk menampilkan ukuran sudut dalam
+% derajat.
+>A=[0,0];
+>B=[4,0];
+>C=[2,3];
+>computeAngle(A,B,C)
+0.982793723247
+% Menampilkan sudut dalam derajat
+>degprint(computeAngle(A,B,C))
+56°18'35.76''
+% 10.6 Menghitung Luas Lingkaran
+% 
+% Rumus: L = pi*r^2
+% 
+% Contoh: r = 7
+>r=7;
+>L=pi*r^2;
+>L
+153.938040026
+% 10.7 Menghitung Keliling Lingkaran
+% 
+% Rumus: K = 2*pi*r
+% 
+% Contoh: r = 7
+>r=7;
+>K=2*pi*r;
+>K
+43.9822971503
+% 10.8 Menghitung Diameter Lingkaran
+% 
+% Rumus: d = 2r
+% 
+% Contoh: r = 7
+>r=7;
+>d=2*r;
+>d
+14
+% 10.9 Menghitung Luas Persegi Panjang
+% 
+% Rumus: L = panjang x lebar
+% 
+% Contoh: panjang = 8 lebar = 5
+>p=8;
+>l=5;
+>L=p*l;
+>L
+40
+% 10.10 Menghitung Keliling Persegi Panjang
+% 
+% Rumus: K = 2(p+l)
+>p=8;
+>l=5;
+>K=2*(p+l);
+>K
+26
+% 10.11 Menghitung Luas Trapesium
+% 
+% Rumus: L = 1/2 x (jumlah sisi sejajar) x tinggi
+% 
+% Contoh: a = 8 b = 4 t = 5
+>a=8;
+>b=4;
+>t=5;
+>L=0.5*(a+b)*t;
+>L
+30
+% 10.12 Menghitung Luas Jajar Genjang
+% 
+% Rumus: L = alas x tinggi
+% 
+% Contoh: alas = 8 tinggi = 4
+>alas=8;
+>tinggi=4;
+>L=alas*tinggi;
+>L
+32
+% ============================================================ BAB 11.
+% PERHITUNGAN GEOMETRI MENGGUNAKAN VEKTOR
+% ============================================================ 11.1
+% Pengertian Vektor
+% 
+% Vektor merupakan besaran yang memiliki nilai dan arah.
+% 
+% Dalam bidang dua dimensi, vektor dituliskan: v = [x,y]
+% 
+% Contoh: v = [3,4]
+>v=[3,4];
+>v
+[3,  4]
+% 11.2 Panjang Vektor
+% 
+% Panjang vektor: |v| = sqrt(x^2+y^2)
+% 
+% EMT menggunakan fungsi norm(v).
+>v=[3,4];
+>norm(v)
+5
+% 11.3 Vektor Satuan
+% 
+% Vektor satuan merupakan vektor yang memiliki panjang sama dengan satu.
+% 
+% Perintah: normalize(v)
+>v=[3,4];
+>normalize(v)
+[0.6,  0.8]
+% 11.4 Penjumlahan Vektor
+% 
+% Jika: u = [1,2] v = [3,4]
+% 
+% Maka: u+v = [4,6]
+>u=[1,2];
+>v=[3,4];
+>w=u+v;
+>w
+[4,  6]
+% 11.5 Perkalian Skalar
+% 
+% Jika v = [2,3] dan k = 4, maka: kv = [8,12]
+>v=[2,3];
+>k=4;
+>w=k*v;
+>w
+[8,  12]
+% ============================================================ BAB 12.
+% CONTOH PENERAPAN GEOMETRI
+% ============================================================ 12.1
+% Menentukan Jarak Dua Kota pada Peta Koordinat
+% 
+% Misalkan posisi kota A dan B dinyatakan dalam koordinat kartesius.
+% 
+% A = (2,3) B = (8,11)
+% 
+% Jarak kedua kota dihitung menggunakan rumus jarak dua titik.
+>A=[2,3];
+>B=[8,11];
+>jarak=distance(A,B);
+>jarak
+10
+% 12.2 Menentukan Luas Lahan Segitiga
+% 
+% Sebuah lahan berbentuk segitiga memiliki titik sudut: A = (0,0) B =
+% (10,0) C = (4,6)
+% 
+% Luas lahan dapat dihitung menggunakan fungsi areaTriangle.
+>A=[0,0];
+>B=[10,0];
+>C=[4,6];
+>luas=areaTriangle(A,B,C);
+>luas
+30
+% 12.3 Menentukan Keliling Taman Berbentuk Lingkaran
+% 
+% Diketahui jari-jari taman adalah 10 meter.
+% 
+% Keliling taman: K = 2*pi*r
+>r=10;
+>K=2*pi*r;
+>K
+62.8318530718
+% 12.4 Menentukan Titik Pusat Lingkaran Luar
+% 
+% Sebuah segitiga memiliki titik sudut: A = (0,0) B = (4,0) C = (2,3)
+% 
+% Lingkaran luar dapat ditentukan melalui ketiga titik sudut segitiga.
+>A=[0,0];
+>B=[4,0];
+>C=[2,3];
+>c=circleThrough(A,B,C);
+>pusat=getCircleCenter(c);
+>jari=getCircleRadius(c);
+>pusat
+[2,  0.833333]
+>jari
+2.16666666667
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+% ============================================================
+% BAB 13. KESIMPULAN
+% ============================================================
+% Berdasarkan praktikum geometri menggunakan
+% Euler Math Toolbox, dapat disimpulkan bahwa
+% EMT menyediakan berbagai fungsi untuk membantu
+% menyelesaikan persoalan geometri analitik.
+% 
+% Melalui pustaka geometry.e, pengguna dapat:
+% 
+% 1. Membuat dan menggambar titik.
+% 2. Menggambar ruas garis dan garis.
+% 3. Menggambar segitiga dan segi banyak.
+% 4. Membuat serta menggambar lingkaran.
+% 5. Menghitung titik tengah suatu ruas garis.
+% 6. Menentukan titik potong dua garis.
+% 7. Menentukan titik potong garis dan lingkaran.
+% 8. Menentukan titik potong dua lingkaran.
+% 9. Menentukan persamaan garis.
+% 10. Menentukan garis sumbu dan garis bagi sudut.
+% 11. Menentukan pusat serta jari-jari lingkaran.
+% 12. Menentukan lingkaran luar dan lingkaran dalam.
+% 13. Menggambar parabola, ellips, dan hiperbola.
+% 14. Menghitung jarak, luas, keliling, dan sudut.
+% 
+% Dengan demikian, EMT dapat digunakan sebagai
+% alat bantu untuk memahami konsep geometri melalui
+% perhitungan numerik, simbolik, dan visualisasi.
+% 
+% ============================================================
+% AKHIR PRAKTIKUM GEOMETRI EMT
+% ============================================================

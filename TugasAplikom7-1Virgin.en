@@ -1,0 +1,1539 @@
+﻿
+% ************************************************************ BAGIAN 6.
+% GRAFIK 3D DAN PERUBAHAN PARAMETER
+% ************************************************************
+% 
+% 6.1 PENGERTIAN GRAFIK 3D
+% 
+% Grafik tiga dimensi digunakan untuk menggambarkan hubungan antara dua
+% variabel bebas, yaitu x dan y, dengan satu variabel terikat, yaitu z.
+% 
+% Bentuk umum fungsi dua variabel adalah:
+% 
+% z = f(x,y)
+% 
+% Grafik 3D dapat memperlihatkan bentuk permukaan, seperti gelombang,
+% paraboloid, bidang, dan pelana.
+% 
+% Pada bagian ini, grafik dibuat menggunakan perintah plot3d() tanpa
+% mode interaktif agar proses eksekusi notebook dapat berjalan secara
+% berurutan.
+% 
+% 6.2 CONTOH 1: PERMUKAAN GELOMBANG
+% 
+% Persamaan: z = sin(x*y)
+% 
+>plot3d("sin(x*y)",-4,4,-4,4):
+ %image% TugasAplikom7-1Virgin-001.png
+% 
+% Penjelasan: Permukaan mempunyai pola gelombang yang bergantung pada
+% hasil perkalian variabel x dan y. Perubahan nilai x dan y memengaruhi
+% ketinggian z.
+% 
+% 6.3 CONTOH 2: GELOMBANG DUA VARIABEL
+% 
+% Persamaan: z = cos(x)+sin(y)
+% 
+>plot3d("cos(x)+sin(y)",-2*pi,2*pi,-2*pi,2*pi):
+ %image% TugasAplikom7-1Virgin-002.png
+% 
+% Penjelasan: Fungsi merupakan gabungan kosinus pada arah x dan sinus
+% pada arah y. Nilai permukaan berubah secara periodik.
+% 
+% 6.4 CONTOH 3: PARABOLOID
+% 
+% Persamaan: z = x^2+y^2
+% 
+>plot3d("x^2+y^2",-3,3,-3,3):
+ %image% TugasAplikom7-1Virgin-003.png
+% 
+% Penjelasan: Grafik membentuk paraboloid yang terbuka ke atas. Titik
+% terendah berada pada (0,0,0). Permukaan simetris terhadap sumbu z.
+% 
+% 6.5 CONTOH 4: PERMUKAAN PELANA
+% 
+% Persamaan: z = x^2-y^2
+% 
+>plot3d("x^2-y^2",-3,3,-3,3):
+ %image% TugasAplikom7-1Virgin-004.png
+% 
+% Penjelasan: Grafik membentuk permukaan pelana. Pada arah x, permukaan
+% melengkung ke atas. Pada arah y, permukaan melengkung ke bawah.
+% 
+% 6.6 PERUBAHAN PARAMETER PADA GRAFIK
+% 
+% Parameter merupakan nilai yang dapat diubah untuk mengamati perubahan
+% bentuk suatu fungsi.
+% 
+% Sebagai contoh, perhatikan fungsi:
+% 
+% z = sin(a*x)*cos(y)
+% 
+% Nilai a memengaruhi frekuensi gelombang pada arah x. Semakin besar
+% nilai a, semakin rapat gelombangnya.
+% 
+% CONTOH 1: NILAI PARAMETER a = 1
+% 
+>plot3d("sin(x)*cos(y)",-pi,pi,-pi,pi):
+ %image% TugasAplikom7-1Virgin-005.png
+% 
+% CONTOH 2: NILAI PARAMETER a = 2
+% 
+>plot3d("sin(2*x)*cos(y)",-pi,pi,-pi,pi):
+ %image% TugasAplikom7-1Virgin-006.png
+% 
+% CONTOH 3: NILAI PARAMETER a = 3
+% 
+>plot3d("sin(3*x)*cos(y)",-pi,pi,-pi,pi):
+ %image% TugasAplikom7-1Virgin-007.png
+% 
+% Penjelasan: Ketiga grafik memiliki bentuk dasar yang sama.
+% Perbedaannya terletak pada frekuensi gelombang yang berubah akibat
+% perubahan nilai parameter a.
+% 
+% 6.7 LATIHAN 6: GRAFIK GELOMBANG
+% 
+% Soal: Gambarkan fungsi z=sin(x)*cos(y). Amati bentuk permukaan yang
+% dihasilkan.
+% 
+>plot3d("sin(x)*cos(y)",-2*pi,2*pi,-2*pi,2*pi):
+ %image% TugasAplikom7-1Virgin-008.png
+% 
+% Jawaban: Grafik menunjukkan permukaan bergelombang. Nilai z
+% dipengaruhi oleh nilai sinus x dan kosinus y. Permukaan memiliki
+% puncak dan lembah yang tersebar pada bidang xy.
+% 
+% 
+% ************************************************************ BAGIAN 7.
+% FUNGSI PARAMETRIK TIGA DIMENSI
+% ************************************************************
+% 
+% 7.1 PENGERTIAN FUNGSI PARAMETRIK
+% 
+% Kurva parametrik tiga dimensi menyatakan koordinat x, y, dan z sebagai
+% fungsi dari satu parameter t.
+% 
+% Bentuk umum:
+% 
+% x = x(t) y = y(t) z = z(t)
+% 
+% Ketika nilai t berubah, titik bergerak mengikuti suatu lintasan dalam
+% ruang tiga dimensi.
+% 
+% Dalam EMT, kurva parametrik dapat digambarkan menggunakan perintah
+% plot3d() dan opsi >wire.
+% 
+% 7.2 CONTOH 1: KURVA HELIKS
+% 
+% Persamaan:
+% 
+% x = cos(t) y = sin(t) z = t
+% 
+% Menentukan nilai parameter:
+% 
+>t=linspace(0,4*pi,400):
+ %image% TugasAplikom7-1Virgin-009.png
+% 
+% Menggambar kurva:
+% 
+>plot3d(cos(t),sin(t),t,>wire):
+ %image% TugasAplikom7-1Virgin-010.png
+% 
+% Penjelasan: Kurva mengelilingi sumbu z. Dalam rentang 0 sampai 4*pi,
+% kurva melakukan dua putaran penuh. Ketinggian z meningkat dari 0
+% sampai 4*pi.
+% 
+% 7.3 CONTOH 2: LINGKARAN PADA BIDANG XY
+% 
+% Persamaan:
+% 
+% x = cos(t) y = sin(t) z = 0
+% 
+>t=linspace(0,2*pi,300):
+ %image% TugasAplikom7-1Virgin-011.png
+% 
+>plot3d(cos(t),sin(t),0*t,>wire):
+ %image% TugasAplikom7-1Virgin-012.png
+% 
+% Penjelasan: Koordinat x dan y membentuk lingkaran satuan. Koordinat z
+% selalu bernilai nol. Oleh karena itu, seluruh kurva terletak pada
+% bidang xy.
+% 
+% 7.4 CONTOH 3: HELIKS DENGAN JARI-JARI 2
+% 
+% Persamaan:
+% 
+% x = 2*cos(t) y = 2*sin(t) z = t/2
+% 
+>t=linspace(0,6*pi,500):
+ %image% TugasAplikom7-1Virgin-013.png
+% 
+>plot3d(2*cos(t),2*sin(t),t/2,>wire):
+ %image% TugasAplikom7-1Virgin-014.png
+% 
+% Penjelasan: Jari-jari lintasan horizontal adalah 2. Kurva melakukan
+% tiga putaran penuh. Ketinggian bertambah secara bertahap.
+% 
+% 7.5 CONTOH 4: KURVA PARAMETRIK TIGA DIMENSI
+% 
+% Persamaan:
+% 
+% x = cos(t) y = sin(2*t) z = sin(3*t)
+% 
+>t=linspace(0,2*pi,400):
+ %image% TugasAplikom7-1Virgin-015.png
+% 
+>plot3d(cos(t),sin(2*t),sin(3*t),>wire):
+ %image% TugasAplikom7-1Virgin-016.png
+% 
+% Penjelasan: Ketiga koordinat berubah mengikuti parameter t. Lintasan
+% yang terbentuk memiliki pola yang berbeda dari lingkaran maupun
+% heliks.
+% 
+% 7.6 LATIHAN 7: KURVA HELIKS
+% 
+% Soal: Gambarkan kurva dengan persamaan:
+% 
+% x = cos(t) y = sin(t) z = t
+% 
+>t=linspace(0,4*pi,400):
+ %image% TugasAplikom7-1Virgin-017.png
+% 
+>plot3d(cos(t),sin(t),t,>wire):
+ %image% TugasAplikom7-1Virgin-018.png
+% 
+% Jawaban: Kurva berbentuk heliks. Titik bergerak mengelilingi sumbu z
+% sebanyak dua putaran. Ketinggian meningkat dari 0 sampai 4*pi.
+% 
+% 
+% ************************************************************ BAGIAN 8.
+% FUNGSI IMPLISIT TIGA DIMENSI
+% ************************************************************
+% 
+% 8.1 PENGERTIAN FUNGSI IMPLISIT
+% 
+% Persamaan implisit tiga dimensi menyatakan hubungan antara variabel x,
+% y, dan z dalam bentuk:
+% 
+% F(x,y,z)=0
+% 
+% Berbeda dengan fungsi eksplisit z=f(x,y), persamaan implisit tidak
+% selalu menyatakan z secara langsung.
+% 
+% Salah satu contohnya adalah persamaan bola:
+% 
+% x^2+y^2+z^2=R^2
+% 
+% Persamaan tersebut menggambarkan permukaan bola dengan pusat di titik
+% asal.
+% 
+% Pada EMT, permukaan implisit dapat digambarkan menggunakan opsi
+% implicit pada plot3d().
+% 
+% 8.2 CONTOH 1: BOLA SATUAN
+% 
+% Persamaan:
+% 
+% x^2+y^2+z^2=1
+% 
+>plot3d("x^2+y^2+z^2-1",r=1,implicit=4):
+ %image% TugasAplikom7-1Virgin-019.png
+% 
+% Penjelasan: Grafik membentuk bola satuan. Pusat bola berada pada
+% (0,0,0). Jari-jari bola adalah 1.
+% 
+% 8.3 CONTOH 2: BOLA BERJARI-JARI 2
+% 
+% Persamaan:
+% 
+% x^2+y^2+z^2=4
+% 
+>plot3d("x^2+y^2+z^2-4",r=2,implicit=4):
+ %image% TugasAplikom7-1Virgin-020.png
+% 
+% Penjelasan: Pusat bola berada pada (0,0,0). Jari-jari bola adalah 2.
+% Seluruh titik pada permukaan mempunyai jarak yang sama dari pusat
+% bola.
+% 
+% 8.4 CONTOH 3: BOLA BERJARI-JARI 3
+% 
+% Persamaan:
+% 
+% x^2+y^2+z^2=9
+% 
+>plot3d("x^2+y^2+z^2-9",r=3,implicit=4):
+ %image% TugasAplikom7-1Virgin-021.png
+% 
+% Penjelasan: Pusat bola berada pada titik asal. Jari-jari bola adalah
+% 3.
+% 
+% 8.5 CONTOH 4: KERUCUT
+% 
+% Persamaan:
+% 
+% x^2+y^2-z^2=0
+% 
+>plot3d("x^2+y^2-z^2",r=3,implicit=4):
+ %image% TugasAplikom7-1Virgin-022.png
+% 
+% Penjelasan: Permukaan membentuk kerucut ganda. Bagian atas dan bawah
+% kerucut bertemu pada titik asal.
+% 
+% 8.6 LATIHAN 8: BOLA BERJARI-JARI 2
+% 
+% Soal: Gambarkan bola dengan jari-jari 2. Tentukan pusat dan
+% jari-jarinya.
+% 
+>plot3d("x^2+y^2+z^2-4",r=2,implicit=4):
+ %image% TugasAplikom7-1Virgin-023.png
+% 
+% Jawaban: Pusat bola adalah (0,0,0). Jari-jari bola adalah 2. Persamaan
+% bola adalah:
+% 
+% x^2+y^2+z^2=4
+% 
+% 
+% ************************************************************ BAGIAN 9.
+% LATIHAN TERPADU GRAFIK 3D
+% ************************************************************
+% 
+% LATIHAN 9: PARABOLOID TERBUKA KE BAWAH
+% 
+% Soal: Gambarkan z=9-x^2-y^2. Tentukan nilai maksimumnya.
+% 
+>plot3d("9-x^2-y^2",-3,3,-3,3):
+ %image% TugasAplikom7-1Virgin-024.png
+% 
+% Jawaban: Nilai maksimum adalah 9. Titik maksimum berada pada (0,0,9).
+% Permukaan terbuka ke bawah.
+% 
+% LATIHAN 10: KURVA POTONG DENGAN BIDANG XY
+% 
+% Soal: Gambarkan z=x^2+y^2-4. Tentukan kurva potong dengan bidang z=0.
+% 
+>plot3d("x^2+y^2-4",-3,3,-3,3):
+ %image% TugasAplikom7-1Virgin-025.png
+% 
+% Jawaban: Ketika z=0:
+% 
+% x^2+y^2-4=0 x^2+y^2=4
+% 
+% Kurva potong merupakan lingkaran. Pusat lingkaran adalah (0,0).
+% Jari-jari lingkaran adalah 2.
+% 
+% LATIHAN 11: GELOMBANG MELINGKAR
+% 
+% Soal: Gambarkan z=sin(x^2+y^2).
+% 
+>plot3d("sin(x^2+y^2)",-4,4,-4,4):
+ %image% TugasAplikom7-1Virgin-026.png
+% 
+% Jawaban: Permukaan mempunyai pola gelombang melingkar. Fungsi
+% bergantung pada x^2+y^2. Titik yang memiliki jarak sama dari pusat
+% mempunyai nilai ketinggian yang sama.
+% 
+% LATIHAN 12: FUNGSI EKSPONENSIAL
+% 
+% Soal: Gambarkan z=exp(-(x^2+y^2)). Tentukan nilai tertingginya.
+% 
+>plot3d("exp(-(x^2+y^2))",-3,3,-3,3):
+ %image% TugasAplikom7-1Virgin-027.png
+% 
+% Jawaban: Nilai tertinggi adalah 1. Nilai tersebut terjadi ketika x=0
+% dan y=0. Permukaan semakin mendekati nol ketika menjauh dari titik
+% pusat.
+% 
+% LATIHAN 13: PENGARUH KOEFISIEN
+% 
+% Soal: Gambarkan z=3*x^2+y^2. Tentukan titik minimum dan pengaruh
+% koefisien 3.
+% 
+>plot3d("3*x^2+y^2",-2,2,-2,2):
+ %image% TugasAplikom7-1Virgin-028.png
+% 
+% Jawaban: Nilai minimum adalah 0. Titik minimum berada pada (0,0,0).
+% Koefisien 3 membuat permukaan lebih curam pada arah x dibandingkan
+% arah y.
+% 
+% LATIHAN 14: PARABOLOID TERBUKA KE BAWAH
+% 
+% Soal: Gambarkan z=5-x^2-2*y^2.
+% 
+>plot3d("5-x^2-2*y^2",-2,2,-2,2):
+ %image% TugasAplikom7-1Virgin-029.png
+% 
+% Jawaban: Nilai maksimum adalah 5. Titik maksimum berada pada (0,0,5).
+% Permukaan terbuka ke bawah.
+% 
+% LATIHAN 15: PERMUKAAN PELANA
+% 
+% Soal: Gambarkan z=x*y+1. Hitung nilai z ketika x=2 dan y=4.
+% 
+>plot3d("x*y+1",-3,3,-3,3):
+ %image% TugasAplikom7-1Virgin-030.png
+% 
+% Jawaban: z=2*4+1 z=9
+% 
+% Permukaan merupakan pelana yang bergeser satu satuan ke atas.
+% 
+% LATIHAN 16: FUNGSI KOSINUS
+% 
+% Soal: Gambarkan z=cos(x)+cos(y). Tentukan nilai maksimum dan minimum.
+% 
+>plot3d("cos(x)+cos(y)",-2*pi,2*pi,-2*pi,2*pi):
+ %image% TugasAplikom7-1Virgin-031.png
+% 
+% Jawaban: Nilai maksimum adalah 2. Nilai minimum adalah -2. Kedua nilai
+% tersebut diperoleh ketika nilai kosinus pada kedua variabel mencapai
+% nilai ekstremnya.
+% 
+% LATIHAN 17: FUNGSI RASIONAL
+% 
+% Soal: Gambarkan z=1/(1+x^2+y^2). Jelaskan mengapa permukaan selalu
+% positif.
+% 
+>plot3d("1/(1+x^2+y^2)",-4,4,-4,4):
+ %image% TugasAplikom7-1Virgin-032.png
+% 
+% Jawaban: Penyebut selalu bernilai positif. Pembilang bernilai 1. Oleh
+% karena itu, nilai z selalu positif. Nilai maksimum adalah 1 pada
+% (0,0).
+% 
+% LATIHAN 18: BAGIAN ATAS BOLA BERJARI-JARI 3
+% 
+% Persamaan: z=sqrt(9-x^2-y^2)
+% 
+>plot3d("sqrt(max(0,9-x^2-y^2))",-3,3,-3,3):
+ %image% TugasAplikom7-1Virgin-033.png
+% 
+% Jawaban: Tinggi maksimum adalah 3. Nilai tersebut terjadi ketika x=0
+% dan y=0.
+% 
+% Persamaan bagian atas bola:
+% 
+% z=sqrt(9-x^2-y^2)
+% 
+% Domain fungsi: x^2+y^2<=9
+% 
+% Catatan: Penggunaan max(0,...) mencegah perhitungan akar kuadrat dari
+% bilangan negatif. Bagian luar lingkaran akan ditampilkan sebagai
+% bidang datar pada z=0.
+% 
+% LATIHAN 19: MEMBANDINGKAN DUA PARABOLOID
+% 
+% Soal: Bandingkan z=x^2+y^2 dengan z=2*x^2+2*y^2.
+% 
+% Grafik pertama:
+% 
+>plot3d("x^2+y^2",-2,2,-2,2):
+ %image% TugasAplikom7-1Virgin-034.png
+% 
+% Grafik kedua:
+% 
+>plot3d("2*x^2+2*y^2",-2,2,-2,2):
+ %image% TugasAplikom7-1Virgin-035.png
+% 
+% Jawaban: Kedua permukaan terbuka ke atas. Keduanya mempunyai titik
+% minimum (0,0,0). Permukaan kedua lebih curam karena koefisien
+% kuadratnya lebih besar.
+% 
+% LATIHAN 20: PARABOLOID DAN LINGKARAN POTONG
+% 
+% Soal: Gambarkan z=4-x^2-y^2. Tentukan kurva potong dengan bidang z=0.
+% 
+>plot3d("4-x^2-y^2",-3,3,-3,3):
+ %image% TugasAplikom7-1Virgin-036.png
+% 
+% Jawaban: Ketika z=0:
+% 
+% 4-x^2-y^2=0 x^2+y^2=4
+% 
+% Kurva potong merupakan lingkaran. Pusatnya adalah (0,0). Jari-jarinya
+% adalah 2.
+% 
+% 
+% ************************************************************ BAGIAN
+% 10. MENGATUR WARNA DAN TAMPILAN GRAFIK 3D
+% ************************************************************
+% 
+% 10.1 PENGERTIAN
+% 
+% Warna dan tampilan digunakan untuk membantu pengguna membedakan
+% bagian-bagian permukaan.
+% 
+% Pengaturan tampilan juga membantu memperjelas bentuk dan karakteristik
+% suatu fungsi.
+% 
+% Beberapa opsi tampilan pada EMT antara lain:
+% 
+% >hue      : pewarnaan berdasarkan variasi nilai. >spectral :
+% menggunakan variasi warna spektral. >contour  : menampilkan garis
+% kontur. >wire     : menampilkan jaringan permukaan.
+% 
+% 10.2 CONTOH 1: PEWARNAAN HUE
+% 
+% Persamaan: z=x^2+y^2
+% 
+>plot3d("x^2+y^2",-3,3,-3,3,>hue):
+ %image% TugasAplikom7-1Virgin-037.png
+% 
+% Penjelasan: Pewarnaan hue memberikan variasi warna pada permukaan
+% grafik. Perbedaan warna membantu mengamati perubahan nilai ketinggian
+% z.
+% 
+% 10.3 CONTOH 2: PALET SPEKTRAL
+% 
+% Persamaan: z=sin(x)*cos(y)
+% 
+>plot3d("sin(x)*cos(y)",-2*pi,2*pi,-2*pi,2*pi,>spectral):
+ %image% TugasAplikom7-1Virgin-038.png
+% 
+% Penjelasan: Palet spektral memberikan variasi warna pada permukaan.
+% Perbedaan warna membantu mengamati perubahan nilai fungsi.
+% 
+% 10.4 CONTOH 3: GARIS KONTUR
+% 
+% Persamaan: z=x^2+y^2
+% 
+>plot3d("x^2+y^2",-3,3,-3,3,>contour):
+ %image% TugasAplikom7-1Virgin-039.png
+% 
+% Penjelasan: Garis kontur menghubungkan titik-titik yang mempunyai
+% nilai ketinggian sama. Garis tersebut membantu memahami bentuk
+% permukaan dari perubahan nilai z.
+% 
+% 10.5 CONTOH 4: TAMPILAN JARINGAN
+% 
+% Persamaan: z=x^2-y^2
+% 
+>plot3d("x^2-y^2",-3,3,-3,3,>wire):
+ %image% TugasAplikom7-1Virgin-040.png
+% 
+% Penjelasan: Tampilan jaringan memperlihatkan garis-garis pembentuk
+% permukaan tiga dimensi. Tampilan ini membantu mengamati bentuk
+% permukaan pelana.
+% 
+% 10.6 LATIHAN 21: MEMBANDINGKAN TAMPILAN
+% 
+% Soal: Gambarkan fungsi z=x^2+y^2 menggunakan tampilan hue, kontur, dan
+% jaringan.
+% 
+% Tampilan hue:
+% 
+>plot3d("x^2+y^2",-3,3,-3,3,>hue):
+ %image% TugasAplikom7-1Virgin-041.png
+% 
+% Tampilan kontur:
+% 
+>plot3d("x^2+y^2",-3,3,-3,3,>contour):
+ %image% TugasAplikom7-1Virgin-042.png
+% 
+% Tampilan jaringan:
+% 
+>plot3d("x^2+y^2",-3,3,-3,3,>wire):
+ %image% TugasAplikom7-1Virgin-043.png
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+% 
+% Jawaban:
+% Tampilan hue membantu membedakan ketinggian.
+% Tampilan kontur memperlihatkan garis dengan
+% nilai ketinggian yang sama.
+% Tampilan jaringan memperlihatkan struktur
+% pembentuk permukaan.
+% 
+% 
+% ************************************************************
+% KESIMPULAN
+% ************************************************************
+% 
+% Euler Math Toolbox merupakan perangkat lunak
+% matematika yang dapat digunakan untuk melakukan
+% perhitungan dan visualisasi matematika.
+% 
+% Salah satu fasilitas yang tersedia adalah
+% perintah plot3d() untuk menggambarkan grafik
+% tiga dimensi.
+% 
+% Melalui bagian ini, pengguna telah mempelajari
+% berbagai bentuk visualisasi tiga dimensi, yaitu:
+% 
+% 1. Grafik permukaan dari fungsi dua variabel.
+% 2. Perubahan bentuk grafik akibat perubahan parameter.
+% 3. Kurva parametrik tiga dimensi.
+% 4. Permukaan implisit tiga dimensi.
+% 5. Analisis bentuk paraboloid dan permukaan pelana.
+% 6. Grafik fungsi trigonometri dan eksponensial.
+% 7. Pengaturan warna dan tampilan grafik.
+% 
+% Penggunaan grafik tiga dimensi membantu pengguna
+% memahami hubungan antara variabel x, y, dan z.
+% 
+% Visualisasi juga memudahkan pengamatan terhadap
+% karakteristik fungsi, seperti titik maksimum,
+% titik minimum, bentuk permukaan, dan pola gelombang.
+% 
+% Dengan memahami perintah dasar plot3d(),
+% pengguna dapat mengembangkan visualisasi
+% matematika yang lebih beragam dan kompleks.
+% 
+% ************************************************************
+% AKHIR NOTEBOOK
+% ************************************************************

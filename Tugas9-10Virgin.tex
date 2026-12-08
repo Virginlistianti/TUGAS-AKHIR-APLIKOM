@@ -1,0 +1,1803 @@
+\documentclass[12pt,a4paper]{article}
+
+% ============================================================
+% PENGATURAN DOKUMEN
+% ============================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\geometry{
+    left=3cm,
+    right=3cm,
+    top=3cm,
+    bottom=3cm
+}
+
+\onehalfspacing
+
+% Pengaturan tampilan kode EMT
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{gray!10},
+    frame=single,
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false
+}
+
+% ============================================================
+% IDENTITAS DOKUMEN
+% ============================================================
+
+\begin{document}
+
+\begin{center}
+    {\Large\textbf{PENGENALAN DAN LATIHAN PENGGUNAAN}}\\[0.3cm]
+    {\Large\textbf{EULER MATH TOOLBOX (EMT)}}\\[1cm]
+
+    \begin{tabular}{ll}
+        Nama & : Virgin Listianti \\
+        NIM & : 25030630020 \\
+        Program Studi & : Matematika
+    \end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+
+\noindent\textbf{MATERI:}
+\begin{enumerate}
+    \item Fungsi
+    \item Limit Fungsi
+    \item Turunan Fungsi
+    \item Integral Tak Tentu
+    \item Integral Tentu
+    \item Barisan dan Deret
+    \item Fungsi Multivariabel
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+% BAB 1. FUNGSI
+% ============================================================
+
+\section*{BAB 1. FUNGSI}
+
+\subsection*{1.1 Pengertian Fungsi}
+
+Fungsi merupakan suatu aturan yang memasangkan setiap anggota domain dengan tepat satu anggota kodomain.
+
+Secara umum, fungsi ditulis sebagai:
+
+\[
+f(x)=y
+\]
+
+Keterangan:
+\begin{itemize}
+    \item $x$ = variabel bebas
+    \item $y$ = variabel terikat
+    \item $f$ = aturan atau pemetaan
+\end{itemize}
+
+Contoh:
+
+\[
+f(x)=x^2+2x+1
+\]
+
+\subsection*{1.2 Fungsi Aljabar}
+
+Fungsi aljabar merupakan fungsi yang dibentuk dari operasi aljabar seperti penjumlahan, pengurangan, perkalian, pembagian, dan perpangkatan.
+
+\textbf{Contoh 1:}
+
+Diketahui:
+
+\[
+f(x)=x^2+2x+1
+\]
+
+Mendefinisikan fungsi pada EMT:
+
+\begin{lstlisting}
+f(x) := x^2+2*x+1
+\end{lstlisting}
+
+Menghitung nilai fungsi:
+
+\begin{lstlisting}
+f(2)
+9
+
+f(3)
+16
+\end{lstlisting}
+
+Mengembangkan bentuk aljabar:
+
+\begin{lstlisting}
+expand((x+1)^2)
+x^2+2*x+1
+\end{lstlisting}
+
+Menggambar grafik fungsi aljabar:
+
+\begin{lstlisting}
+plot2d("x^2+2*x+1",-5,5):
+\end{lstlisting}
+
+\textbf{Contoh 2:}
+
+Diketahui:
+
+\[
+f(x)=x^3-3x+2
+\]
+
+Mendefinisikan fungsi:
+
+\begin{lstlisting}
+g(x) := x^3-3*x+2
+\end{lstlisting}
+
+Menghitung nilai fungsi:
+
+\begin{lstlisting}
+g(1)
+0
+
+g(2)
+4
+\end{lstlisting}
+
+Menggambar grafik:
+
+\begin{lstlisting}
+plot2d("x^3-3*x+2",-3,3):
+\end{lstlisting}
+
+\subsection*{1.3 Fungsi Trigonometri}
+
+Fungsi trigonometri meliputi sinus, cosinus, dan tangen.
+
+Contoh fungsi:
+
+\[
+f(x)=\sin(x)
+\]
+
+\[
+g(x)=\cos(x)
+\]
+
+\[
+h(x)=\tan(x)
+\]
+
+Menghitung nilai fungsi menggunakan EMT:
+
+\begin{lstlisting}
+sin(%pi/2)
+1
+
+cos(%pi)
+-1
+
+tan(%pi/4)
+1
+\end{lstlisting}
+
+Menggambar grafik fungsi sinus:
+
+\begin{lstlisting}
+plot2d("sin(x)",-2*pi,2*pi):
+\end{lstlisting}
+
+Menggambar grafik fungsi cosinus:
+
+\begin{lstlisting}
+plot2d("cos(x)",-2*pi,2*pi):
+\end{lstlisting}
+
+Menggambar grafik fungsi tangen:
+
+\begin{lstlisting}
+plot2d("tan(x)",-pi,pi):
+\end{lstlisting}
+
+\subsection*{1.4 Fungsi Eksponensial}
+
+Fungsi eksponensial adalah fungsi yang variabelnya berada pada bagian pangkat.
+
+Bentuk umum:
+
+\[
+f(x)=a^x
+\]
+
+Contoh:
+
+\[
+f(x)=2^x
+\]
+
+Menghitung nilai fungsi:
+
+\begin{lstlisting}
+2^3
+8
+
+2^5
+32
+
+exp(2)
+E^2
+\end{lstlisting}
+
+Menggambar grafik fungsi eksponensial:
+
+\begin{lstlisting}
+plot2d("2^x",-5,5):
+\end{lstlisting}
+
+Contoh fungsi eksponensial lainnya:
+
+\[
+f(x)=e^x
+\]
+
+\begin{lstlisting}
+plot2d("exp(x)",-3,3):
+\end{lstlisting}
+
+\subsection*{1.5 Fungsi Logaritma}
+
+Fungsi logaritma merupakan kebalikan dari fungsi eksponensial.
+
+Bentuk umum:
+
+\[
+f(x)=\log(x)
+\]
+
+Dalam EMT, $\log(x)$ merupakan logaritma natural.
+
+Menghitung nilai fungsi:
+
+\begin{lstlisting}
+log(1)
+0
+
+log(exp(2))
+2
+
+log(10)
+log(10)
+\end{lstlisting}
+
+Menggambar grafik fungsi logaritma:
+
+\begin{lstlisting}
+plot2d("log(x)",0.1,5):
+\end{lstlisting}
+
+Contoh logaritma basis 10:
+
+\[
+\log_{10}(x)=\frac{\log(x)}{\log(10)}
+\]
+
+\begin{lstlisting}
+plot2d("log(x)/log(10)",0.1,10):
+\end{lstlisting}
+
+\subsection*{1.6 Fungsi Komposisi}
+
+Fungsi komposisi merupakan penggabungan dua fungsi.
+
+Jika diketahui:
+
+\[
+f(x)=x^2
+\]
+
+\[
+g(x)=x+1
+\]
+
+Maka:
+
+\[
+(f\circ g)(x)=f(g(x))
+\]
+
+\[
+=(x+1)^2
+\]
+
+Mendefinisikan fungsi pada EMT:
+
+\begin{lstlisting}
+f(x) := x^2
+g(x) := x+1
+\end{lstlisting}
+
+Menentukan komposisi fungsi:
+
+\begin{lstlisting}
+f(g(x))
+(x+1)^2
+
+expand(f(g(x)))
+x^2+2*x+1
+\end{lstlisting}
+
+Menggambar grafik fungsi komposisi:
+
+\begin{lstlisting}
+plot2d("(x+1)^2",-5,5):
+\end{lstlisting}
+
+
+% ============================================================
+% BAB 2. LIMIT FUNGSI
+% ============================================================
+
+\newpage
+\section*{BAB 2. LIMIT FUNGSI}
+
+\subsection*{2.1 Pengertian Limit}
+
+Limit adalah nilai yang didekati oleh suatu fungsi ketika variabel mendekati nilai tertentu.
+
+Ditulis:
+
+\[
+\lim_{x\to a}f(x)=L
+\]
+
+Artinya, ketika $x$ mendekati $a$, nilai $f(x)$ mendekati $L$.
+
+\subsection*{2.2 Limit Fungsi Aljabar}
+
+Contoh:
+
+\[
+\lim_{x\to 2}(x^2+2x+1)
+\]
+
+Penyelesaian dilakukan dengan mensubstitusikan $x=2$.
+
+Menghitung limit menggunakan EMT:
+
+\begin{lstlisting}
+limit(x^2+2*x+1,x,2)
+9
+\end{lstlisting}
+
+Melakukan substitusi:
+
+\begin{lstlisting}
+subst(x=2,x^2+2*x+1)
+9
+\end{lstlisting}
+
+Visualisasi fungsi:
+
+\begin{lstlisting}
+plot2d("x^2+2*x+1",0,4):
+\end{lstlisting}
+
+\subsection*{2.3 Limit Fungsi Pecahan}
+
+Contoh:
+
+\[
+\lim_{x\to 1}\frac{x^2-1}{x-1}
+\]
+
+Bentuk tersebut dapat disederhanakan menjadi:
+
+\[
+\frac{(x-1)(x+1)}{x-1}=x+1
+\]
+
+Sehingga nilai limitnya adalah:
+
+\[
+\lim_{x\to 1}(x+1)=2
+\]
+
+Memfaktorkan pembilang menggunakan EMT:
+
+\begin{lstlisting}
+factor(x^2-1)
+(x-1)*(x+1)
+\end{lstlisting}
+
+Menghitung limit:
+
+\begin{lstlisting}
+limit((x^2-1)/(x-1),x,1)
+2
+\end{lstlisting}
+
+Visualisasi fungsi:
+
+\begin{lstlisting}
+plot2d("(x^2-1)/(x-1)",0,2):
+\end{lstlisting}
+
+\subsection*{2.4 Limit Kiri dan Limit Kanan}
+
+Limit kiri adalah nilai yang didekati ketika $x$ mendekati $a$ dari arah kiri.
+
+Limit kanan adalah nilai yang didekati ketika $x$ mendekati $a$ dari arah kanan.
+
+Contoh fungsi:
+
+\[
+f(x)=\frac{x^2-4}{x-2}
+\]
+
+Menghitung limit kiri:
+
+\begin{lstlisting}
+limit((x^2-4)/(x-2),x,2,minus)
+4
+\end{lstlisting}
+
+Menghitung limit kanan:
+
+\begin{lstlisting}
+limit((x^2-4)/(x-2),x,2,plus)
+4
+\end{lstlisting}
+
+Menggambar grafik fungsi:
+
+\begin{lstlisting}
+plot2d("(x^2-4)/(x-2)",0,4):
+\end{lstlisting}
+
+\subsection*{2.5 Limit Fungsi Trigonometri}
+
+Contoh:
+
+\[
+\lim_{x\to 0}\frac{\sin(x)}{x}=1
+\]
+
+Menghitung limit menggunakan EMT:
+
+\begin{lstlisting}
+limit(sin(x)/x,x,0)
+1
+\end{lstlisting}
+
+Menggambar grafik fungsi:
+
+\begin{lstlisting}
+plot2d("sin(x)/x",-2,2):
+\end{lstlisting}
+
+\subsection*{2.6 Limit Fungsi Eksponensial}
+
+Contoh:
+
+\[
+\lim_{x\to 0}\frac{e^x-1}{x}=1
+\]
+
+Menghitung limit menggunakan EMT:
+
+\begin{lstlisting}
+limit((exp(x)-1)/x,x,0)
+1
+\end{lstlisting}
+
+Visualisasi grafik:
+
+\begin{lstlisting}
+plot2d("(exp(x)-1)/x",-2,2):
+\end{lstlisting}
+
+\subsection*{2.7 Limit Fungsi Logaritma}
+
+Contoh:
+
+\[
+\lim_{x\to 1}\frac{\log(x)}{x-1}=1
+\]
+
+Menghitung limit menggunakan EMT:
+
+\begin{lstlisting}
+limit(log(x)/(x-1),x,1)
+1
+\end{lstlisting}
+
+Visualisasi grafik:
+
+\begin{lstlisting}
+plot2d("log(x)/(x-1)",0.1,3):
+\end{lstlisting}
+
+\subsection*{2.8 Limit Menuju Tak Hingga}
+
+Contoh:
+
+\[
+\lim_{x\to\infty}\frac{2x^2+3}{x^2+1}
+\]
+
+Untuk $x$ yang semakin besar, perbandingan koefisien pangkat tertinggi adalah:
+
+\[
+\frac{2}{1}=2
+\]
+
+Menghitung limit menggunakan EMT:
+
+\begin{lstlisting}
+limit((2*x^2+3)/(x^2+1),x,inf)
+2
+\end{lstlisting}
+
+Contoh limit menuju negatif tak hingga:
+
+\[
+\lim_{x\to-\infty}\frac{3x^2+1}{x^2+2}
+\]
+
+\begin{lstlisting}
+limit((3*x^2+1)/(x^2+2),x,-inf)
+3
+\end{lstlisting}
+
+
+% ============================================================
+% BAB 3. TURUNAN FUNGSI
+% ============================================================
+
+\newpage
+\section*{BAB 3. TURUNAN FUNGSI}
+
+\subsection*{3.1 Pengertian Turunan}
+
+Turunan merupakan ukuran laju perubahan suatu fungsi terhadap variabel bebasnya.
+
+Turunan pertama ditulis:
+
+\[
+f'(x)\quad\text{atau}\quad\frac{dy}{dx}
+\]
+
+Turunan dapat digunakan untuk menentukan:
+\begin{enumerate}
+    \item Gradien garis singgung.
+    \item Kecepatan perubahan.
+    \item Nilai maksimum dan minimum.
+    \item Interval fungsi naik dan turun.
+\end{enumerate}
+
+\subsection*{3.2 Turunan Fungsi Aljabar}
+
+Contoh:
+
+\[
+f(x)=x^3+2x^2+3x+1
+\]
+
+Maka turunannya adalah:
+
+\[
+f'(x)=3x^2+4x+3
+\]
+
+Menghitung turunan pertama menggunakan EMT:
+
+\begin{lstlisting}
+diff(x^3+2*x^2+3*x+1,x)
+3*x^2+4*x+3
+\end{lstlisting}
+
+Menghitung turunan kedua:
+
+\begin{lstlisting}
+diff(x^3+2*x^2+3*x+1,x,2)
+6*x+4
+\end{lstlisting}
+
+Menggambar grafik fungsi:
+
+\begin{lstlisting}
+plot2d("x^3+2*x^2+3*x+1",-3,3):
+\end{lstlisting}
+
+Menggambar grafik turunan pertama:
+
+\begin{lstlisting}
+plot2d("3*x^2+4*x+3",-3,3):
+\end{lstlisting}
+
+\subsection*{3.3 Turunan Fungsi Trigonometri}
+
+Rumus dasar turunan fungsi trigonometri:
+
+\[
+\frac{d}{dx}\sin(x)=\cos(x)
+\]
+
+\[
+\frac{d}{dx}\cos(x)=-\sin(x)
+\]
+
+\[
+\frac{d}{dx}\tan(x)=\sec^2(x)
+\]
+
+Menghitung turunan menggunakan EMT:
+
+\begin{lstlisting}
+diff(sin(x),x)
+cos(x)
+
+diff(cos(x),x)
+-sin(x)
+
+diff(tan(x),x)
+sec(x)^2
+\end{lstlisting}
+
+Menggambar grafik sinus:
+
+\begin{lstlisting}
+plot2d("sin(x)",-2*pi,2*pi):
+\end{lstlisting}
+
+Menggambar grafik turunannya, yaitu cosinus:
+
+\begin{lstlisting}
+plot2d("cos(x)",-2*pi,2*pi):
+\end{lstlisting}
+
+\subsection*{3.4 Turunan Fungsi Eksponensial}
+
+Rumus turunan fungsi eksponensial:
+
+\[
+\frac{d}{dx}e^x=e^x
+\]
+
+Contoh:
+
+\[
+f(x)=e^{2x}
+\]
+
+Menghitung turunan menggunakan EMT:
+
+\begin{lstlisting}
+diff(exp(2*x),x)
+2*E^(2*x)
+\end{lstlisting}
+
+Menggambar grafik fungsi:
+
+\begin{lstlisting}
+plot2d("exp(2*x)",-2,2):
+\end{lstlisting}
+
+\subsection*{3.5 Turunan Fungsi Logaritma}
+
+Rumus turunan fungsi logaritma:
+
+\[
+\frac{d}{dx}\log(x)=\frac{1}{x}
+\]
+
+Menghitung turunan menggunakan EMT:
+
+\begin{lstlisting}
+diff(log(x),x)
+1/x
+\end{lstlisting}
+
+Contoh:
+
+\[
+f(x)=\log(x^2+1)
+\]
+
+Turunan fungsi:
+
+\begin{lstlisting}
+diff(log(x^2+1),x)
+2*x/(x^2+1)
+\end{lstlisting}
+
+Menggambar grafik fungsi:
+
+\begin{lstlisting}
+plot2d("log(x^2+1)",-3,3):
+\end{lstlisting}
+
+\subsection*{3.6 Turunan Fungsi Komposisi}
+
+Aturan rantai menyatakan bahwa jika:
+
+\[
+y=f(g(x))
+\]
+
+Maka:
+
+\[
+y'=f'(g(x))\cdot g'(x)
+\]
+
+Contoh:
+
+\[
+y=(x^2+1)^3
+\]
+
+Menghitung turunan menggunakan EMT:
+
+\begin{lstlisting}
+diff((x^2+1)^3,x)
+6*x*(x^2+1)^2
+\end{lstlisting}
+
+Menggambar grafik fungsi:
+
+\begin{lstlisting}
+plot2d("(x^2+1)^3",-2,2):
+\end{lstlisting}
+
+\subsection*{3.7 Aplikasi Turunan: Gradien Garis Singgung}
+
+Diketahui:
+
+\[
+f(x)=x^2
+\]
+
+Gradien garis singgung pada $x=2$ diperoleh dari turunan pertama:
+
+\[
+f'(x)=2x
+\]
+
+\[
+f'(2)=2(2)=4
+\]
+
+Menghitung turunan menggunakan EMT:
+
+\begin{lstlisting}
+diff(x^2,x)
+2*x
+\end{lstlisting}
+
+Menentukan nilai turunan pada $x=2$:
+
+\begin{lstlisting}
+subst(x=2,2*x)
+4
+\end{lstlisting}
+
+Persamaan garis singgung:
+
+\[
+y-f(2)=4(x-2)
+\]
+
+\[
+y-4=4x-8
+\]
+
+\[
+y=4x-4
+\]
+
+Menggambar grafik fungsi dan garis singgung:
+
+\begin{lstlisting}
+plot2d(["x^2","4*x-4"],-1,4):
+\end{lstlisting}
+
+\subsection*{3.8 Aplikasi Turunan: Maksimum dan Minimum}
+
+Contoh:
+
+\[
+f(x)=-x^2+4x+5
+\]
+
+Titik stasioner diperoleh ketika:
+
+\[
+f'(x)=0
+\]
+
+Menghitung turunan pertama:
+
+\begin{lstlisting}
+diff(-x^2+4*x+5,x)
+4-2*x
+\end{lstlisting}
+
+Menentukan titik stasioner:
+
+\begin{lstlisting}
+solve(diff(-x^2+4*x+5,x)=0,x)
+[x=2]
+\end{lstlisting}
+
+Nilai fungsi pada titik stasioner:
+
+\[
+f(2)=-(2)^2+4(2)+5=9
+\]
+
+\begin{lstlisting}
+subst(x=2,-x^2+4*x+5)
+9
+\end{lstlisting}
+
+Menghitung turunan kedua:
+
+\begin{lstlisting}
+diff(-x^2+4*x+5,x,2)
+-2
+\end{lstlisting}
+
+Karena turunan keduanya bernilai negatif, titik stasioner tersebut merupakan titik maksimum.
+
+Menggambar grafik fungsi:
+
+\begin{lstlisting}
+plot2d("-x^2+4*x+5",-1,5):
+\end{lstlisting}
+
+
+% ============================================================
+% BAB 4. INTEGRAL TAK TENTU
+% ============================================================
+
+\newpage
+\section*{BAB 4. INTEGRAL TAK TENTU}
+
+\subsection*{4.1 Pengertian Integral Tak Tentu}
+
+Integral tak tentu merupakan proses mencari antiturunan suatu fungsi.
+
+Jika:
+
+\[
+F'(x)=f(x)
+\]
+
+Maka:
+
+\[
+\int f(x)\,dx=F(x)+C
+\]
+
+Dengan $C$ merupakan konstanta integrasi.
+
+\subsection*{4.2 Integral Fungsi Aljabar}
+
+Rumus integral fungsi aljabar:
+
+\[
+\int x^n\,dx=
+\frac{x^{n+1}}{n+1}+C
+\]
+
+dengan $n\neq -1$.
+
+Contoh:
+
+\[
+\int(3x^2+4x+2)\,dx
+\]
+
+Menghitung integral menggunakan EMT:
+
+\begin{lstlisting}
+integrate(3*x^2+4*x+2,x)
+x^3+2*x^2+2*x
+\end{lstlisting}
+
+Memeriksa hasil dengan menurunkan kembali:
+
+\begin{lstlisting}
+diff(x^3+2*x^2+2*x,x)
+3*x^2+4*x+2
+\end{lstlisting}
+
+Menggambar grafik:
+
+\begin{lstlisting}
+plot2d("x^3+2*x^2+2*x",-3,3):
+\end{lstlisting}
+
+\subsection*{4.3 Integral Fungsi Trigonometri}
+
+Rumus dasar:
+
+\[
+\int\sin(x)\,dx=-\cos(x)+C
+\]
+
+\[
+\int\cos(x)\,dx=\sin(x)+C
+\]
+
+Menghitung integral menggunakan EMT:
+
+\begin{lstlisting}
+integrate(sin(x),x)
+-cos(x)
+
+integrate(cos(x),x)
+sin(x)
+
+integrate(sec(x)^2,x)
+tan(x)
+\end{lstlisting}
+
+Menggambar grafik sinus:
+
+\begin{lstlisting}
+plot2d("sin(x)",-2*pi,2*pi):
+\end{lstlisting}
+
+\subsection*{4.4 Integral Fungsi Eksponensial}
+
+Rumus integral fungsi eksponensial:
+
+\[
+\int e^x\,dx=e^x+C
+\]
+
+Contoh:
+
+\[
+\int e^{2x}\,dx
+\]
+
+Menghitung integral menggunakan EMT:
+
+\begin{lstlisting}
+integrate(exp(x),x)
+E^x
+
+integrate(exp(2*x),x)
+E^(2*x)/2
+\end{lstlisting}
+
+Menggambar grafik:
+
+\begin{lstlisting}
+plot2d("exp(x)",-3,3):
+\end{lstlisting}
+
+\subsection*{4.5 Integral Fungsi Logaritma}
+
+Contoh:
+
+\[
+\int\log(x)\,dx
+\]
+
+Hasil integral:
+
+\[
+\int\log(x)\,dx=x\log(x)-x+C
+\]
+
+Menghitung integral menggunakan EMT:
+
+\begin{lstlisting}
+integrate(log(x),x)
+x*log(x)-x
+\end{lstlisting}
+
+Menggambar grafik:
+
+\begin{lstlisting}
+plot2d("log(x)",0.1,5):
+\end{lstlisting}
+
+\subsection*{4.6 Integral dengan Aturan Substitusi}
+
+Contoh:
+
+\[
+\int 2x(x^2+1)^3\,dx
+\]
+
+Misalkan:
+
+\[
+u=x^2+1
+\]
+
+\[
+du=2x\,dx
+\]
+
+Sehingga:
+
+\[
+\int u^3\,du=\frac{u^4}{4}+C
+\]
+
+Menghitung integral menggunakan EMT:
+
+\begin{lstlisting}
+integrate(2*x*(x^2+1)^3,x)
+(x^2+1)^4/4
+\end{lstlisting}
+
+Menggambar grafik:
+
+\begin{lstlisting}
+plot2d("(x^2+1)^4/4",-2,2):
+\end{lstlisting}
+
+\subsection*{4.7 Integral dengan Metode Parsial}
+
+Rumus integral parsial:
+
+\[
+\int u\,dv=uv-\int v\,du
+\]
+
+Contoh:
+
+\[
+\int xe^x\,dx
+\]
+
+Menghitung integral menggunakan EMT:
+
+\begin{lstlisting}
+integrate(x*exp(x),x)
+(x-1)*E^x
+\end{lstlisting}
+
+Hasil integral:
+
+\[
+\int xe^x\,dx=e^x(x-1)+C
+\]
+
+
+% ============================================================
+% BAB 5. INTEGRAL TENTU
+% ============================================================
+
+\newpage
+\section*{BAB 5. INTEGRAL TENTU}
+
+\subsection*{5.1 Pengertian Integral Tentu}
+
+Integral tentu digunakan untuk menghitung akumulasi suatu fungsi pada interval tertentu.
+
+Bentuk umum:
+
+\[
+\int_a^b f(x)\,dx
+\]
+
+Hasil integral tentu merupakan bilangan tertentu setelah batas bawah dan batas atas disubstitusikan.
+
+\subsection*{5.2 Integral Tentu Fungsi Aljabar}
+
+Contoh:
+
+\[
+\int_0^2(x^2+2x)\,dx
+\]
+
+Antiturunannya:
+
+\[
+F(x)=\frac{x^3}{3}+x^2
+\]
+
+Hasil:
+
+\[
+F(2)-F(0)=\frac{20}{3}
+\]
+
+Menghitung integral menggunakan EMT:
+
+\begin{lstlisting}
+integrate(x^2+2*x,x,0,2)
+20/3
+\end{lstlisting}
+
+Menggambar grafik fungsi:
+
+\begin{lstlisting}
+plot2d("x^2+2*x",0,2):
+\end{lstlisting}
+
+\subsection*{5.3 Integral Tentu Fungsi Trigonometri}
+
+Contoh:
+
+\[
+\int_0^\pi\sin(x)\,dx
+\]
+
+Menghitung integral menggunakan EMT:
+
+\begin{lstlisting}
+integrate(sin(x),x,0,%pi)
+2
+\end{lstlisting}
+
+Menggambar grafik:
+
+\begin{lstlisting}
+plot2d("sin(x)",0,pi):
+\end{lstlisting}
+
+\subsection*{5.4 Integral Tentu Fungsi Eksponensial}
+
+Contoh:
+
+\[
+\int_0^1 e^x\,dx
+\]
+
+Menghitung integral menggunakan EMT:
+
+\begin{lstlisting}
+integrate(exp(x),x,0,1)
+E-1
+\end{lstlisting}
+
+Menggambar grafik:
+
+\begin{lstlisting}
+plot2d("exp(x)",0,1):
+\end{lstlisting}
+
+\subsection*{5.5 Integral Tentu Fungsi Logaritma}
+
+Contoh:
+
+\[
+\int_1^e\log(x)\,dx
+\]
+
+Menghitung integral menggunakan EMT:
+
+\begin{lstlisting}
+integrate(log(x),x,1,%e)
+1
+\end{lstlisting}
+
+Menggambar grafik:
+
+\begin{lstlisting}
+plot2d("log(x)",1,%e):
+\end{lstlisting}
+
+\subsection*{5.6 Aplikasi Integral: Luas Daerah}
+
+Luas daerah di bawah kurva dapat dihitung menggunakan integral tentu.
+
+Contoh:
+
+\[
+f(x)=x^2
+\]
+
+Pada interval $[0,2]$.
+
+Menghitung luas daerah:
+
+\[
+L=\int_0^2x^2\,dx
+\]
+
+\begin{lstlisting}
+integrate(x^2,x,0,2)
+8/3
+\end{lstlisting}
+
+Menggambar grafik fungsi:
+
+\begin{lstlisting}
+plot2d("x^2",0,2):
+\end{lstlisting}
+
+\subsection*{5.7 Aplikasi Integral: Volume Benda Putar}
+
+Metode cakram digunakan untuk menghitung volume benda putar dengan rumus:
+
+\[
+V=\pi\int_a^b[f(x)]^2\,dx
+\]
+
+Contoh:
+
+\[
+f(x)=x
+\]
+
+Pada interval $[0,2]$.
+
+Maka:
+
+\[
+V=\pi\int_0^2x^2\,dx
+\]
+
+Menghitung volume menggunakan EMT:
+
+\begin{lstlisting}
+%pi*integrate(x^2,x,0,2)
+8*pi/3
+\end{lstlisting}
+
+Visualisasi fungsi pembentuk benda putar:
+
+\begin{lstlisting}
+plot2d("x",0,2):
+\end{lstlisting}
+
+
+% ============================================================
+% BAB 6. BARISAN DAN DERET
+% ============================================================
+
+\newpage
+\section*{BAB 6. BARISAN DAN DERET}
+
+\subsection*{6.1 Pengertian Barisan}
+
+Barisan merupakan susunan bilangan yang memiliki pola atau aturan tertentu.
+
+Contoh:
+
+\[
+2,4,6,8,10,\ldots
+\]
+
+Rumus suku ke-$n$:
+
+\[
+a_n=2n
+\]
+
+\subsection*{6.2 Menentukan Suku Barisan}
+
+Contoh:
+
+\[
+a_n=2n+1
+\]
+
+Mendefinisikan barisan menggunakan EMT:
+
+\begin{lstlisting}
+a(n) := 2*n+1
+\end{lstlisting}
+
+Menentukan beberapa suku barisan:
+
+\begin{lstlisting}
+a(1)
+3
+
+a(2)
+5
+
+a(3)
+7
+
+a(4)
+9
+
+a(5)
+11
+\end{lstlisting}
+
+\subsection*{6.3 Barisan Aritmetika}
+
+Barisan aritmetika memiliki selisih tetap antara dua suku yang berurutan.
+
+Rumus:
+
+\[
+a_n=a_1+(n-1)b
+\]
+
+Contoh:
+
+\[
+3,6,9,12,15,\ldots
+\]
+
+Diketahui:
+
+\[
+a_1=3,\qquad b=3
+\]
+
+Mendefinisikan barisan menggunakan EMT:
+
+\begin{lstlisting}
+a(n) := 3+(n-1)*3
+\end{lstlisting}
+
+Menentukan beberapa suku:
+
+\begin{lstlisting}
+a(1)
+3
+
+a(2)
+6
+
+a(3)
+9
+
+a(4)
+12
+
+a(5)
+15
+\end{lstlisting}
+
+Jumlah $n$ suku pertama:
+
+\[
+S_n=\frac{n}{2}(a_1+a_n)
+\]
+
+Menghitung jumlah lima suku pertama:
+
+\begin{lstlisting}
+5/2*(3+15)
+45
+\end{lstlisting}
+
+\subsection*{6.4 Barisan Geometri}
+
+Barisan geometri memiliki rasio tetap.
+
+Rumus:
+
+\[
+a_n=a_1r^{n-1}
+\]
+
+Contoh:
+
+\[
+2,4,8,16,32,\ldots
+\]
+
+Diketahui:
+
+\[
+a_1=2,\qquad r=2
+\]
+
+Mendefinisikan barisan menggunakan EMT:
+
+\begin{lstlisting}
+a(n) := 2*2^(n-1)
+\end{lstlisting}
+
+Menentukan beberapa suku:
+
+\begin{lstlisting}
+a(1)
+2
+
+a(2)
+4
+
+a(3)
+8
+
+a(4)
+16
+
+a(5)
+32
+\end{lstlisting}
+
+\subsection*{6.5 Limit Barisan}
+
+Barisan konvergen apabila memiliki nilai limit yang berhingga.
+
+Contoh:
+
+\[
+a_n=\frac{1}{n}
+\]
+
+Ketika $n$ semakin besar, nilai $a_n$ mendekati nol.
+
+Menghitung limit menggunakan EMT:
+
+\begin{lstlisting}
+limit(1/n,n,inf)
+0
+\end{lstlisting}
+
+Contoh lain:
+
+\[
+a_n=\frac{2n+1}{n+1}
+\]
+
+\begin{lstlisting}
+limit((2*n+1)/(n+1),n,inf)
+2
+\end{lstlisting}
+
+\subsection*{6.6 Barisan Divergen}
+
+Barisan divergen apabila tidak memiliki limit berhingga.
+
+Contoh:
+
+\[
+a_n=n
+\]
+
+Menghitung limit menggunakan EMT:
+
+\begin{lstlisting}
+limit(n,n,inf)
+inf
+\end{lstlisting}
+
+Contoh barisan berganti tanda:
+
+\[
+a_n=(-1)^n
+\]
+
+Menghitung beberapa suku:
+
+\begin{lstlisting}
+(-1)^1
+-1
+
+(-1)^2
+1
+
+(-1)^3
+-1
+
+(-1)^4
+1
+\end{lstlisting}
+
+\subsection*{6.7 Deret Bilangan}
+
+Deret merupakan penjumlahan suku-suku barisan.
+
+Contoh:
+
+\[
+1+2+3+4+5
+\]
+
+Jumlah lima suku pertama:
+
+\begin{lstlisting}
+sum(n,n,1,5)
+15
+\end{lstlisting}
+
+\subsection*{6.8 Deret Aritmetika}
+
+Rumus jumlah $n$ suku:
+
+\[
+S_n=\frac{n}{2}(a_1+a_n)
+\]
+
+Contoh:
+
+\[
+2+4+6+8+10
+\]
+
+Menghitung jumlah deret menggunakan EMT:
+
+\begin{lstlisting}
+sum(2*n,n,1,5)
+30
+\end{lstlisting}
+
+\subsection*{6.9 Deret Geometri}
+
+Rumus jumlah $n$ suku:
+
+\[
+S_n=a\frac{1-r^n}{1-r}
+\]
+
+Contoh:
+
+\[
+1+\frac12+\frac14+\frac18+\frac1{16}
+\]
+
+Menghitung jumlah deret menggunakan EMT:
+
+\begin{lstlisting}
+sum(1/2^(n-1),n,1,5)
+31/16
+\end{lstlisting}
+
+\subsection*{6.10 Deret Geometri Tak Hingga}
+
+Deret geometri tak hingga konvergen jika:
+
+\[
+|r|<1
+\]
+
+Rumus jumlah deret tak hingga:
+
+\[
+S=\frac{a}{1-r}
+\]
+
+Contoh:
+
+\[
+1+\frac12+\frac14+\frac18+\cdots
+\]
+
+Diketahui:
+
+\[
+a=1,\qquad r=\frac12
+\]
+
+Jumlah deret tak hingga:
+
+\[
+S=\frac{1}{1-\frac12}=2
+\]
+
+Menghitung menggunakan EMT:
+
+\begin{lstlisting}
+1/(1-1/2)
+2
+\end{lstlisting}
+
+Contoh deret yang divergen:
+
+\[
+1+2+4+8+\cdots
+\]
+
+Rasio deret tersebut adalah $r=2$, sehingga tidak memenuhi syarat $|r|<1$.
+
+
+% ============================================================
+% BAB 7. FUNGSI MULTIVARIABEL
+% ============================================================
+
+\newpage
+\section*{BAB 7. FUNGSI MULTIVARIABEL}
+
+\subsection*{7.1 Pengertian Fungsi Multivariabel}
+
+Fungsi multivariabel adalah fungsi yang memiliki lebih dari satu variabel bebas.
+
+Contoh:
+
+\[
+f(x,y)=x^2+y^2
+\]
+
+Nilai fungsi bergantung pada dua variabel, yaitu $x$ dan $y$.
+
+\subsection*{7.2 Menghitung Nilai Fungsi}
+
+Diketahui:
+
+\[
+f(x,y)=x^2+y^2
+\]
+
+Jika $x=2$ dan $y=3$, maka:
+
+\[
+f(2,3)=2^2+3^2=13
+\]
+
+Mendefinisikan fungsi menggunakan EMT:
+
+\begin{lstlisting}
+f(x,y) := x^2+y^2
+\end{lstlisting}
+
+Menghitung nilai fungsi:
+
+\begin{lstlisting}
+f(2,3)
+13
+
+f(1,4)
+17
+
+f(3,5)
+34
+\end{lstlisting}
+
+\subsection*{7.3 Grafik Fungsi Dua Variabel}
+
+Grafik fungsi dua variabel dapat digambarkan sebagai permukaan tiga dimensi.
+
+Contoh:
+
+\[
+z=x^2+y^2
+\]
+
+Menggambar grafik menggunakan EMT:
+
+\begin{lstlisting}
+plot3d("x^2+y^2"):
+\end{lstlisting}
+
+\subsection*{7.4 Turunan Parsial}
+
+Turunan parsial merupakan turunan fungsi multivariabel terhadap salah satu variabel, dengan variabel lainnya dianggap konstan.
+
+Contoh:
+
+\[
+f(x,y)=x^2+3xy+y^2
+\]
+
+Turunan terhadap $x$:
+
+\[
+f_x=2x+3y
+\]
+
+Turunan terhadap $y$:
+
+\[
+f_y=3x+2y
+\]
+
+Menghitung turunan parsial terhadap $x$:
+
+\begin{lstlisting}
+diff(x^2+3*x*y+y^2,x)
+3*y+2*x
+\end{lstlisting}
+
+Menghitung turunan parsial terhadap $y$:
+
+\begin{lstlisting}
+diff(x^2+3*x*y+y^2,y)
+2*y+3*x
+\end{lstlisting}
+
+\subsection*{7.5 Turunan Parsial Tingkat Dua}
+
+Turunan parsial tingkat dua diperoleh dengan menurunkan kembali turunan parsial pertama.
+
+Menghitung turunan parsial kedua terhadap $x$:
+
+\begin{lstlisting}
+diff(x^2+3*x*y+y^2,x,2)
+2
+\end{lstlisting}
+
+Menghitung turunan parsial kedua terhadap $y$:
+
+\begin{lstlisting}
+diff(x^2+3*x*y+y^2,y,2)
+2
+\end{lstlisting}
+
+Menghitung turunan parsial campuran:
+
+\begin{lstlisting}
+diff(diff(x^2+3*x*y+y^2,x),y)
+3
+\end{lstlisting}
+
+\subsection*{7.6 Integral Fungsi Multivariabel}
+
+Integral lipat dua digunakan untuk menghitung akumulasi fungsi pada suatu daerah dua dimensi.
+
+Contoh:
+
+Integral dari $x=0$ sampai $1$ dan $y=0$ sampai $1$ dari fungsi:
+
+\[
+f(x,y)=x+y
+\]
+
+Menghitung integral menggunakan EMT:
+
+\begin{lstlisting}
+integrate(integrate(x+y,x,0,1),y,0,1)
+1
+\end{lstlisting}
+
+\subsection*{7.7 Aplikasi Fungsi Multivariabel}
+
+Fungsi multivariabel dapat digunakan untuk memodelkan berbagai keadaan yang dipengaruhi oleh lebih dari satu faktor.
+
+Contoh:
+
+\[
+f(x,y)=x^2+y^2
+\]
+
+Fungsi tersebut dapat menggambarkan permukaan berbentuk paraboloid.
+
+Menggambar grafik menggunakan EMT:
+
+\begin{lstlisting}
+plot3d("x^2+y^2"):
+\end{lstlisting}
+
+
+% ============================================================
+% BAB 8. KESIMPULAN
+% ============================================================
+
+\newpage
+\section*{BAB 8. KESIMPULAN}
+
+Berdasarkan latihan menggunakan Euler Math Toolbox, dapat disimpulkan bahwa EMT dapat membantu proses pembelajaran matematika melalui perhitungan simbolik dan visualisasi grafik.
+
+EMT dapat digunakan untuk:
+\begin{enumerate}
+    \item Mendefinisikan dan menggambar fungsi.
+    \item Menghitung limit fungsi.
+    \item Menentukan turunan fungsi.
+    \item Menghitung integral tak tentu dan integral tentu.
+    \item Menghitung barisan dan deret.
+    \item Mengolah fungsi multivariabel.
+\end{enumerate}
+
+Dengan menggunakan EMT, konsep matematika dapat dipelajari melalui perhitungan sekaligus visualisasi.
+
+\vspace{1cm}
+
+\begin{center}
+    \textbf{--- AKHIR NOTEBOOK ---}
+\end{center}
+
+\end{document}

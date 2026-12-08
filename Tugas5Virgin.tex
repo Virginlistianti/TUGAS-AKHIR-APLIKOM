@@ -1,0 +1,363 @@
+\documentclass[12pt,a4paper]{article}
+
+% =========================
+% PACKAGE
+% =========================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{setspace}
+
+\geometry{
+    left=3cm,
+    right=3cm,
+    top=3cm,
+    bottom=3cm
+}
+
+\onehalfspacing
+
+% =========================
+% PENGATURAN KODE EMT
+% =========================
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{gray!10},
+    frame=single,
+    breaklines=true,
+    columns=fullflexible
+}
+
+\begin{document}
+
+% =========================
+% JUDUL
+% =========================
+
+\begin{center}
+    \textbf{\Large PENGGAMBARAN GRAFIK 2D MENGGUNAKAN}\\
+    \textbf{\Large EULER MATH TOOLBOX (EMT)}
+
+    \vspace{0.5cm}
+
+    Nama : Virgin Listianti\\
+    NIM : 25030630020
+\end{center}
+
+\vspace{0.5cm}
+
+% =========================
+% PENDAHULUAN
+% =========================
+
+\section*{PENDAHULUAN}
+
+Euler Math Toolbox (EMT) merupakan perangkat lunak matematika yang dapat digunakan untuk melakukan perhitungan numerik, aljabar simbolik, serta visualisasi grafik fungsi matematika.
+
+Salah satu fasilitas yang tersedia dalam EMT adalah \texttt{plot2d()}, yaitu perintah untuk menggambarkan grafik fungsi dua dimensi.
+
+Dalam kegiatan ini, akan dipelajari cara menggambarkan berbagai bentuk fungsi matematika menggunakan perintah \texttt{plot2d()}.
+
+% =========================
+% 1. FUNGSI LINEAR
+% =========================
+
+\section{GRAFIK FUNGSI LINEAR}
+
+Fungsi linear merupakan fungsi yang memiliki pangkat tertinggi variabel $x$ sebesar satu. Bentuk umumnya adalah
+
+\[
+f(x)=ax+b
+\]
+
+Contoh pertama:
+
+\begin{lstlisting}
+plot2d("2*x+1",-5,5):
+\end{lstlisting}
+
+Contoh kedua:
+
+\begin{lstlisting}
+plot2d("-3*x+4",-5,5):
+\end{lstlisting}
+
+Contoh ketiga:
+
+\begin{lstlisting}
+plot2d("0.5*x-2",-5,5):
+\end{lstlisting}
+
+% =========================
+% 2. FUNGSI KONSTAN
+% =========================
+
+\section{GRAFIK FUNGSI KONSTAN}
+
+Fungsi konstan merupakan fungsi yang memiliki nilai tetap untuk setiap nilai $x$. Bentuk umumnya adalah
+
+\[
+f(x)=c
+\]
+
+Contoh pertama:
+
+\begin{lstlisting}
+plot2d("3",-5,5):
+\end{lstlisting}
+
+Contoh kedua:
+
+\begin{lstlisting}
+plot2d("-2",-5,5):
+\end{lstlisting}
+
+Contoh ketiga:
+
+\begin{lstlisting}
+plot2d("0",-5,5):
+\end{lstlisting}
+
+% =========================
+% 3. FUNGSI IDENTITAS
+% =========================
+
+\section{GRAFIK FUNGSI IDENTITAS}
+
+Fungsi identitas merupakan fungsi yang menghasilkan nilai keluaran sama dengan nilai masukannya, yaitu
+
+\[
+f(x)=x
+\]
+
+Contoh pertama:
+
+\begin{lstlisting}
+plot2d("x",-5,5):
+\end{lstlisting}
+
+Contoh kedua:
+
+\begin{lstlisting}
+plot2d("2*x",-5,5):
+\end{lstlisting}
+
+Contoh ketiga:
+
+\begin{lstlisting}
+plot2d("-x",-5,5):
+\end{lstlisting}
+
+% =========================
+% 4. FUNGSI KUADRAT DASAR
+% =========================
+
+\section{GRAFIK FUNGSI KUADRAT DASAR}
+
+Fungsi kuadrat merupakan fungsi polinomial dengan pangkat tertinggi variabel $x$ adalah dua. Bentuk umumnya adalah
+
+\[
+f(x)=ax^2+bx+c
+\]
+
+Contoh pertama:
+
+\begin{lstlisting}
+plot2d("x^2",-5,5):
+\end{lstlisting}
+
+Contoh kedua:
+
+\begin{lstlisting}
+plot2d("2*x^2",-5,5):
+\end{lstlisting}
+
+Contoh ketiga:
+
+\begin{lstlisting}
+plot2d("0.5*x^2",-5,5):
+\end{lstlisting}
+
+% =========================
+% 5. PARABOLA MEMBUKA KE BAWAH
+% =========================
+
+\section{PARABOLA MEMBUKA KE BAWAH}
+
+Grafik fungsi kuadrat dengan koefisien $x^2$ negatif akan membentuk parabola yang membuka ke bawah.
+
+Contoh pertama:
+
+\begin{lstlisting}
+plot2d("-x^2",-5,5):
+\end{lstlisting}
+
+Contoh kedua:
+
+\begin{lstlisting}
+plot2d("-2*x^2",-5,5):
+\end{lstlisting}
+
+Contoh ketiga:
+
+\begin{lstlisting}
+plot2d("-0.5*x^2",-5,5):
+\end{lstlisting}
+
+% =========================
+% 6. PARABOLA BERGESER
+% =========================
+
+\section{PARABOLA YANG MENGALAMI PERGESERAN}
+
+Grafik parabola dapat mengalami pergeseran horizontal maupun vertikal. Bentuk umumnya dapat ditulis sebagai
+
+\[
+f(x)=a(x-h)^2+k
+\]
+
+Contoh pertama:
+
+\begin{lstlisting}
+plot2d("(x-2)^2+1",-5,5):
+\end{lstlisting}
+
+Contoh kedua:
+
+\begin{lstlisting}
+plot2d("(x+1)^2-3",-5,5):
+\end{lstlisting}
+
+Contoh ketiga:
+
+\begin{lstlisting}
+plot2d("2*(x-3)^2-2",-5,5):
+\end{lstlisting}
+
+% =========================
+% 7. PARABOLA DENGAN AKAR REAL
+% =========================
+
+\section{PARABOLA DENGAN AKAR REAL}
+
+Fungsi kuadrat memiliki akar real apabila grafiknya memotong atau menyinggung sumbu $x$.
+
+Contoh pertama:
+
+\begin{lstlisting}
+plot2d("(x-1)*(x-3)",-5,5):
+\end{lstlisting}
+
+Contoh kedua:
+
+\begin{lstlisting}
+plot2d("(x+2)*(x-4)",-5,5):
+\end{lstlisting}
+
+Contoh ketiga:
+
+\begin{lstlisting}
+plot2d("(x+1)*(x+3)",-5,5):
+\end{lstlisting}
+
+% =========================
+% 8. PARABOLA TANPA AKAR REAL
+% =========================
+
+\section{PARABOLA TANPA AKAR REAL}
+
+Fungsi kuadrat tidak memiliki akar real apabila grafiknya tidak memotong maupun menyinggung sumbu $x$.
+
+Contoh pertama:
+
+\begin{lstlisting}
+plot2d("x^2+1",-5,5):
+\end{lstlisting}
+
+Contoh kedua:
+
+\begin{lstlisting}
+plot2d("x^2+4",-5,5):
+\end{lstlisting}
+
+Contoh ketiga:
+
+\begin{lstlisting}
+plot2d("2*x^2+3",-5,5):
+\end{lstlisting}
+
+% =========================
+% 9. FUNGSI NILAI MUTLAK
+% =========================
+
+\section{GRAFIK FUNGSI NILAI MUTLAK}
+
+Fungsi nilai mutlak menghasilkan nilai tidak negatif untuk setiap masukan yang berada dalam domainnya. Grafik fungsi nilai mutlak dasar berbentuk huruf V.
+
+Contoh pertama:
+
+\begin{lstlisting}
+plot2d("abs(x)",-5,5):
+\end{lstlisting}
+
+Contoh kedua:
+
+\begin{lstlisting}
+plot2d("abs(x-2)",-5,5):
+\end{lstlisting}
+
+Contoh ketiga:
+
+\begin{lstlisting}
+plot2d("2*abs(x+1)",-5,5):
+\end{lstlisting}
+
+% =========================
+% 10. FUNGSI AKAR KUADRAT
+% =========================
+
+\section{GRAFIK FUNGSI AKAR KUADRAT}
+
+Fungsi akar kuadrat memiliki bentuk umum
+
+\[
+f(x)=\sqrt{x}
+\]
+
+Domain fungsi akar kuadrat harus memenuhi syarat bahwa nilai di dalam akar tidak negatif.
+
+Contoh pertama:
+
+\begin{lstlisting}
+plot2d("sqrt(x)",0,9):
+\end{lstlisting}
+
+Contoh kedua:
+
+\begin{lstlisting}
+plot2d("sqrt(x+2)",-2,9):
+\end{lstlisting}
+
+Contoh ketiga:
+
+\begin{lstlisting}
+plot2d("2*sqrt(x)",0,9):
+\end{lstlisting}
+
+% =========================
+% PENUTUP
+% =========================
+
+\section*{PENUTUP}
+
+Berdasarkan latihan yang telah dilakukan, EMT dapat digunakan untuk menggambarkan berbagai jenis fungsi matematika dua dimensi. Perintah \texttt{plot2d()} memudahkan pengguna dalam mengamati bentuk, karakteristik, serta perubahan grafik berdasarkan persamaan fungsi yang diberikan.
+
+Dengan memahami penggunaan perintah tersebut, pengguna dapat mengembangkan latihan ke bentuk fungsi matematika yang lebih beragam dan kompleks.
+
+\end{document}
